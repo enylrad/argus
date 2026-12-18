@@ -16,6 +16,7 @@ class DesktopApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         configureKtlint()
         configureDetekt("detektMain", "detektTest")
+        configureMetroGraph()
 
         extensions.configure<ComposeExtension> {
             extensions.configure<DesktopExtension>("desktop") {

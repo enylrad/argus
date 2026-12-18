@@ -14,6 +14,9 @@ kotlin = "2.5.0"
 
 activityCompose = "1.13.1"
 composeMultiplatform = "1.13.0"
+# Each version of Metro works with some versions of Kotlin: raise them together.
+# https://zacsweers.github.io/metro/latest/compatibility/
+metro = "1.6.1"
 # Google publishes the stack of screens, and JetBrains what draws it outside Android, with the same version.
 navigation3 = "1.2.0"
 
@@ -48,6 +51,7 @@ compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "
 ktlint-gradlePlugin = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlintGradle" }
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 kover-gradlePlugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plugin", version.ref = "kover" }
+metro-gradlePlugin = { group = "dev.zacsweers.metro", name = "gradle-plugin", version.ref = "metro" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -60,6 +64,7 @@ compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMu
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 
 # Convention plugins (build-logic).
 argus-android-application = { id = "argus.android.application" }
@@ -67,3 +72,4 @@ argus-desktop-application = { id = "argus.desktop.application" }
 argus-jvm-tests = { id = "argus.jvm.tests" }
 argus-kmp-library = { id = "argus.kmp.library" }
 argus-kmp-compose = { id = "argus.kmp.compose" }
+argus-metro = { id = "argus.metro" }
