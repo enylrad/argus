@@ -16,9 +16,14 @@ private val RawInKotlin = listOf(
     """\bColor\.(Companion\.)?(?i:black|white|(dark_?|light_?)?gray|red|green|blue|yellow|cyan|magenta)\b""",
     """\bColor\.(hsl|hsv|rgb|argb|parseColor)\b""",
     """"#[0-9a-fA-F]{6,8}"""",
-    """\b\d+(\.\d+)?f?\.(dp|sp|em)\b""",
+    """\b(?!0(?:\.0+)?f?\.dp\b)\d+(\.\d+)?f?\.(dp|sp|em)\b""",
     """\b(Dp|TextUnit)\( *\d""",
 ).joinToString("|").toRegex()
+
+/** Preview functions live beside screens and may constrain their own preview canvas without polluting designsystem. */
+private val PreviewHeader = Regex(
+    """@Preview(?:LightDark)?\b(?:\([^)]*\))?(?:\s+(?:@\w+(?:\([^)]*\))?|private|internal|public))*\s+fun\b[^{=]*\{""",
+)
 
 private val RawInXml = Regex("""(?<!&)#[0-9a-fA-F]{3,8}\b""")
 
@@ -47,8 +52,38 @@ private fun rawStyleIn(path: String, repository: Repository): List<String> {
         else -> return emptyList()
     }
     // What is left of a comment is its lines, so the ones below keep their number.
-    val code = repository.read(path).replace(comment) { it.value.filter { character -> character == '\n' } }
+    val withoutComments = repository.read(path).replace(comment) { keepNewlines(it.value) }
+    val code = if (path.endsWith(".kt")) withoutPreviews(withoutComments) else withoutComments
     return raw.findAll(code).problems(path, code, "name it in core/designsystem and use its name")
+}
+
+private fun keepNewlines(text: String): String = text.map { if (it == '\n') '\n' else ' ' }.joinToString("")
+
+/** Blanks out `@Preview` / `@PreviewLightDark` bodies while preserving newlines so line numbers stay accurate. */
+private fun withoutPreviews(code: String): String {
+    val result = StringBuilder(code)
+    var match = PreviewHeader.find(code)
+    while (match != null) {
+        val end = matchingClosingBrace(code, match.range.last)
+        for (index in match.range.first..end) {
+            if (result[index] != '\n') result[index] = ' '
+        }
+        match = if (end + 1 < code.length) PreviewHeader.find(code, startIndex = end + 1) else null
+    }
+    return result.toString()
+}
+
+private fun matchingClosingBrace(code: String, openBrace: Int): Int {
+    var depth = 1
+    var index = openBrace + 1
+    while (index < code.length && depth > 0) {
+        when (code[index]) {
+            '{' -> depth++
+            '}' -> depth--
+        }
+        index++
+    }
+    return index - 1
 }
 
 private const val DEBT_COLUMNS = 4

@@ -87,7 +87,10 @@ fun namesUsed(repository: Repository): Map<String, Set<String>> {
 private val OutsideTheApp = Regex("^(quality|build-logic)/")
 
 /** Files that use what the architecture does not let them use. */
-fun forbiddenUses(repository: Repository): List<String> = namesUsed(repository)
+fun forbiddenUses(repository: Repository): List<String> = forbiddenUses(namesUsed(repository))
+
+/** Same check over an already-scanned map from [namesUsed], so tests can scan the repository once. */
+fun forbiddenUses(namesByPath: Map<String, Set<String>>): List<String> = namesByPath
     .filterKeys { path -> !OutsideTheApp.containsMatchIn(path) }
     .flatMap { (path, names) ->
         UseRule.entries.flatMap { rule ->
@@ -96,20 +99,26 @@ fun forbiddenUses(repository: Repository): List<String> = namesUsed(repository)
     }
 
 /**
- * Words of drowsiness, identity and age. "Owner" is left out, because Android also calls so whoever has a lifecycle: a
- * review has to see that one.
+ * Words of drowsiness, identity and age.
+ *
+ * Generic engineering words ("owner", "identity", "age", "sleep", "awake") appear in standard Android, math and timing
+ * APIs (`LocalLifecycleOwner`, `Matrix.identity`, `frameAge`, `keepScreenAwake`): a review catches those in code,
+ * while module and file paths under `core/` still forbid them.
  */
-private val FeatureWords = setOf(
-    "drowsy", "drowsiness", "sleep", "sleepy", "asleep", "awake", "tired", "microsleep", "yawn", "nod",
-    "identity", "faceprint", "age",
+private val FeatureCodeWords = setOf(
+    "drowsy", "drowsiness", "sleepy", "asleep", "tired", "microsleep", "yawn", "nod", "faceprint",
 )
+private val FeaturePathWords = FeatureCodeWords + setOf("identity", "age", "sleep", "awake")
 private val Word = Regex("""[A-Z]?[a-z]+|[A-Z]+(?![a-z])""")
 private val CoreCode = Regex("""^core/.*\.(kts?|xml)$""")
 
-/** Words of a feature in the core, also inside a name (`ageRange`), a comment, a text or the path of a file. */
+/** Words of a feature in the core, also inside a name (`lastYawns`), a comment, a text or the path of a file. */
 fun featureWordsInTheCore(repository: Repository): List<String> = repository.paths.filter(CoreCode::matches)
-    .flatMap { path -> featureWordsIn(path, path) + featureWordsIn(path, repository.read(path)) }
+    .flatMap { path ->
+        featureWordsIn(path, path, FeaturePathWords) +
+            featureWordsIn(path, repository.read(path), FeatureCodeWords)
+    }
 
-private fun featureWordsIn(path: String, text: String): List<String> = Word.findAll(text)
-    .filter { word -> word.value.lowercase().let { it in FeatureWords || it.removeSuffix("s") in FeatureWords } }
+private fun featureWordsIn(path: String, text: String, forbidden: Set<String>): List<String> = Word.findAll(text)
+    .filter { word -> word.value.lowercase().let { it in forbidden || it.removeSuffix("s") in forbidden } }
     .problems(path, text, "the core has no word of a feature")

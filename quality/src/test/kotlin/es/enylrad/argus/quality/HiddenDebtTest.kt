@@ -40,6 +40,7 @@ class HiddenDebtTest {
             "build.gradle.kts" to "lint { disable += \"NewApi\" }",
             "a/build.gradle.kts" to "lint { informational += \"NewApi\" }",
             "b/build.gradle.kts" to "lint { abortOnError = false }",
+            "d/build.gradle.kts" to "compilerOptions { allWarningsAsErrors.set(false) }",
             "c/build.gradle.kts" to "ktlint { ignoreFailures.set(true) }",
             "config/detekt/detekt.yml" to "MagicNumber:\n  active: false",
             "b.yml" to "ignoreAnnotated: ['Composable']",

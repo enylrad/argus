@@ -12,7 +12,7 @@ import kotlin.test.assertEquals
 
 class ArchitectureTest {
     @Test
-    fun everyFileUsesOnlyWhatItMay() = assertNoProblems(forbiddenUses(thisRepository))
+    fun everyFileUsesOnlyWhatItMay() = assertNoProblems(forbiddenUses(thisRepositoryNames))
 
     @Test
     fun theCoreDoesNotSpeakAboutFeatures() = assertNoProblems(featureWordsInTheCore(thisRepository))
@@ -20,10 +20,8 @@ class ArchitectureTest {
     /** If Konsist stopped understanding the code, every rule would pass. */
     @Test
     fun everyKotlinFileIsRead() {
-        val names = namesUsed(thisRepository)
-
-        assertEquals(thisRepository.paths.filter { it.endsWith(".kt") }.toSet(), names.keys)
-        val app = names.getValue("shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt")
+        assertEquals(thisRepository.paths.filter { it.endsWith(".kt") }.toSet(), thisRepositoryNames.keys)
+        val app = thisRepositoryNames.getValue("shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt")
         assertContains(app, "androidx.compose.ui.graphics.Color")
     }
 
@@ -61,21 +59,24 @@ class ArchitectureTest {
     @Test
     fun aWordOfAFeatureIsFoundInTheCore() {
         val repository = madeUpRepository(
-            "core/session/src/commonMain/kotlin/A.kt" to "val image = 1\nval lastYawns = message // MIN_AGE",
+            "core/session/src/commonMain/kotlin/A.kt" to "val image = 1\nval lastYawns = message // FACEPRINT",
             "core/identity/build.gradle.kts" to "",
+            "core/vision/src/commonMain/kotlin/Matrix.kt" to
+                "val identity = Matrix.identity()\nval frameAge = 1\nval keepAwake = true",
             "core/camera/src/androidMain/kotlin/B.kt" to "val usage = LocalLifecycleOwner.current",
             "feature/age/src/commonMain/kotlin/C.kt" to "val age = 34",
         )
 
         val expected = listOf(
             "core/session/src/commonMain/kotlin/A.kt:2: Yawns: the core has no word of a feature",
-            "core/session/src/commonMain/kotlin/A.kt:2: AGE: the core has no word of a feature",
+            "core/session/src/commonMain/kotlin/A.kt:2: FACEPRINT: the core has no word of a feature",
             "core/identity/build.gradle.kts:1: identity: the core has no word of a feature",
         )
         assertEquals(expected, featureWordsInTheCore(repository))
     }
 
     private companion object {
+        val thisRepositoryNames: Map<String, Set<String>> by lazy { namesUsed(thisRepository) }
         val FORBIDDEN = listOf(
             Triple(
                 FeaturesOnlyThroughContracts,
