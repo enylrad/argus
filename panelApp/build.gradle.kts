@@ -11,3 +11,9 @@ compose.desktop {
 dependencies {
     implementation(projects.shared)
 }
+
+tasks.processResources {
+    val version = libs.versions.app.get()
+    inputs.property("version", version)
+    filesMatching("version.txt") { expand("version" to version) }
+}

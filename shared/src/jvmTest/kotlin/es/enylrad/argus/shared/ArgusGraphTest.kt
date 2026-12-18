@@ -1,34 +1,43 @@
 package es.enylrad.argus.shared
 
-import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createGraph
+import es.enylrad.argus.core.feature.AppVersion
 import es.enylrad.argus.core.feature.Feature
 import es.enylrad.argus.core.feature.FeatureId
 import kotlin.test.Test
-import kotlin.test.assertContains
 import kotlin.test.assertEquals
 
-@ContributesIntoSet(AppScope::class)
+/** The real features are in `AppScope`. With a scope of their own, these tests do not change with them. */
+private object MadeUpScope
+
+@ContributesIntoSet(MadeUpScope::class)
 class FeatureNobodyNames : Feature {
     override val id = FeatureId("nobody-names-me")
 }
 
-@DependencyGraph(AppScope::class)
-internal interface AnyAppGraph : ArgusGraph
+@DependencyGraph(MadeUpScope::class)
+internal interface AnyAppGraph : ArgusGraph {
+    @Provides
+    fun madeUpVersion(): AppVersion = AppVersion("1.2.3")
+}
 
 private object ScopeWithoutFeatures
 
 @DependencyGraph(ScopeWithoutFeatures::class)
-internal interface EmptyGraph : ArgusGraph
+internal interface EmptyGraph : ArgusGraph {
+    @Provides
+    fun madeUpVersion(): AppVersion = AppVersion("1.2.3")
+}
 
 class ArgusGraphTest {
     @Test
     fun aFeatureReachesTheAppWithoutBeingNamed() {
         val ids = createGraph<AnyAppGraph>().features.map(Feature::id)
 
-        assertContains(ids, FeatureId("nobody-names-me"))
+        assertEquals(listOf(FeatureId("nobody-names-me")), ids)
     }
 
     @Test

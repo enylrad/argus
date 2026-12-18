@@ -1,4 +1,7 @@
 [versions]
+# Argus itself, the same for the phone and the panel.
+app = "0.1.0"
+
 # SDK levels shared by every module (read by the build-logic convention plugins).
 # Compose 1.13 needs 37.1 or later to compile.
 compileSdk = "37"
