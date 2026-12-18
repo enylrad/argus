@@ -25,16 +25,16 @@ face. A **reading** is what a detector concludes from them.
 /** Where face observations come from: the camera, a drawn face, a recording. */
 interface ObservationSource { fun observations(): Flow<FaceObservation> }
 
-/** One timed number of a declared measure: how values travel to charts, recordings and CSV. */
-data class Measurement(val measure: MeasureId, val timeMs: Long, val number: Float)
+/** One number of a measure, with its own time. Charts, recordings and the CSV are made of them. */
+data class Measurement(val measure: MeasureId, val time: Duration, val number: Float)
 
 /** Where non-face measures come from: phone sensors, performance, a watch. */
 interface MeasureSource { fun measurements(): Flow<Measurement> }
 
-/** Turns what is seen over time into a reading: awake, it is me, around 34. */
+/** Turns what is seen over time into a reading. */
 interface Detector<out Reading : Any> { fun readings(observations: Flow<FaceObservation>): Flow<Reading> }
 
-/** A detector that also needs pixels of the face (identity, age). The crop lives only in memory and is absent in replays. */
+/** A detector that also needs the pixels of the face. The crop lives only in memory, so a recording has none. */
 interface FaceCropDetector<out Reading : Any> {
     fun readings(observations: Flow<FaceObservation>, crops: Flow<FaceCrop>): Flow<Reading>
 }
@@ -47,7 +47,7 @@ data class Measure(val id: MeasureId, val unit: MeasureUnit, val range: ClosedFl
 
 /**
  * Everything a feature brings to the app. Adding one is its module plus one line in `shared`.
- * Headless features only provide measures, sources, detectors or outputs; UI parts remain optional.
+ * What it does not bring stays null: one without screens can still bring measures, a detector or an output.
  */
 interface Feature {
     val id: FeatureId
@@ -55,6 +55,7 @@ interface Feature {
     val measureSource: MeasureSource?
     val detector: Detector<*>?
     val cropDetector: FaceCropDetector<*>?
+    val output: SessionOutput?
     val overlay: CameraOverlay?
     val liveCard: LiveCard?
     val settings: SettingsSection?
@@ -66,8 +67,8 @@ interface Feature {
   Tests do not wait, and a recording gives the same result at any speed.
 - **Non-face measures enter through `MeasureSource`.** Phone sensors, performance numbers and future devices emit timed
   `Measurement` values directly without pretending to be a `FaceObservation`.
-- **Identity and age also ask for a crop of the face.** It enters through `FaceCropDetector`, lives only in the memory of
-  the phone, and is absent when repeating a recording.
+- **Identity and age also ask for a crop of the face.** It enters through `FaceCropDetector`, lives only in the memory
+  of the phone, and is absent when repeating a recording.
 - **The camera belongs to the session, not to a screen** ([ADR 0004](adr/0004-the-session-owns-the-camera.md)). Watching
   in the background will be one more module.
 
