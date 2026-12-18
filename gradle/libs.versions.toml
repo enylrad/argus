@@ -75,4 +75,5 @@ argus-desktop-application = { id = "argus.desktop.application" }
 argus-jvm-tests = { id = "argus.jvm.tests" }
 argus-kmp-library = { id = "argus.kmp.library" }
 argus-kmp-compose = { id = "argus.kmp.compose" }
+argus-kmp-feature = { id = "argus.kmp.feature" }
 argus-metro = { id = "argus.metro" }

@@ -55,6 +55,10 @@ gradlePlugin {
             id = "argus.kmp.compose"
             implementationClass = "es.enylrad.argus.buildlogic.KmpComposeConventionPlugin"
         }
+        register("kmpFeature") {
+            id = "argus.kmp.feature"
+            implementationClass = "es.enylrad.argus.buildlogic.KmpFeatureConventionPlugin"
+        }
         register("metro") {
             id = "argus.metro"
             implementationClass = "es.enylrad.argus.buildlogic.MetroConventionPlugin"
