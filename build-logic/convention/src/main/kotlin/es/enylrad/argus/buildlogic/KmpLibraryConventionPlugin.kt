@@ -21,6 +21,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.android.lint")
         configureKtlint()
         configureDetekt("detektMainAndroid", "detektMainJvm", "detektTestJvm")
+        configureKover()
 
         // This one is for the code of the JVM; the Android target has its own, below.
         extensions.configure<Lint> { refuseWarnings() }
