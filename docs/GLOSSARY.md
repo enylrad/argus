@@ -33,7 +33,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 
 | Term | Meaning | Not |
 | --- | --- | --- |
-| Source | Where observations come from: the camera, a drawn face, a recording | Input, provider |
+| Source | Where observations or measures come from: the camera, a drawn face, a recording, phone sensors | Input, provider |
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |

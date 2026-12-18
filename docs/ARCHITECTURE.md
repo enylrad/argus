@@ -22,11 +22,22 @@ An **observation** is numbers: how open the eyes and the mouth are, where the he
 face. A **reading** is what a detector concludes from them.
 
 ```kotlin
-/** Where observations come from: the camera, a drawn face, a recording. */
+/** Where face observations come from: the camera, a drawn face, a recording. */
 interface ObservationSource { fun observations(): Flow<FaceObservation> }
+
+/** One timed number of a declared measure: how values travel to charts, recordings and CSV. */
+data class Measurement(val measure: MeasureId, val timeMs: Long, val number: Float)
+
+/** Where non-face measures come from: phone sensors, performance, a watch. */
+interface MeasureSource { fun measurements(): Flow<Measurement> }
 
 /** Turns what is seen over time into a reading: awake, it is me, around 34. */
 interface Detector<out Reading : Any> { fun readings(observations: Flow<FaceObservation>): Flow<Reading> }
+
+/** A detector that also needs pixels of the face (identity, age). The crop lives only in memory and is absent in replays. */
+interface FaceCropDetector<out Reading : Any> {
+    fun readings(observations: Flow<FaceObservation>, crops: Flow<FaceCrop>): Flow<Reading>
+}
 
 /** Where results go besides the screen: the panel, a sound, a light. */
 interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
@@ -34,11 +45,16 @@ interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
 /** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
 data class Measure(val id: MeasureId, val unit: MeasureUnit, val range: ClosedFloatingPointRange<Float>)
 
-/** Everything a feature brings to the app. Adding one is its module plus one line in `shared`. */
+/**
+ * Everything a feature brings to the app. Adding one is its module plus registering it in the entry points.
+ * Headless features only provide measures, sources, detectors or outputs; UI parts remain optional.
+ */
 interface Feature {
     val id: FeatureId
     val measures: List<Measure>
+    val measureSource: MeasureSource?
     val detector: Detector<*>?
+    val cropDetector: FaceCropDetector<*>?
     val overlay: CameraOverlay?
     val liveCard: LiveCard?
     val settings: SettingsSection?
@@ -46,9 +62,12 @@ interface Feature {
 }
 ```
 
-- **The time travels inside each observation** ([ADR 0002](adr/0002-numbers-with-their-own-time.md)). Tests do not wait,
-  and a recording gives the same result at any speed.
-- **Identity and age also ask for a crop of the face.** It is analyzed on the phone and lives only in memory.
+- **The time travels inside each observation and measurement** ([ADR 0002](adr/0002-numbers-with-their-own-time.md)).
+  Tests do not wait, and a recording gives the same result at any speed.
+- **Non-face measures enter through `MeasureSource`.** Phone sensors, performance numbers and future devices emit timed
+  `Measurement` values directly without pretending to be a `FaceObservation`.
+- **Identity and age also ask for a crop of the face.** It enters through `FaceCropDetector`, lives only in the memory of
+  the phone, and is absent when repeating a recording.
 - **The camera belongs to the session, not to a screen** ([ADR 0004](adr/0004-the-session-owns-the-camera.md)). Watching
   in the background will be one more module.
 
@@ -74,8 +93,14 @@ build-logic/         the Gradle setup every module shares
 tooling/             the checks that are not about Kotlin
 ```
 
-Every shared module compiles for Android, for the JVM (the panel and the fast tests) and for iOS. `core/inference` and
-`core/storage` are born in phase 5, when something needs them.
+Every shared module compiles for Android, for the JVM (the panel and the fast tests) and for iOS. Platform-only modules
+such as `core/camera` (Android-only at first) use a platform convention plugin or empty stubs until another platform
+arrives. `core/inference` and `core/storage` are born in phase 5, when something needs them.
+
+**Where features are wired.** `shared` registers the features common to every build, while the final Metro graph is
+assembled at each entry point (`androidApp` per build type and `panelApp`). That lets test-only modules such as
+`feature/panel-link` plug into `debug`, `lab` and `panelApp` without ever entering `shared` or the published `release`
+build.
 
 ## Who may use what
 
@@ -100,7 +125,10 @@ interface changes.
 | `ui/` | Its card, its overlay, its screens and its settings |
 | `contract/` | What others may use, only if somebody needs it |
 
-Beside them is its manifest, the `Feature` it hands to `shared`. Folders appear when there is something to put in them.
+Beside them is its manifest, the `Feature` it hands to the app graph. Folders appear when there is something to put in
+them. Everything outside the manifest and `contract/` stays `internal` by default so the compiler blocks unintended
+coupling before `quality/` even runs; if a feature's contract later slows down builds, extract it to
+`:feature:<name>:contract`.
 
 | Need | Where it goes |
 | --- | --- |
