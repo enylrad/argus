@@ -13,7 +13,17 @@ It needs the Android SDK (API 37.2) and a JDK 17 or later; on Windows, the one i
 | --- | --- |
 | `./gradlew :androidApp:installDebug` | Installs the app on the connected phone |
 | `./gradlew :panelApp:run` | Opens the panel on the computer |
-| `./gradlew jvmTest` | Runs the tests of the shared code |
+| `./gradlew check` | Runs the tests, the style and the lint of every module, and compiles the shared code for iOS |
+| `./gradlew ktlintFormat` | Fixes the style of the Kotlin code |
+
+To change the code, turn on the git hooks once in each clone. They need [Node.js](https://nodejs.org) 24:
+
+```shell
+git config core.hooksPath .githooks
+```
+
+From then on, a commit is refused if its message or its style is wrong, and a push if any check fails. Every pull request
+goes through the same checks on GitHub.
 
 | Module | What it is |
 | --- | --- |
@@ -21,6 +31,7 @@ It needs the Android SDK (API 37.2) and a JDK 17 or later; on Windows, the one i
 | `panelApp` | The panel for the computer, to see on a big screen what the phone sees |
 | `shared` | What both have in common |
 | `build-logic` | The Gradle setup every module shares |
+| `tooling` | The checks behind the git hooks and CI that are not about Kotlin |
 
 ## License
 
