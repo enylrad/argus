@@ -44,24 +44,19 @@ interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
 
 /** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
 data class Measure(val id: MeasureId, val unit: MeasureUnit, val range: ClosedFloatingPointRange<Float>)
-
-/**
- * Everything a feature brings to the app. Adding one is its module plus one line in `shared`.
- * What it does not bring stays null: one without screens can still bring measures, a detector or an output.
- */
-interface Feature {
-    val id: FeatureId
-    val measures: List<Measure>
-    val measureSource: MeasureSource?
-    val detector: Detector<*>?
-    val cropDetector: FaceCropDetector<*>?
-    val output: SessionOutput?
-    val overlay: CameraOverlay?
-    val liveCard: LiveCard?
-    val settings: SettingsSection?
-    val destinations: Destinations?
-}
 ```
+
+**What a feature brings is said by `Feature`**, in
+[`core/feature`](../core/feature/src/commonMain/kotlin/es/enylrad/argus/core/feature/Feature.kt). Today, its screens.
+The other parts are added when something uses them, and what a feature does not bring stays null:
+
+| Part | Phase | What it waits for |
+| --- | --- | --- |
+| `measures`, `detector` | 2 | `FaceObservation`, in `core/vision` |
+| `overlay`, `liveCard` | 2 | The live screen, where they are drawn |
+| `measureSource`, `output` | 3 | The numbers of the phone, and the panel that gets the results |
+| `settings` | 4 | Something to adjust: the alert |
+| `cropDetector` | 5 | A model that needs the pixels of the face |
 
 - **The time travels inside each observation and measurement** ([ADR 0002](adr/0002-numbers-with-their-own-time.md)).
   Tests do not wait, and a recording gives the same result at any speed.
