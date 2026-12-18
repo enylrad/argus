@@ -1,0 +1,28 @@
+/* The look both sketches share. The real colors, sizes and type are chosen in phase 2 and live in core/designsystem. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f5f4ed, #1a1918);
+  --surface: light-dark(#ffffff, #262624);
+  --quiet: light-dark(#f1efe8, #3a3936);
+  --line: light-dark(#d3d1c7, #4a4945);
+  --text: light-dark(#1f1e1d, #f5f4ed);
+  --text-quiet: light-dark(#5f5e5a, #b4b2a9);
+  --chosen: light-dark(#e6f1fb, #0c447c);
+  --chosen-text: light-dark(#0c447c, #cfe3f7);
+  --curve: light-dark(#0f6e56, #5dcaa5);
+  --mark: light-dark(#ba7517, #ef9f27);
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 24px 16px; background: var(--page); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--curve); outline-offset: 2px; }
+.frame { border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.camera { display: block; width: 100%; border-radius: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 3px 8px; border-radius: 8px; background: var(--quiet); font-size: 12px; white-space: nowrap; }
+.chip[data-tone=good] { background: light-dark(#e1f5ee, #085041); color: light-dark(#085041, #bfeedd); }
+.chip[data-tone=warning] { background: light-dark(#faeeda, #633806); color: light-dark(#633806, #fac775); }
+.chip[data-tone=bad] { background: light-dark(#fcebeb, #791f1f); color: light-dark(#791f1f, #f7c1c1); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 16px; }
+.controls button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; cursor: pointer; }
+.controls label { display: flex; gap: 6px; align-items: center; color: var(--text-quiet); }

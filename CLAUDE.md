@@ -19,6 +19,7 @@ Read what the task needs, not everything.
 | Know why something is the way it is | [docs/adr/](docs/adr/README.md) |
 | Decide where code goes, or use the core | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Write the spec of a feature | [docs/features/_TEMPLATE.md](docs/features/_TEMPLATE.md) |
+| Build a screen | The approved sketches, in [docs/design/](docs/design/README.md) |
 
 ## The face is private
 
