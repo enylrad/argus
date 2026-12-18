@@ -30,7 +30,7 @@ Phases 1 to 6 end with the owner trying it on their phone.
 | `[x]` | ktlint, detekt, lint, coverage, hooks, guards and CI · [#4](https://github.com/enylrad/argus/pull/4) [#5](https://github.com/enylrad/argus/pull/5) [#6](https://github.com/enylrad/argus/pull/6) | high | A wrong message or a broken test does not get through |
 | `[x]` | `quality/`: tests of the architecture, the documents and hidden debt · [#10](https://github.com/enylrad/argus/pull/10) [#11](https://github.com/enylrad/argus/pull/11) [#12](https://github.com/enylrad/argus/pull/12) | extra | Each rule fires when it is broken |
 | `[ ]` | `core/feature` and Metro graph (entry points ready for `debug`/`lab`/`release` and `panelApp`) | max | A module can contribute a `Feature` without touching `shared` internals |
-| `[ ]` | Navigation 3 and `feature/settings` with "About" | high | Removing the feature is deleting its module and its registration |
+| `[ ]` | Navigation 3 and `feature/settings` with "About" | high | Removing the feature is deleting its module and one line |
 
 ## Phase 1. Trial
 
