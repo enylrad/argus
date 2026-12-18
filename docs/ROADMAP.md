@@ -164,5 +164,6 @@ What is put off on purpose. An entry leaves when it is paid.
 | What | Why | Since | Until |
 | --- | --- | --- | --- |
 | detekt is an alpha version | The last stable one neither runs on JDK 25 nor reads Kotlin 2 | 2026-12-18 | detekt 2.0 |
+| detekt runs in a process of its own, which is slower | Inside the one of Gradle it [keeps the jars of the modules open](https://github.com/detekt/detekt/issues/9793) | 2026-12-18 | The version of detekt that closes them |
 | The look of the app is a placeholder: black and white, in `core/designsystem` | The real colors, type and spacing have not been chosen yet | 2026-12-18 | Phase 2 |
 | The shared code compiles for iOS, but its tests do not run there | It needs a Mac | 2026-12-18 | iOS |
