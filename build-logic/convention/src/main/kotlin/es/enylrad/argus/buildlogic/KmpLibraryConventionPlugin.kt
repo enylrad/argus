@@ -1,6 +1,7 @@
 package es.enylrad.argus.buildlogic
 
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import com.android.build.api.dsl.Lint
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -16,14 +17,19 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.multiplatform")
         pluginManager.apply("com.android.kotlin.multiplatform.library")
+        // Without it nothing looks at the Android code of a shared module, not even the lint of the app.
+        pluginManager.apply("com.android.lint")
         configureKtlint()
         configureDetekt("detektMainAndroid", "detektMainJvm", "detektTestJvm")
 
+        // This one is for the code of the JVM; the Android target has its own, below.
+        extensions.configure<Lint> { refuseWarnings() }
         extensions.configure<KotlinMultiplatformExtension> {
             extensions.configure<KotlinMultiplatformAndroidLibraryTarget>("android") {
                 namespace = modulePackage
                 compileSdk { useVersionOf(libs) }
                 minSdk = libs.intVersion("minSdk")
+                lint { refuseWarnings() }
                 compilerOptions {
                     jvmTarget.set(ArgusJvmTarget)
                 }

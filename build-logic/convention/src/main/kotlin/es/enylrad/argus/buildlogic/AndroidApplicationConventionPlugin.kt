@@ -25,6 +25,11 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 targetCompatibility = ArgusJavaVersion
             }
             buildFeatures.compose = true
+            lint {
+                refuseWarnings()
+                // A resource can be declared in a module and used in another.
+                checkDependencies = true
+            }
         }
         extensions.configure<KotlinAndroidProjectExtension> {
             compilerOptions {
