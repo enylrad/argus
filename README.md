@@ -14,7 +14,7 @@ It needs the Android SDK (API 37.2) and a JDK 17 or later; on Windows, the one i
 | --- | --- |
 | `./gradlew :androidApp:installDebug` | Installs the app on the connected phone |
 | `./gradlew :panelApp:run` | Opens the panel on the computer |
-| `./gradlew check` | Runs every check: tests and their coverage, style, detekt, lint, and that the shared code compiles for iOS |
+| `./gradlew check` | Runs every check: tests and their coverage, style, detekt, lint, the documents, and that the shared code compiles for iOS |
 | `./gradlew ktlintFormat` | Fixes the style of the Kotlin code |
 
 To change the code, turn on the git hooks once in each clone. They need [Node.js](https://nodejs.org) 24:
@@ -33,6 +33,7 @@ These are the modules today. [The architecture](docs/ARCHITECTURE.md) says which
 | `androidApp` | The app for the phone |
 | `panelApp` | The panel for the computer, to see on a big screen what the phone sees |
 | `shared` | What both have in common |
+| `quality` | The tests about the repository itself. For now, about its documents |
 | `build-logic` | The Gradle setup every module shares |
 | `tooling` | The checks that are not about Kotlin, run by the git hooks, by CI and by Claude Code |
 

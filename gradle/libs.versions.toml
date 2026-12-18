@@ -56,5 +56,6 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 # Convention plugins (build-logic).
 argus-android-application = { id = "argus.android.application" }
 argus-desktop-application = { id = "argus.desktop.application" }
+argus-jvm-tests = { id = "argus.jvm.tests" }
 argus-kmp-library = { id = "argus.kmp.library" }
 argus-kmp-compose = { id = "argus.kmp.compose" }
