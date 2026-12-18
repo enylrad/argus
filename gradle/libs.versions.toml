@@ -1,0 +1,48 @@
+[versions]
+# SDK levels shared by every module (read by the build-logic convention plugins).
+# Compose 1.13 needs 37.1 or later to compile.
+compileSdk = "37"
+compileSdkMinor = "2"
+targetSdk = "37"
+# Android 12, the first one where LiteRT can use the NPU.
+minSdk = "31"
+
+# Kotlin documents which Android plugin and Gradle versions it is tested with: raise the three together.
+# https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html
+agp = "9.4.1"
+kotlin = "2.5.0"
+
+activityCompose = "1.13.1"
+composeMultiplatform = "1.13.0"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+compose-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "composeMultiplatform" }
+compose-ui = { group = "org.jetbrains.compose.ui", name = "ui", version.ref = "composeMultiplatform" }
+compose-ui-test = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "composeMultiplatform" }
+compose-ui-tooling = { group = "org.jetbrains.compose.ui", name = "ui-tooling", version.ref = "composeMultiplatform" }
+compose-ui-tooling-preview = { group = "org.jetbrains.compose.ui", name = "ui-tooling-preview", version.ref = "composeMultiplatform" }
+compose-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
+
+kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+
+# Gradle plugins as libraries, for the build-logic convention plugins.
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "compose-gradle-plugin", version.ref = "composeMultiplatform" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+
+# Convention plugins (build-logic).
+argus-android-application = { id = "argus.android.application" }
+argus-desktop-application = { id = "argus.desktop.application" }
+argus-kmp-library = { id = "argus.kmp.library" }
+argus-kmp-compose = { id = "argus.kmp.compose" }

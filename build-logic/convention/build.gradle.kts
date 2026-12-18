@@ -1,0 +1,45 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    `kotlin-dsl`
+}
+
+group = "es.enylrad.argus.buildlogic"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    compileOnly(libs.android.gradlePlugin)
+    compileOnly(libs.kotlin.gradlePlugin)
+    compileOnly(libs.compose.multiplatform.gradlePlugin)
+}
+
+gradlePlugin {
+    plugins {
+        register("androidApplication") {
+            id = "argus.android.application"
+            implementationClass = "es.enylrad.argus.buildlogic.AndroidApplicationConventionPlugin"
+        }
+        register("desktopApplication") {
+            id = "argus.desktop.application"
+            implementationClass = "es.enylrad.argus.buildlogic.DesktopApplicationConventionPlugin"
+        }
+        register("kmpLibrary") {
+            id = "argus.kmp.library"
+            implementationClass = "es.enylrad.argus.buildlogic.KmpLibraryConventionPlugin"
+        }
+        register("kmpCompose") {
+            id = "argus.kmp.compose"
+            implementationClass = "es.enylrad.argus.buildlogic.KmpComposeConventionPlugin"
+        }
+    }
+}
