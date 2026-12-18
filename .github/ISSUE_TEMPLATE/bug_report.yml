@@ -1,0 +1,44 @@
+name: Something doesn't work
+description: Report a bug in Argus.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report it.
+
+        **Issues are public.** Never post a photo, a screenshot or a recording with a real face.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, in order. The light, glasses and the distance to the phone can matter.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Argus version or commit
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 10 Pro, Android 17"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue shows no real face and no data of a real person.
+          required: true
