@@ -93,10 +93,14 @@ Every shared module compiles for Android, for the JVM (the panel and the fast te
 such as `core/camera` (Android-only at first) use a platform convention plugin or empty stubs until another platform
 arrives. `core/inference` and `core/storage` are born in phase 5, when something needs them.
 
-**Where a feature is listed.** `shared` lists the ones every build has, one line each. The graph of Metro is completed
-at each entry point (every build of `androidApp`, and `panelApp`), so a feature that only some builds have is listed
-there instead. That is how `feature/panel-link` reaches `debug`, `lab` and the panel without entering `shared` or the
-published build.
+**Where a feature is listed.** In `shared/build.gradle.kts`, one line each: `api(projects.feature.<name>)`. No code
+names it. The feature announces itself with `@ContributesIntoSet(AppScope::class)`, and Metro puts it in the graph of
+each app, `AndroidGraph` and `PanelGraph`. The first one is compiled for each build, so a feature that only some have is
+listed there instead: `feature/panel-link`, with `debugImplementation` and `labImplementation` in `androidApp` and
+`implementation` in `panelApp`, never enters `shared` or the published build.
+
+The build refuses a feature that would not reach the graph: one that is not public, or one listed with
+`implementation` in `shared`, where the apps cannot see it.
 
 ## Who may use what
 

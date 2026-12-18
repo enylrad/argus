@@ -10,6 +10,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ArgusApp(features = emptySet()) }
+        val features = (application as ArgusApplication).features
+        setContent { ArgusApp(features) }
     }
 }
