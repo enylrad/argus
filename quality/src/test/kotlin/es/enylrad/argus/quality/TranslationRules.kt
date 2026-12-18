@@ -8,6 +8,7 @@ private val ProductLocales = listOf("es")
 
 private val BaseStrings = Regex("""^(.+/src/commonMain/composeResources)/values/strings\.xml$""")
 private val LocaleStrings = Regex("""^(.+/src/commonMain/composeResources)/values-([a-z]{2})/strings\.xml$""")
+private val TextTags = listOf("string", "plurals", "string-array")
 private val FormatPlaceholder = Regex("""%(?:\d+\$)?[-+# 0,(]*(?:\d+)?(?:\.\d+)?[sdfxXeEgGcbBhH]""")
 
 /**
@@ -82,18 +83,23 @@ private fun compareEntries(
 
 private data class StringEntry(val text: String, val translatable: Boolean)
 
+/** The texts of a file by their name. A plural or a list can be named like a string, so theirs starts with its kind. */
 private fun parseStrings(xml: String): Map<String, StringEntry> {
-    val tags = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-        .parse(xml.byteInputStream()).getElementsByTagName("string")
+    val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml.byteInputStream())
     return buildMap {
-        for (index in 0 until tags.length) {
-            val element = tags.item(index) as Element
-            val name = element.getAttribute("name")
-            val translatable = element.getAttribute("translatable") != "false"
-            put(name, StringEntry(text = element.textContent, translatable = translatable))
+        for (tag in TextTags) {
+            val elements = document.getElementsByTagName(tag)
+            for (index in 0 until elements.length) {
+                val element = elements.item(index) as Element
+                val name = element.getAttribute("name")
+                val translatable = element.getAttribute("translatable") != "false"
+                val key = if (tag == "string") name else "$tag $name"
+                put(key, StringEntry(text = element.textContent, translatable = translatable))
+            }
         }
     }
 }
 
-private fun placeholdersOf(text: String): List<String> =
-    FormatPlaceholder.findAll(text.replace("%%", "")).map { it.value }.sorted().toList()
+/** Without counting how many times each one is used: a language can repeat it, or have more quantities in a plural. */
+private fun placeholdersOf(text: String): Set<String> =
+    FormatPlaceholder.findAll(text.replace("%%", "")).map { it.value }.toSet()

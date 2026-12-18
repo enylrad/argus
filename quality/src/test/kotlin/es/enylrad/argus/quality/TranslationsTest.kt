@@ -56,6 +56,35 @@ class TranslationsTest {
     }
 
     @Test
+    fun pluralsAndListsAreTranslatedToo() {
+        val blinks = """<plurals name="blinks"><item quantity="other">%1${'$'}d blinks</item></plurals>"""
+        val views = """<string-array name="views"><item>Sleep</item></string-array>"""
+
+        val expected = listOf(
+            "$ES: missing translation for \"plurals blinks\"",
+            "$ES: missing translation for \"string-array views\"",
+        )
+        val found = missingTranslations(madeUpRepository(EN to resources(blinks, views), ES to resources()))
+        assertEquals(expected, found)
+    }
+
+    /** Spanish has a quantity for millions that English lacks. */
+    @Test
+    fun aPluralMayHaveOtherQuantities() {
+        val en = resources("""<plurals name="blinks"><item quantity="other">%1${'$'}d blinks</item></plurals>""")
+        val es = resources(
+            """
+                <plurals name="blinks">
+                    <item quantity="many">%1${'$'}d de parpadeos</item>
+                    <item quantity="other">%1${'$'}d parpadeos</item>
+                </plurals>
+            """.trimIndent(),
+        )
+
+        assertEquals(emptyList(), missingTranslations(madeUpRepository(EN to en, ES to es)))
+    }
+
+    @Test
     fun mismatchedPlaceholdersAreFound() {
         val en = resources("""<string name="age">Around %1${'$'}d years</string>""")
         val es = resources("""<string name="age">Alrededor de %1${'$'}s años</string>""")
