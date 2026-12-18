@@ -41,6 +41,10 @@ gradlePlugin {
             id = "argus.desktop.application"
             implementationClass = "es.enylrad.argus.buildlogic.DesktopApplicationConventionPlugin"
         }
+        register("jvmTests") {
+            id = "argus.jvm.tests"
+            implementationClass = "es.enylrad.argus.buildlogic.JvmTestsConventionPlugin"
+        }
         register("kmpLibrary") {
             id = "argus.kmp.library"
             implementationClass = "es.enylrad.argus.buildlogic.KmpLibraryConventionPlugin"
