@@ -28,7 +28,7 @@ Phases 1 to 6 end with the owner trying it on their phone.
 | `[x]` | What Argus is: these documents, the first decisions and the sketches · [#7](https://github.com/enylrad/argus/pull/7) [#8](https://github.com/enylrad/argus/pull/8) [#9](https://github.com/enylrad/argus/pull/9) | extra | Every decision taken so far is written |
 | `[x]` | Skeleton: Gradle, `build-logic`, `shared`, `androidApp`, `panelApp` · [#2](https://github.com/enylrad/argus/pull/2) [#3](https://github.com/enylrad/argus/pull/3) | high | The app opens on `Test_Phone`, the panel on Windows, and the shared code compiles for iOS |
 | `[x]` | ktlint, detekt, lint, coverage, hooks, guards and CI · [#4](https://github.com/enylrad/argus/pull/4) [#5](https://github.com/enylrad/argus/pull/5) [#6](https://github.com/enylrad/argus/pull/6) | high | A wrong message or a broken test does not get through |
-| `[ ]` | `quality/`: tests of the architecture, the documents and hidden debt · [#10](https://github.com/enylrad/argus/pull/10) | extra | Each rule fires when it is broken |
+| `[ ]` | `quality/`: tests of the architecture, the documents and hidden debt · [#10](https://github.com/enylrad/argus/pull/10) [#11](https://github.com/enylrad/argus/pull/11) | extra | Each rule fires when it is broken |
 | `[ ]` | `core/feature`, Metro, navigation, and `feature/settings` with "About" | max | Removing the feature is deleting its module and one line |
 | `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and hooks, and `docs/REUSE.md`, on taking all this to another Kotlin repository | medium | The four commands work, each with its level; `/core-pr` always with max |
 
