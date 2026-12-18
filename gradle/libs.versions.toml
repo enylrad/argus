@@ -20,6 +20,7 @@ ktlint = "1.8.0"
 # The first detekt that runs on JDK 25 and reads Kotlin 2.x; 1.23, the last stable one, does neither.
 detekt = "2.0.0-alpha.7"
 kover = "0.9.11"
+konsist = "1.0.0-beta.1"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
@@ -32,6 +33,7 @@ compose-ui-tooling = { group = "org.jetbrains.compose.ui", name = "ui-tooling", 
 compose-ui-tooling-preview = { group = "org.jetbrains.compose.ui", name = "ui-tooling-preview", version.ref = "composeMultiplatform" }
 compose-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
 
+konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 
 # Gradle plugins as libraries, for the build-logic convention plugins.

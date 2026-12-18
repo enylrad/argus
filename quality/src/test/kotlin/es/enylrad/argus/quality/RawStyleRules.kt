@@ -8,7 +8,7 @@ private val HomeOfStyle = Regex("""^core/designsystem/|^androidApp/src/main/res/
 /** Tests write the value they expect by hand, and Gradle draws nothing. */
 private val DrawsNothing = Regex("""/src/\w*[tT]est/|^build-logic/|\.kts$""")
 
-private val KotlinComment = Regex("""/\*[\s\S]*?\*/|//.*""")
+val KotlinComment = Regex("""/\*[\s\S]*?\*/|//.*""")
 private val XmlComment = Regex("""<!--[\s\S]*?-->""")
 
 private val RawInKotlin = listOf(
