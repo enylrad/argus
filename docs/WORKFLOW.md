@@ -18,7 +18,8 @@ Anything a new session needs to know must be in the repository: if it is only in
 
 ## Effort
 
-Each piece of work says the effort level it is done with. The session is set to it before starting, every time.
+Each piece of work says in the [roadmap](ROADMAP.md) the effort level it is done with. The session is set to it before
+starting, every time.
 
 | Level | For |
 | --- | --- |
@@ -52,11 +53,27 @@ A review looks, in this order, for: something the spec asks for and is missing; 
 be stored or seen by who should not; a lost camera, face or connection that was not considered; a responsibility in the
 wrong place; code that could be simpler. Each finding says its file, what would go wrong and whether it blocks.
 
+## Checks
+
+| Moment | What is checked |
+| --- | --- |
+| Claude runs a command | It does not skip the hooks, rewrite pushed history, push to the main branches, approve or merge |
+| `git commit` | The message, and the style of the Kotlin code |
+| `git push` | Tests, coverage, detekt, lint, the two apps, and that the shared code compiles for iOS |
+| Before the pull request | Faults put on purpose in the logic that changed. From phase 2, when there is logic |
+| Pull request | All of it again, on a clean machine. It cannot be merged without it |
+
+The tests of `quality/` join the push when they exist. Once the core is closed, Claude cannot edit it outside a `core/*`
+branch. If a push takes more than 3 minutes, what is slow moves to the pull request.
+
 ## Documents
 
 | Document | When it changes |
 | --- | --- |
 | `CLAUDE.md` and `.claude/rules` | A rule was missing, or is not needed any more |
+| `docs/VISION.md` | The owner changes what Argus is for |
+| `docs/GLOSSARY.md` | A concept appears |
+| `docs/ROADMAP.md` | In every pull request that finishes a piece of work, and when something is put off |
 | `docs/WORKFLOW.md` | Something in the process failed |
 | `docs/adr/` | With the decision. Never rewritten: superseded |
 | `docs/features/<name>.md` | In every pull request of the feature |

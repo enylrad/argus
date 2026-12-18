@@ -12,7 +12,10 @@ Read what the task needs, not everything.
 
 | To | Read |
 | --- | --- |
-| Follow the process, or know how much effort a task takes | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Know what Argus is, and what it is not | [docs/VISION.md](docs/VISION.md) |
+| Name anything | [docs/GLOSSARY.md](docs/GLOSSARY.md), always |
+| Follow the process, or know what each level of effort is for | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Work on a pull request, or put something off | Its entry in [docs/ROADMAP.md](docs/ROADMAP.md), or the accepted debt there |
 | Know why something is the way it is | [docs/adr/](docs/adr/README.md) |
 | Write the spec of a feature | [docs/features/_TEMPLATE.md](docs/features/_TEMPLATE.md) |
 
