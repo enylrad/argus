@@ -33,6 +33,7 @@ These are the modules today. [The architecture](docs/ARCHITECTURE.md) says which
 | `androidApp` | The app for the phone |
 | `panelApp` | The panel for the computer, to see on a big screen what the phone sees |
 | `shared` | What both have in common |
+| `core/…` | What every feature needs, each thing in its module |
 | `quality` | The tests about the repository itself: its architecture, its documents and hidden debt |
 | `build-logic` | The Gradle setup every module shares |
 | `tooling` | The checks that are not about Kotlin, run by the git hooks, by CI and by Claude Code |

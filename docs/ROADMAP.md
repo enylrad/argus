@@ -53,7 +53,7 @@ report in `docs/research/` that answers:
 | `[ ]` | Spec | max |
 | `[ ]` | `core/vision` and `core/session`, with the drawn face in `core/testing` | max |
 | `[ ]` | `core/camera` | extra |
-| `[ ]` | `core/designsystem` | high |
+| `[ ]` | `core/designsystem`: the real look, in the place of the placeholder | high |
 | `[ ]` | `feature/live`: the camera, the lines, the answers below, and the measures of eyes, head, gestures and image | high |
 | `[ ]` | Review: the core | max |
 | `[ ]` | Review: the screen | extra |
@@ -164,5 +164,5 @@ What is put off on purpose. An entry leaves when it is paid.
 | What | Why | Since | Until |
 | --- | --- | --- | --- |
 | detekt is an alpha version | The last stable one neither runs on JDK 25 nor reads Kotlin 2 | 2026-12-18 | detekt 2.0 |
-| The look of the app is a placeholder, with its colors in `shared` | There is no design system yet | 2026-12-18 | Phase 2 |
+| The look of the app is a placeholder: black and white, in `core/designsystem` | The real colors, type and spacing have not been chosen yet | 2026-12-18 | Phase 2 |
 | The shared code compiles for iOS, but its tests do not run there | It needs a Mac | 2026-12-18 | iOS |
