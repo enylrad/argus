@@ -1,0 +1,151 @@
+# Architecture
+
+How Argus is built and where each thing goes. The reasons, and what was discarded, are in the
+[decisions](adr/README.md).
+
+**This is the approved design, not what exists.** Today there are `androidApp`, `panelApp`, `shared`, `build-logic` and
+`tooling`. As each contract is written, the code becomes the truth and this page keeps only what the code cannot say.
+
+## The idea
+
+Everything Argus may learn to do fits in one of three places: a source, a detector or an output.
+
+```
+SOURCES            SESSION (core)                    DETECTORS (features)       OUTPUTS
+phone camera ──┐                                     ┌ asleep? ────┐            ┌ phone: camera with lines
+drawn face ────┼─► observation ─► single session ───►┼ is it me? ──┼─► reading ─►┼ panel: the same, and charts
+(board, watch) ┘   one per image                     └ how old? ───┘            └ (light, buzzer…)
+```
+
+An **observation** is numbers: how open the eyes and the mouth are, where the head points and the 478 landmarks of the
+face. A **reading** is what a detector concludes from them.
+
+```kotlin
+/** Where observations come from: the camera, a drawn face, a recording. */
+interface ObservationSource { fun observations(): Flow<FaceObservation> }
+
+/** Turns what is seen over time into a reading: awake, it is me, around 34. */
+interface Detector<out Reading : Any> { fun readings(observations: Flow<FaceObservation>): Flow<Reading> }
+
+/** Where results go besides the screen: the panel, a sound, a light. */
+interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
+
+/** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
+data class Measure(val id: MeasureId, val unit: MeasureUnit, val range: ClosedFloatingPointRange<Float>)
+
+/** Everything a feature brings to the app. Adding one is its module plus one line in `shared`. */
+interface Feature {
+    val id: FeatureId
+    val measures: List<Measure>
+    val detector: Detector<*>?
+    val overlay: CameraOverlay?
+    val liveCard: LiveCard?
+    val settings: SettingsSection?
+    val destinations: Destinations?
+}
+```
+
+- **The time travels inside each observation** ([ADR 0002](adr/0002-numbers-with-their-own-time.md)). Tests do not wait,
+  and a recording gives the same result at any speed.
+- **Identity and age also ask for a crop of the face.** It is analyzed on the phone and lives only in memory.
+- **The camera belongs to the session, not to a screen** ([ADR 0004](adr/0004-the-session-owns-the-camera.md)). Watching
+  in the background will be one more module.
+
+## The modules
+
+```
+androidApp/          the app of the phone: start, permissions, icon and signature
+panelApp/            the panel for Windows
+shared/              joins the pieces: the list of features, navigation and theme
+core/vision          what is seen: FaceObservation, its calculations and ObservationSource
+core/camera          CameraX and MediaPipe; only Android for now
+core/session         WatchSession: turns on, stops, measures and hands out
+core/feature         the Feature contract
+core/telemetry       the messages between phone and panel (numbers and image) and the format of the recordings
+core/designsystem    colors, sizes, components and charts
+core/testing         the drawn face and the stand-ins for tests
+feature/live         the live camera with the lines and the data, on the phone and on the panel
+feature/device       temperature, battery, memory and sensors of the phone
+feature/panel-link   the connection with the panel; not in the published build
+feature/…            drowsiness, identity, age, settings
+quality/             tests of the architecture, the documents and hidden debt
+build-logic/         the Gradle setup every module shares
+tooling/             the checks that are not about Kotlin
+```
+
+Every shared module compiles for Android, for the JVM (the panel and the fast tests) and for iOS. `core/inference` and
+`core/storage` are born in phase 5, when something needs them.
+
+## Who may use what
+
+The tests of `quality/` watch each rule, and each has an example that breaks it to prove that it fires.
+
+1. A feature does not import another one, except its `contract/`.
+2. The core does not import features, and has no word of drowsiness, identity or age.
+3. `model/` does not know Compose, Android or the network.
+4. Only `core/camera` uses CameraX and MediaPipe. Only `core/designsystem` uses Material 3, raw colors and raw sizes.
+5. The image can only leave the phone through `feature/panel-link`, which is not in the published build. That build has
+   no Internet permission either.
+
+**The core closes at the end of phase 3.** From then on it only changes in `core/*` branches, with an ADR if its
+interface changes.
+
+## A feature
+
+| Folder | Holds |
+| --- | --- |
+| `model/` | Its rules, in pure Kotlin: what it concludes and from what |
+| `data/` | What it reads or keeps |
+| `ui/` | Its card, its overlay, its screens and its settings |
+| `contract/` | What others may use, only if somebody needs it |
+
+Beside them is its manifest, the `Feature` it hands to `shared`. Folders appear when there is something to put in them.
+
+| Need | Where it goes |
+| --- | --- |
+| A new number to watch | A `Measure` in the manifest. The list, the charts, the recordings and the CSV take it from there |
+| A conclusion about the face | The detector of a feature |
+| Something drawn over the camera | The overlay of the feature that concludes it |
+| A new camera or device | A source or an output; the rest does not notice |
+| A color, a spacing or a timing | `core/designsystem` |
+| A stand-in for a test | `core/testing` |
+
+## The phone and the panel
+
+Both are made from the same features: the lines and the cards are the same code, and repeating a recording runs the
+same logic.
+
+- **The connection.** The panel listens only inside the computer, and the phone reaches it through the USB cable
+  (`adb reverse`). Nothing is open on the network.
+- **The messages.** The phone sends the numbers and the compressed image. Each image carries its time, so on the panel
+  the lines fall on the very image they came from. The video can be turned off.
+- **The recordings.** Numbers, made on the panel or on the phone, and always opened on the panel.
+
+| Build | For | Speed | Panel | Internet permission |
+| --- | --- | --- | --- | --- |
+| `debug` | Developing | Slower | Yes | Yes, the cable needs it |
+| `lab` | Measuring | As published | Yes | Yes, the cable needs it |
+| `release` | Anybody | As published | No | No |
+
+## Technology
+
+Versions chosen on 2026-12-18. Once a piece is in `gradle/libs.versions.toml`, that file rules.
+
+| Piece | Choice | Why |
+| --- | --- | --- |
+| Face and eyes | MediaPipe Face Landmarker 1.5.0 | One model gives the landmarks, the gestures and where the head points ([ADR 0005](adr/0005-mediapipe-for-the-face.md)) |
+| Camera | CameraX 1.7.0 | It drops the images that arrive late and is drawn inside Compose |
+| Identity and age | LiteRT | It comes with MediaPipe and runs on the CPU, the GPU or the NPU |
+| Joining the pieces | Metro 1.6.1 | A missing dependency does not compile ([ADR 0007](adr/0007-metro-joins-the-pieces.md)) |
+| Navigation | Navigation 3, 1.2.0 | Each feature brings its screens. [Outside Android](https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html) each destination needs its serializer |
+| Panel | Compose for desktop 1.13.0 and Ktor 3.6.3 | The computer listens and the phones connect, also an iPhone one day |
+| Base | Kotlin 2.5.0, AGP 9.4.1 and Gradle 9.6.0 | The newest set [Kotlin documents](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html). If a piece does not fit, Kotlin 2.4.21 |
+
+## Known risks
+
+| Risk | What contains it |
+| --- | --- |
+| Young tools: detekt 2 (alpha), Konsist for the architecture tests (beta), Kotlin's check of public interfaces (experimental) | They live in `build-logic` and `quality`: they can be replaced without touching the app |
+| MediaPipe sends statistics of use | The published build cannot send anything ([ADR 0006](adr/0006-the-image-leaves-only-by-cable.md)) |
+| The lines arrive later than the image | Each image carries its time, and phase 1 measures the delay on a phone |
+| The core grows until everything depends on it | The second rule, and closing it at the end of phase 3 |

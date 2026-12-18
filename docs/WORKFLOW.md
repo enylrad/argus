@@ -75,6 +75,7 @@ branch. If a push takes more than 3 minutes, what is slow moves to the pull requ
 | `docs/GLOSSARY.md` | A concept appears |
 | `docs/ROADMAP.md` | In every pull request that finishes a piece of work, and when something is put off |
 | `docs/WORKFLOW.md` | Something in the process failed |
+| `docs/ARCHITECTURE.md` | In the pull request that changes the architecture |
 | `docs/adr/` | With the decision. Never rewritten: superseded |
 | `docs/features/<name>.md` | In every pull request of the feature |
 
