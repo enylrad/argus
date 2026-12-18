@@ -15,6 +15,7 @@ Read what the task needs, not everything.
 | Follow the process, or know how much effort a task takes | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Know why something is the way it is | [docs/adr/](docs/adr/README.md) |
 | Write the spec of a feature | [docs/features/_TEMPLATE.md](docs/features/_TEMPLATE.md) |
+| Build a screen | The approved sketches, in [docs/design/](docs/design/README.md) |
 
 ## The face is private
 

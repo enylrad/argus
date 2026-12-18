@@ -60,6 +60,7 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | `docs/WORKFLOW.md` | Something in the process failed |
 | `docs/adr/` | With the decision. Never rewritten: superseded |
 | `docs/features/<name>.md` | In every pull request of the feature |
+| `docs/design/` | Never: it is what was approved before building. Previews say how a screen looks |
 
 `.claude/rules/general/` names nothing of this repository, so it can be copied to another. A new rule goes there only if
 it would be true with another language and another product.

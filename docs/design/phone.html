@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus, sketch of the phone</title>
+<link rel="stylesheet" href="sketch.css">
+<style>
+body { max-width: 420px; }
+.phone { width: 230px; margin: 0 auto; padding: 12px; border-radius: 28px; }
+.phone .camera { height: 328px; border-radius: 16px; }
+.phone .chips { padding: 12px 2px 4px; }
+.controls { justify-content: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="frame phone">
+    <svg id="camera" class="camera" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawn face with the lines Argus draws over it"></svg>
+    <div class="chips"><span class="chip" id="state">Awake</span><span class="chip">It is you</span><span class="chip">≈ 34 years</span></div>
+  </div>
+  <div class="controls">
+    <button data-action="closeEyes">Close the eyes</button>
+    <button data-action="yawn">Yawn</button>
+    <button data-action="nod">Nod</button>
+    <label><input type="checkbox" id="mesh" checked> Full mesh</label>
+  </div>
+</main>
+<script src="face.js"></script>
+<script>
+const [camera, state, mesh] = ['camera', 'state', 'mesh'].map(id => document.getElementById(id))
+animateFace(face => {
+  camera.innerHTML = drawFace(face, mesh.checked)
+  showState(state, face)
+})
+</script>
+</body>
+</html>
