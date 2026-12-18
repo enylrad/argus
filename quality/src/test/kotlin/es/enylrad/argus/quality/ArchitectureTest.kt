@@ -59,17 +59,15 @@ class ArchitectureTest {
     @Test
     fun aWordOfAFeatureIsFoundInTheCore() {
         val repository = madeUpRepository(
-            "core/session/src/commonMain/kotlin/A.kt" to "val image = 1\nval lastYawns = message // FACEPRINT",
+            "core/session/src/commonMain/kotlin/A.kt" to "val image = 1\nval lastYawns = message // MIN_AGE",
             "core/identity/build.gradle.kts" to "",
-            "core/vision/src/commonMain/kotlin/Matrix.kt" to
-                "val identity = Matrix.identity()\nval frameAge = 1\nval keepAwake = true",
             "core/camera/src/androidMain/kotlin/B.kt" to "val usage = LocalLifecycleOwner.current",
             "feature/age/src/commonMain/kotlin/C.kt" to "val age = 34",
         )
 
         val expected = listOf(
             "core/session/src/commonMain/kotlin/A.kt:2: Yawns: the core has no word of a feature",
-            "core/session/src/commonMain/kotlin/A.kt:2: FACEPRINT: the core has no word of a feature",
+            "core/session/src/commonMain/kotlin/A.kt:2: AGE: the core has no word of a feature",
             "core/identity/build.gradle.kts:1: identity: the core has no word of a feature",
         )
         assertEquals(expected, featureWordsInTheCore(repository))

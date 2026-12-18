@@ -99,26 +99,20 @@ fun forbiddenUses(namesByPath: Map<String, Set<String>>): List<String> = namesBy
     }
 
 /**
- * Words of drowsiness, identity and age.
- *
- * Generic engineering words ("owner", "identity", "age", "sleep", "awake") appear in standard Android, math and timing
- * APIs (`LocalLifecycleOwner`, `Matrix.identity`, `frameAge`, `keepScreenAwake`): a review catches those in code,
- * while module and file paths under `core/` still forbid them.
+ * Words of drowsiness, identity and age. "Owner" is left out, because Android also calls so whoever has a lifecycle: a
+ * review has to see that one.
  */
-private val FeatureCodeWords = setOf(
-    "drowsy", "drowsiness", "sleepy", "asleep", "tired", "microsleep", "yawn", "nod", "faceprint",
+private val FeatureWords = setOf(
+    "drowsy", "drowsiness", "sleep", "sleepy", "asleep", "awake", "tired", "microsleep", "yawn", "nod",
+    "identity", "faceprint", "age",
 )
-private val FeaturePathWords = FeatureCodeWords + setOf("identity", "age", "sleep", "awake")
 private val Word = Regex("""[A-Z]?[a-z]+|[A-Z]+(?![a-z])""")
 private val CoreCode = Regex("""^core/.*\.(kts?|xml)$""")
 
-/** Words of a feature in the core, also inside a name (`lastYawns`), a comment, a text or the path of a file. */
+/** Words of a feature in the core, also inside a name (`ageRange`), a comment, a text or the path of a file. */
 fun featureWordsInTheCore(repository: Repository): List<String> = repository.paths.filter(CoreCode::matches)
-    .flatMap { path ->
-        featureWordsIn(path, path, FeaturePathWords) +
-            featureWordsIn(path, repository.read(path), FeatureCodeWords)
-    }
+    .flatMap { path -> featureWordsIn(path, path) + featureWordsIn(path, repository.read(path)) }
 
-private fun featureWordsIn(path: String, text: String, forbidden: Set<String>): List<String> = Word.findAll(text)
-    .filter { word -> word.value.lowercase().let { it in forbidden || it.removeSuffix("s") in forbidden } }
+private fun featureWordsIn(path: String, text: String): List<String> = Word.findAll(text)
+    .filter { word -> word.value.lowercase().let { it in FeatureWords || it.removeSuffix("s") in FeatureWords } }
     .problems(path, text, "the core has no word of a feature")
