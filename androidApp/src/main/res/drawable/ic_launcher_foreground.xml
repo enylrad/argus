@@ -1,0 +1,15 @@
+<!-- An open eye. A placeholder until the look of the app is settled. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M26,54 C38,37 70,37 82,54 C70,71 38,71 26,54 Z"
+        android:strokeWidth="5"
+        android:strokeColor="@color/ic_launcher_eye"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/ic_launcher_eye"
+        android:pathData="M54,45 A9,9 0 1,1 54,63 A9,9 0 1,1 54,45 Z" />
+</vector>
