@@ -9,10 +9,12 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | --- | --- | --- | --- |
 | Image | One image of the camera, with the time it was taken | Frame, picture, photo | Imagen |
 | Observation | What is measured in one image: how open the eyes and the mouth are, where the head points, the landmarks | Result, sample | Observación |
+| Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
 | Openness | How open an eye or the mouth is, from 0 (closed) to 1 | Ratio, score | Apertura |
 | Gesture | One of the 52 movements of a face, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
 | Measure | One number worth watching, with its name, its unit and its range | Metric, stat, value | Dato |
+| Measurement | One number of a measure, with its own time | Sample, data point | Valor |
 | Reading | What a detector concludes: awake, it is you, around 34 | Prediction, state | Lectura |
 | Event | Something that happens at a moment: a microsleep, a yawn, a nod, looking away, leaving | Incident, notice | Suceso |
 | Alert | The vibration and the sound when somebody falls asleep | Alarm, notification | Aviso |
@@ -33,7 +35,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 
 | Term | Meaning | Not |
 | --- | --- | --- |
-| Source | Where observations come from: the camera, a drawn face, a recording | Input, provider |
+| Source | Where observations or measures come from: the camera, a drawn face, a recording, phone sensors | Input, provider |
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |

@@ -29,8 +29,8 @@ Phases 1 to 6 end with the owner trying it on their phone.
 | `[x]` | Skeleton: Gradle, `build-logic`, `shared`, `androidApp`, `panelApp` · [#2](https://github.com/enylrad/argus/pull/2) [#3](https://github.com/enylrad/argus/pull/3) | high | The app opens on `Test_Phone`, the panel on Windows, and the shared code compiles for iOS |
 | `[x]` | ktlint, detekt, lint, coverage, hooks, guards and CI · [#4](https://github.com/enylrad/argus/pull/4) [#5](https://github.com/enylrad/argus/pull/5) [#6](https://github.com/enylrad/argus/pull/6) | high | A wrong message or a broken test does not get through |
 | `[x]` | `quality/`: tests of the architecture, the documents and hidden debt · [#10](https://github.com/enylrad/argus/pull/10) [#11](https://github.com/enylrad/argus/pull/11) [#12](https://github.com/enylrad/argus/pull/12) | extra | Each rule fires when it is broken |
-| `[ ]` | `core/feature`, Metro, navigation, and `feature/settings` with "About" | max | Removing the feature is deleting its module and one line |
-| `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and hooks, and `docs/REUSE.md`, on taking all this to another Kotlin repository | medium | The four commands work, each with its level; `/core-pr` always with max |
+| `[ ]` | `core/feature` and Metro graph (entry points ready for `debug`/`lab`/`release` and `panelApp`) | max | A module can contribute a `Feature` without touching `shared` internals |
+| `[ ]` | Navigation 3 and `feature/settings` with "About" | high | Removing the feature is deleting its module and one line |
 
 ## Phase 1. Trial
 
@@ -57,6 +57,7 @@ report in `docs/research/` that answers:
 | `[ ]` | `feature/live`: the camera, the lines, the answers below, and the measures of eyes, head, gestures and image | high |
 | `[ ]` | Review: the core | max |
 | `[ ]` | Review: the screen | extra |
+| `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and hooks, and `docs/REUSE.md`, once the workflow has been proved on a real feature | medium |
 
 **Closes when** the lines follow the face without a delay that can be noticed, closing the eyes shows at once, leaving
 the app turns the camera off and coming back turns it on, and the emulator works with the drawn face.
