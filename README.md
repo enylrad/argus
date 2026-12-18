@@ -13,7 +13,7 @@ It needs the Android SDK (API 37.2) and a JDK 17 or later; on Windows, the one i
 | --- | --- |
 | `./gradlew :androidApp:installDebug` | Installs the app on the connected phone |
 | `./gradlew :panelApp:run` | Opens the panel on the computer |
-| `./gradlew check` | Runs the tests, the style and the lint of every module, and compiles the shared code for iOS |
+| `./gradlew check` | Runs every check: tests and their coverage, style, detekt, lint, and that the shared code compiles for iOS |
 | `./gradlew ktlintFormat` | Fixes the style of the Kotlin code |
 
 To change the code, turn on the git hooks once in each clone. They need [Node.js](https://nodejs.org) 24:
