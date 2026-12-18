@@ -57,7 +57,7 @@ report in `docs/research/` that answers:
 | `[ ]` | `feature/live`: the camera, the lines, the answers below, and the measures of eyes, head, gestures and image | high |
 | `[ ]` | Review: the core | max |
 | `[ ]` | Review: the screen | extra |
-| `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and `docs/REUSE.md`, once the workflow has been proved on a real feature | medium |
+| `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and hooks, and `docs/REUSE.md`, once the workflow has been proved on a real feature | medium |
 
 **Closes when** the lines follow the face without a delay that can be noticed, closing the eyes shows at once, leaving
 the app turns the camera off and coming back turns it on, and the emulator works with the drawn face.
