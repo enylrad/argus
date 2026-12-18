@@ -13,6 +13,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         configureKtlint()
         configureDetekt("detektDebug", "detektDebugUnitTest")
+        lendPublishedBuild()
 
         extensions.configure<ApplicationExtension> {
             compileSdk { useVersionOf(libs) }
