@@ -1,6 +1,7 @@
 package es.enylrad.argus.shared
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,14 +30,26 @@ fun ArgusApp(features: Set<Feature>, modifier: Modifier = Modifier) {
             .background(ArgusColors.background),
         onBack = backStack::goBack,
         entryProvider = entryProvider {
-            entry<Home> { HomeScreen(destinations, onOpen = backStack::open) }
+            entry<Home> { Opaque { HomeScreen(destinations, onOpen = backStack::open) } }
             screens.forEach { screen -> add(screen, goBack = backStack::goBack) }
         },
     )
 }
 
 private fun <Key : NavKey> EntryProviderScope<NavKey>.add(screen: Screen<Key>, goBack: () -> Unit) =
-    addEntryProvider(clazz = screen.key) { key -> screen.content(key, goBack) }
+    addEntryProvider(clazz = screen.key) { key -> Opaque { screen.content(key, goBack) } }
+
+/** Hides the screen behind: while the finger goes back, both are drawn. */
+@Composable
+private fun Opaque(screen: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ArgusColors.background),
+    ) {
+        screen()
+    }
+}
 
 @PreviewLightDark
 @Composable
