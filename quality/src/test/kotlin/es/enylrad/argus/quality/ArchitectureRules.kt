@@ -87,7 +87,10 @@ fun namesUsed(repository: Repository): Map<String, Set<String>> {
 private val OutsideTheApp = Regex("^(quality|build-logic)/")
 
 /** Files that use what the architecture does not let them use. */
-fun forbiddenUses(repository: Repository): List<String> = namesUsed(repository)
+fun forbiddenUses(repository: Repository): List<String> = forbiddenUses(namesUsed(repository))
+
+/** Same check over an already-scanned map from [namesUsed], so tests can scan the repository once. */
+fun forbiddenUses(namesByPath: Map<String, Set<String>>): List<String> = namesByPath
     .filterKeys { path -> !OutsideTheApp.containsMatchIn(path) }
     .flatMap { (path, names) ->
         UseRule.entries.flatMap { rule ->

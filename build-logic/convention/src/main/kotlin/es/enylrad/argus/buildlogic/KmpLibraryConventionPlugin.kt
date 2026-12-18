@@ -26,6 +26,9 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
         // This one is for the code of the JVM; the Android target has its own, below.
         extensions.configure<Lint> { refuseWarnings() }
         extensions.configure<KotlinMultiplatformExtension> {
+            compilerOptions {
+                allWarningsAsErrors.set(true)
+            }
             extensions.configure<KotlinMultiplatformAndroidLibraryTarget>("android") {
                 namespace = modulePackage
                 compileSdk { useVersionOf(libs) }

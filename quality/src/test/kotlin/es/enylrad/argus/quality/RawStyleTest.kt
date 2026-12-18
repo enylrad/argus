@@ -21,7 +21,9 @@ class RawStyleTest {
             "Color.parseColor(text)",
             "parse(\"#04342C\")",
             "Modifier.padding(12.dp)",
+            "Modifier.padding(0.5.dp)",
             "1.5f.sp",
+            "0.sp",
             "Dp(8f)",
         )
         for (code in raw) {
@@ -35,11 +37,33 @@ class RawStyleTest {
             /** As in `val IrisRadius = 6.dp`. */
             Color(packed) // Color.White
             Color.Transparent
+            PaddingValues(0.dp)
             size.dp
             Spacing.medium
         """.trimIndent()
 
         assertEquals(emptyList(), rawStyle(withCode(named), accepted = emptyMap()))
+    }
+
+    @Test
+    fun previewsMayUseLocalCanvasMeasuresWithoutHidingRealCode() {
+        val code = """
+            @PreviewLightDark
+            @Composable
+            private fun CardPreview() {
+                Box(Modifier.size(360.dp)) {
+                    Card()
+                }
+            }
+
+            @Composable
+            fun Card() {
+                Box(Modifier.padding(12.dp))
+            }
+        """.trimIndent()
+
+        val expected = listOf("$CODE:11: 12.dp: name it in core/designsystem and use its name")
+        assertEquals(expected, rawStyle(withCode(code), accepted = emptyMap()))
     }
 
     @Test

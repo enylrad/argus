@@ -12,7 +12,7 @@ import kotlin.test.assertEquals
 
 class ArchitectureTest {
     @Test
-    fun everyFileUsesOnlyWhatItMay() = assertNoProblems(forbiddenUses(thisRepository))
+    fun everyFileUsesOnlyWhatItMay() = assertNoProblems(forbiddenUses(thisRepositoryNames))
 
     @Test
     fun theCoreDoesNotSpeakAboutFeatures() = assertNoProblems(featureWordsInTheCore(thisRepository))
@@ -20,10 +20,8 @@ class ArchitectureTest {
     /** If Konsist stopped understanding the code, every rule would pass. */
     @Test
     fun everyKotlinFileIsRead() {
-        val names = namesUsed(thisRepository)
-
-        assertEquals(thisRepository.paths.filter { it.endsWith(".kt") }.toSet(), names.keys)
-        val app = names.getValue("shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt")
+        assertEquals(thisRepository.paths.filter { it.endsWith(".kt") }.toSet(), thisRepositoryNames.keys)
+        val app = thisRepositoryNames.getValue("shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt")
         assertContains(app, "androidx.compose.ui.graphics.Color")
     }
 
@@ -76,6 +74,7 @@ class ArchitectureTest {
     }
 
     private companion object {
+        val thisRepositoryNames: Map<String, Set<String>> by lazy { namesUsed(thisRepository) }
         val FORBIDDEN = listOf(
             Triple(
                 FeaturesOnlyThroughContracts,

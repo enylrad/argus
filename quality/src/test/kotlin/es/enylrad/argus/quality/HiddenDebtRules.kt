@@ -21,7 +21,7 @@ private val SilencedCheck = listOf(
     """\bshellcheck disable=""",
     """\b(disable|informational) *\+=""",
     """\b(ignoreFailures|ignoreWarnings)\b.*true""",
-    """\b(abortOnError|checkReleaseBuilds|warningsAsErrors)\b.*false""",
+    """\b(abortOnError|checkReleaseBuilds|warningsAsErrors|allWarningsAsErrors)\b.*false""",
     """\bactive: *false""",
     """\bignore\w*: *(?!false)\S""",
     """^ktlint_\S+ *= *disabled""",
