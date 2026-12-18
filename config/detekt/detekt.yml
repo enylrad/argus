@@ -1,0 +1,21 @@
+# Only what differs from detekt's defaults, which apply to everything else (buildUponDefaultConfig).
+
+complexity:
+  LongParameterList:
+    # A composable takes its state and its callbacks as parameters.
+    ignoreAnnotated: ['Composable']
+
+naming:
+  FunctionNaming:
+    # Composables that draw are named like what they draw, in PascalCase.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # A property is the name the number gets: `private val IrisRadius = 6.dp`.
+    ignorePropertyDeclaration: true
+    # An argument's name says what the number is for, not why it has that value.
+    ignoreNamedArgument: false
+  UnusedPrivateFunction:
+    # Previews are private, and only Android Studio calls them.
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']

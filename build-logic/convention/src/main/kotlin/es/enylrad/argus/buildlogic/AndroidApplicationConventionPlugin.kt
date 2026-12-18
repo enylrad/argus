@@ -12,6 +12,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.android.application")
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         configureKtlint()
+        configureDetekt("detektDebug", "detektDebugUnitTest")
 
         extensions.configure<ApplicationExtension> {
             compileSdk { useVersionOf(libs) }
@@ -24,6 +25,11 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 targetCompatibility = ArgusJavaVersion
             }
             buildFeatures.compose = true
+            lint {
+                refuseWarnings()
+                // A resource can be declared in a module and used in another.
+                checkDependencies = true
+            }
         }
         extensions.configure<KotlinAndroidProjectExtension> {
             compilerOptions {
