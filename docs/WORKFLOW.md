@@ -1,0 +1,65 @@
+# Workflow
+
+How a change goes from an idea to `develop`, so that the last feature is as good as the first.
+
+## Sessions
+
+**One session per pull request, one for the spec of each feature, and a different one to review.** Every message sends
+the whole conversation again: a long session spends more and answers worse.
+
+| Situation | Do |
+| --- | --- |
+| Correcting the same pull request, context under 50% | Stay |
+| Another pull request | New session |
+| Two failed corrections of the same thing | New session, saying what was tried |
+| The conversation was compacted | Finish the step, then a new session |
+
+Anything a new session needs to know must be in the repository: if it is only in a conversation, it does not exist.
+
+## Effort
+
+Each piece of work says the effort level it is done with. The session is set to it before starting, every time.
+
+| Level | For |
+| --- | --- |
+| medium | Copying, adapting and documenting with clear rules |
+| high | Building from a closed spec: Gradle, screens, charts |
+| extra | Logic with many cases, the camera, the connection, and ordinary reviews |
+| max | What is expensive to undo: contracts of the core, critical specs, data about a face, the last review |
+
+In configuration files, extra is written `xhigh`. Max lasts only for the session it is set in, and can overthink simple
+work, so it is kept for what is critical. Opus for specs, the core and reviews; Sonnet is enough for a pull request with
+a closed spec.
+
+## The cycle of a feature
+
+1. **Spec.** Claude asks, proposes the screens with a mockup and splits the work, following
+   [the template](features/_TEMPLATE.md). It ends in a pull request with documents only. *Done when it has no open
+   questions and the owner merges it.*
+2. **Build.** One new session per pull request: a short plan, then the model with its tests, the data, and the screens
+   with their previews. *Done when the "Done when" of its row is true.*
+3. **Self-check.** Every check, the app used as a person would, and the whole diff read again against the spec. *Done
+   when nothing is left to fix.*
+4. **Open the pull request**, with the documents updated in it.
+5. **Review** in another session, which reads but does not edit. *Done when every case of the spec and every rule has been
+   looked at.*
+6. **Correct** with new commits. **The owner approves and merges, always.**
+7. **Close the feature.** The last pull request fills in "Learned" and writes down what is pending.
+
+A fix or a tool change skips the spec: one session, one pull request, one test that fails without it.
+
+A review looks, in this order, for: something the spec asks for and is missing; an image or data about a face that could
+be stored or seen by who should not; a lost camera, face or connection that was not considered; a responsibility in the
+wrong place; code that could be simpler. Each finding says its file, what would go wrong and whether it blocks.
+
+## Documents
+
+| Document | When it changes |
+| --- | --- |
+| `CLAUDE.md` and `.claude/rules` | A rule was missing, or is not needed any more |
+| `docs/WORKFLOW.md` | Something in the process failed |
+| `docs/adr/` | With the decision. Never rewritten: superseded |
+| `docs/features/<name>.md` | In every pull request of the feature |
+
+`.claude/rules/general/` names nothing of this repository, so it can be copied to another. A new rule goes there only if
+it would be true with another language and another product.
