@@ -22,7 +22,7 @@ class ArchitectureTest {
     fun everyKotlinFileIsRead() {
         assertEquals(thisRepository.paths.filter { it.endsWith(".kt") }.toSet(), thisRepositoryNames.keys)
         val app = thisRepositoryNames.getValue("shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt")
-        assertContains(app, "es.enylrad.argus.core.designsystem.ArgusText")
+        assertContains(app, "es.enylrad.argus.core.designsystem.ArgusColors")
     }
 
     @Test
