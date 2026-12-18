@@ -17,6 +17,7 @@ class DesktopApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("org.jetbrains.compose")
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         configureKtlint()
+        configureDetekt("detektMain", "detektTest")
 
         extensions.configure<JavaPluginExtension> {
             sourceCompatibility = ArgusJavaVersion

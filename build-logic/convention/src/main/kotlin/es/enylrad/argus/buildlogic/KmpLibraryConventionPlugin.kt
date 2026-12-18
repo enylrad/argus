@@ -17,6 +17,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
         pluginManager.apply("org.jetbrains.kotlin.multiplatform")
         pluginManager.apply("com.android.kotlin.multiplatform.library")
         configureKtlint()
+        configureDetekt("detektMainAndroid", "detektMainJvm", "detektTestJvm")
 
         extensions.configure<KotlinMultiplatformExtension> {
             extensions.configure<KotlinMultiplatformAndroidLibraryTarget>("android") {
