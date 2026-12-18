@@ -25,6 +25,8 @@ git config core.hooksPath .githooks
 From then on, a commit is refused if its message or its style is wrong, and a push if any check fails. Every pull request
 goes through the same checks on GitHub.
 
+These are the modules today. [The architecture](docs/ARCHITECTURE.md) says which ones come next, and what goes in each.
+
 | Module | What it is |
 | --- | --- |
 | `androidApp` | The app for the phone |

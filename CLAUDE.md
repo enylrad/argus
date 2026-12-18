@@ -14,6 +14,7 @@ Read what the task needs, not everything.
 | --- | --- |
 | Follow the process, or know how much effort a task takes | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Know why something is the way it is | [docs/adr/](docs/adr/README.md) |
+| Decide where code goes, or use the core | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Write the spec of a feature | [docs/features/_TEMPLATE.md](docs/features/_TEMPLATE.md) |
 
 ## The face is private

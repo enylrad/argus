@@ -58,6 +58,7 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | --- | --- |
 | `CLAUDE.md` and `.claude/rules` | A rule was missing, or is not needed any more |
 | `docs/WORKFLOW.md` | Something in the process failed |
+| `docs/ARCHITECTURE.md` | In the pull request that changes the architecture |
 | `docs/adr/` | With the decision. Never rewritten: superseded |
 | `docs/features/<name>.md` | In every pull request of the feature |
 
