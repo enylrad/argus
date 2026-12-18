@@ -31,7 +31,7 @@ goes through the same checks on GitHub.
 | `panelApp` | The panel for the computer, to see on a big screen what the phone sees |
 | `shared` | What both have in common |
 | `build-logic` | The Gradle setup every module shares |
-| `tooling` | The checks behind the git hooks and CI that are not about Kotlin |
+| `tooling` | The checks that are not about Kotlin, run by the git hooks, by CI and by Claude Code |
 
 ## License
 
