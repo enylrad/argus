@@ -27,4 +27,5 @@ rootProject.name = "Argus"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":androidApp")
+include(":panelApp")
 include(":shared")
