@@ -41,6 +41,10 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |
 | Core | The modules every feature needs. It knows nothing of drowsiness, identity or age | Common, base |
 | Feature | A module that adds one capability and can be removed | Plugin |
+| Manifest | What a feature hands to the app: everything it brings, in one `Feature` | Registry, descriptor |
+| Screen | One place of the app, opened by its key | Page, route |
+| Destinations | The screens of a feature, and the button that opens the first one | Navigation graph |
+| Home | The screen the app opens with | Main, start |
 | Contract | What a feature lets others use | API |
 | Panel | The program for the computer | Dashboard, desktop app |
 | View | The measures chosen to be seen together on the panel: Sleep, Face, Performance | Layout, tab |

@@ -1,37 +1,45 @@
 package es.enylrad.argus.shared
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.ui.NavDisplay
 import es.enylrad.argus.core.designsystem.ArgusColors
-import es.enylrad.argus.core.designsystem.ArgusText
-import es.enylrad.argus.shared.resources.Res
-import es.enylrad.argus.shared.resources.app_name
-import es.enylrad.argus.shared.resources.nothing_to_see
-import org.jetbrains.compose.resources.stringResource
+import es.enylrad.argus.core.feature.Destinations
+import es.enylrad.argus.core.feature.Feature
+import es.enylrad.argus.core.feature.Screen
 
-/** The whole app, the same on the phone and in a window. */
+/** The whole app, the same on the phone and in a window: its home, and the screens its [features] bring. */
 @Composable
-fun ArgusApp(modifier: Modifier = Modifier) {
-    Column(
+fun ArgusApp(features: Set<Feature>, modifier: Modifier = Modifier) {
+    // A set promises no order, and the buttons must not move from one build to the next.
+    val destinations = remember(features) { features.sortedBy { it.id.name }.mapNotNull(Feature::destinations) }
+    val screens = remember(destinations) { destinations.flatMap(Destinations::screens) }
+    val backStack = rememberBackStack(screens)
+    NavDisplay(
+        backStack = backStack,
         modifier = modifier
             .fillMaxSize()
             .background(ArgusColors.background),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        ArgusText(stringResource(Res.string.app_name))
-        ArgusText(stringResource(Res.string.nothing_to_see))
-    }
+        onBack = backStack::goBack,
+        entryProvider = entryProvider {
+            entry<Home> { HomeScreen(destinations, onOpen = backStack::open) }
+            screens.forEach { screen -> add(screen, goBack = backStack::goBack) }
+        },
+    )
 }
+
+private fun <Key : NavKey> EntryProviderScope<NavKey>.add(screen: Screen<Key>, goBack: () -> Unit) =
+    addEntryProvider(clazz = screen.key) { key -> screen.content(key, goBack) }
 
 @PreviewLightDark
 @Composable
 private fun ArgusAppPreview() {
-    ArgusApp()
+    ArgusApp(features = emptySet())
 }
