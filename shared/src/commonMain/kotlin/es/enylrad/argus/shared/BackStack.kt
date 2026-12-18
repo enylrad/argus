@@ -10,6 +10,7 @@ import es.enylrad.argus.core.feature.Screen
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.serializer
 
 /** The screens that are open, with the last one on top. They are kept when the phone closes the app to free memory. */
 @Composable
@@ -31,7 +32,7 @@ internal fun MutableList<NavKey>.goBack() {
 private fun savedStateOf(screens: List<Screen<*>>) = SavedStateConfiguration {
     serializersModule = SerializersModule {
         polymorphic(NavKey::class) {
-            subclass(Home::class, Home.serializer())
+            subclass(Home::class, serializer())
             screens.forEach { screen -> add(screen) }
         }
     }
