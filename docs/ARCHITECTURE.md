@@ -4,8 +4,8 @@ How Argus is built and where each thing goes. The reasons, and what was discarde
 [decisions](adr/README.md).
 
 **This is the approved design, not what exists.** Today there are `androidApp`, `panelApp`, `shared`, `quality`,
-`build-logic` and `tooling`. As each contract is written, the code becomes the truth and this page keeps only what the
-code cannot say.
+`build-logic`, `tooling`, and what the folders `core/` and `feature/` hold. As each contract is written, the code
+becomes the truth and this page keeps only what the code cannot say.
 
 ## The idea
 

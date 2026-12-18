@@ -28,10 +28,7 @@ private val PreviewHeader = Regex(
 private val RawInXml = Regex("""(?<!&)#[0-9a-fA-F]{3,8}\b""")
 
 /** The files that break [rawStyle] for now, each with the entry of the accepted debt that says why and until when. */
-val AcceptedRawStyle = mapOf(
-    "shared/src/commonMain/kotlin/es/enylrad/argus/shared/ArgusApp.kt" to
-        "The look of the app is a placeholder, with its colors in `shared`",
-)
+val AcceptedRawStyle = emptyMap<String, String>()
 
 /** Colors and measures without a name, outside the design system. [accepted] is the debt that still allows some. */
 fun rawStyle(repository: Repository, accepted: Map<String, String>): List<String> {

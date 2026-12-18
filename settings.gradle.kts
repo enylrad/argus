@@ -30,3 +30,11 @@ include(":androidApp")
 include(":panelApp")
 include(":quality")
 include(":shared")
+
+// Every folder of core/ and feature/ with a build file is a module, so removing one leaves nothing behind here.
+for (group in listOf("core", "feature")) {
+    rootDir.resolve(group).listFiles().orEmpty()
+        .filter { folder -> folder.resolve("build.gradle.kts").exists() }
+        .sorted()
+        .forEach { folder -> include(":$group:${folder.name}") }
+}
