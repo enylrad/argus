@@ -30,6 +30,7 @@ include(":androidApp")
 include(":panelApp")
 include(":quality")
 include(":shared")
+include(":trial")
 
 // Every folder of core/ and feature/ with a build file is a module, so removing one leaves nothing behind here.
 for (group in listOf("core", "feature")) {

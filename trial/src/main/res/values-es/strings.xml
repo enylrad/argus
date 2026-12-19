@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prueba de Argus</string>
+    <string name="ready">Listo</string>
+    <string name="finished">Terminado. Gracias.</string>
+    <string name="resting">Enfriándose. La cámara está apagada.</string>
+    <string name="watching">La prueba está usando la cámara</string>
+
+    <string name="speed">Velocidad</string>
+    <string name="eyes">Ojos</string>
+    <string name="heat">Temperatura</string>
+    <string name="stop">Parar</string>
+    <string name="speed_start">Quédate delante del teléfono hasta que te avise.</string>
+    <string name="heat_start">Deja el teléfono donde te vea la cara, sin cargarlo.</string>
+
+    <string name="eyes_open">Mira al teléfono</string>
+    <string name="eyes_stay">Quédate así, con los ojos abiertos</string>
+    <string name="eyes_close">Cierra los ojos</string>
+    <string name="eyes_reopen">Abre</string>
+    <string name="eyes_blink">Parpadea cinco veces</string>
+    <string name="turn_left">Gira la cabeza despacio hasta el hombro izquierdo, y vuelve</string>
+    <string name="turn_right">Ahora hasta el hombro derecho, y vuelve</string>
+
+    <string name="be_plain">De frente, a cuarenta centímetros y sin gafas. Toca la pantalla cuando estés.</string>
+    <string name="be_with_glasses">Ponte las gafas transparentes. Toca la pantalla cuando estés.</string>
+    <string name="be_with_sunglasses">Ponte las gafas de sol. Toca la pantalla cuando estés.</string>
+    <string name="be_turned_left">Sin gafas. Toca la pantalla y gira la cabeza a medias hacia la izquierda.</string>
+    <string name="be_turned_right">Toca la pantalla y gira la cabeza a medias hacia la derecha.</string>
+    <string name="be_looking_up">Toca la pantalla y levanta la barbilla.</string>
+    <string name="be_looking_down">Toca la pantalla y baja la barbilla.</string>
+    <string name="be_far">Toca la pantalla y aléjate a un metro.</string>
+    <string name="stay_far">Otra vez a un metro. Toca la pantalla y vuelve a tu sitio.</string>
+    <string name="be_dark">Apaga la luz, a cuarenta centímetros. Toca la pantalla cuando estés.</string>
+    <string name="be_dark_with_glasses">A oscuras, ponte las gafas transparentes. Toca la pantalla cuando estés.</string>
+</resources>

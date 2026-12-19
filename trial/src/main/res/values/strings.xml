@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Argus trial</string>
+    <string name="ready">Ready</string>
+    <string name="finished">Finished. Thank you.</string>
+    <string name="resting">Cooling down. The camera is off.</string>
+    <string name="watching">The trial is using the camera</string>
+
+    <string name="speed">Speed</string>
+    <string name="eyes">Eyes</string>
+    <string name="heat">Temperature</string>
+    <string name="stop">Stop</string>
+    <string name="speed_start">Stay in front of the phone until I tell you.</string>
+    <string name="heat_start">Leave the phone where it can see your face, without the charger.</string>
+
+    <string name="eyes_open">Look at the phone</string>
+    <string name="eyes_stay">Stay like that, with your eyes open</string>
+    <string name="eyes_close">Close your eyes</string>
+    <string name="eyes_reopen">Open</string>
+    <string name="eyes_blink">Blink five times</string>
+    <string name="turn_left">Turn your head slowly to the left shoulder, and come back</string>
+    <string name="turn_right">Now to the right shoulder, and come back</string>
+
+    <string name="be_plain">Facing the phone, at forty centimeters, without glasses. Touch the screen when you are ready.</string>
+    <string name="be_with_glasses">Put on the clear glasses. Touch the screen when you are ready.</string>
+    <string name="be_with_sunglasses">Put on the sunglasses. Touch the screen when you are ready.</string>
+    <string name="be_turned_left">Without glasses. Touch the screen and turn your head halfway to the left.</string>
+    <string name="be_turned_right">Touch the screen and turn your head halfway to the right.</string>
+    <string name="be_looking_up">Touch the screen and raise your chin.</string>
+    <string name="be_looking_down">Touch the screen and lower your chin.</string>
+    <string name="be_far">Touch the screen and move one meter away.</string>
+    <string name="stay_far">Once more at one meter. Touch the screen and go back.</string>
+    <string name="be_dark">Turn off the light, at forty centimeters. Touch the screen when you are ready.</string>
+    <string name="be_dark_with_glasses">In the dark, put on the clear glasses. Touch the screen when you are ready.</string>
+</resources>
