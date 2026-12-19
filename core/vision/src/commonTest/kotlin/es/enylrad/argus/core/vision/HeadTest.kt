@@ -2,7 +2,6 @@ package es.enylrad.argus.core.vision
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 
 /** In degrees and in centimeters. */
 private const val TOLERANCE = 0.001f
@@ -87,19 +86,8 @@ class HeadTest {
         assertEquals(107.728f, onItsSide.distance, TOLERANCE)
     }
 
-    /**
-     * The 16 numbers of MediaPipe: where the left, the top and the front of the head point, and where its middle is.
-     * Each place is x to the right of the image, y up and z towards the lens. Being at one side changes nothing.
-     */
-    private fun poseOf(
-        left: FloatArray = floatArrayOf(1f, 0f, 0f),
-        top: FloatArray = floatArrayOf(0f, 1f, 0f),
-        front: FloatArray = floatArrayOf(0f, 0f, 1f),
-        distance: Float = 50f,
-    ): FloatArray = left + 0f + top + 0f + front + 0f + floatArrayOf(7f, -4f, -distance, 1f)
-
     private fun headFrom(pose: FloatArray, imageHeight: Int, focalLength: Float): Head =
-        assertNotNull(faceOf(FloatArray(478 * 3), pose, imageHeight, focalLength)).head
+        faceWith(pose = pose, lens = Lens(imageWidth = 480, imageHeight, focalLength)).head
 
     private fun assertHead(pose: FloatArray, turn: Float = 0f, tilt: Float = 0f, lean: Float = 0f, distance: Float) {
         val head = headFrom(pose, imageHeight = 640, focalLength = SUPPOSED_FOCAL_LENGTH)

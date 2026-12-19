@@ -41,4 +41,5 @@ These are the modules today. [The architecture](docs/ARCHITECTURE.md) says which
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The lines and the points of a face are those of MediaPipe, under the
+[Apache License 2.0](core/vision/LICENSE-APACHE-2.0).
