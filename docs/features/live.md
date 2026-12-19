@@ -146,10 +146,10 @@ class Head(val turn: Float, val tilt: Float, val lean: Float, val distance: Floa
 
 - **The time** counts from a moment that only its source knows: only the difference between two says something.
 - **Landmarks** go from 0 to 1 over the analyzed image, held upright and not mirrored. Their `z` has the scale of `x`.
-- **`faceOf(…)` builds a `Face` from what MediaPipe gives**, as plain arrays: 478 × 3 landmarks, the gestures, the pose
-  (16 numbers, column by column), the size of the image and the focal length in pixels of that image. Without landmarks
-  there is no face, and it gives null; with more or fewer than 478, it fails. All the calculations are here, where a
-  test does not need a phone.
+- **`faceOf(…)` builds a `Face` from what MediaPipe gives**, as plain arrays: 478 × 3 landmarks, the 52 gestures, the
+  pose (16 numbers, column by column) and the `Lens`: the size of the image and the focal length in pixels of that
+  image. Without landmarks there is no face, and it gives null; with more or fewer of them, or of the gestures, it
+  fails. All the calculations are here, where a test does not need a phone.
 - **The light and the sharpness** are calculated here too, from the brightness of each point:
   `0.299 R + 0.587 G + 0.114 B`, from 0 to 255. Each one is asked for where it is, so no copy of the image is made.
 

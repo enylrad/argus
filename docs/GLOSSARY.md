@@ -13,7 +13,10 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Observation | What is measured in one image: how open the eyes and the mouth are, where the head points, the landmarks | Result, sample | Observación |
 | Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
+| Contour | The lines of the oval of the face, the eyebrows, the eyes, the nose and the lips | Outline | Contorno |
+| Mesh | The 1,322 lines that join each landmark to the ones around it | Grid, tessellation | Malla |
 | Openness | How open an eye or the mouth is, from 0 (closed) to 1 | Ratio, score | Apertura |
+| Gaze | Where the eyes look, from −1 to 1: aside, positive to the left of the person, and up. It is not an angle | Look | Mirada |
 | Pose | How a head is in front of the lens: where it points and where it is. MediaPipe gives it as 16 numbers; that of the drawn face also says its eyes and its mouth | Matrix, transformation | Postura |
 | Turn | The head to one side, positive to the left of the person | Yaw | Giro |
 | Tilt | The head up or down, positive with the chin up | Pitch | Inclinación |
