@@ -8,17 +8,25 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Term | Meaning | Not | In Spanish |
 | --- | --- | --- | --- |
 | Image | One image of the camera, with the time it was taken | Frame, picture, photo | Imagen |
+| Live image | What the camera sees now, on the screen, with the lines over it | Preview | Imagen en vivo |
+| Rhythm | How many images are analyzed: all of them, or 15 per second | Frame rate, FPS | Ritmo |
 | Observation | What is measured in one image: how open the eyes and the mouth are, where the head points, the landmarks | Result, sample | Observación |
 | Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
 | Openness | How open an eye or the mouth is, from 0 (closed) to 1 | Ratio, score | Apertura |
-| Gesture | One of the 52 movements of a face, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
+| Turn | The head to one side, positive to the left of the person | Yaw | Giro |
+| Tilt | The head up or down, positive with the chin up | Pitch | Inclinación |
+| Lean | The head towards a shoulder, positive to the left one | Roll | Ladeo |
+| Closure | The eyes closed, from when they close until they open | | Cierre |
+| Blink | A closure of less than half a second | Microsleep | Parpadeo |
+| Gesture | One of the 51 movements of a face that MediaPipe measures, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
 | Measure | One number worth watching, with its name, its unit and its range | Metric, stat, value | Dato |
 | Measurement | One number of a measure, with its own time | Sample, data point | Valor |
 | Reading | What a detector concludes: awake, it is you, around 34 | Prediction, state | Lectura |
 | Event | Something that happens at a moment: a microsleep, a yawn, a nod, looking away, leaving | Incident, notice | Suceso |
 | Alert | The vibration and the sound when somebody falls asleep | Alarm, notification | Aviso |
-| Overlay | What is drawn over the image; each one can be turned on and off | Mask, filter | Capa |
+| Overlay | What is drawn over the image; each one can be turned on and off | Mask, filter, layer | Capa |
+| Card | What a feature shows of its reading below the live image | Chip, widget | Tarjeta |
 | Microsleep | Eyes closed for a moment by somebody who is awake | Blink | Microsueño |
 | Nod | The head falls and recovers | | Cabezada |
 | Drawn face | The face made of lines that stands in for a real one in tests, previews and screenshots | Mock, dummy | Cara dibujada |
@@ -38,6 +46,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Source | Where observations or measures come from: the camera, a drawn face, a recording, phone sensors | Input, provider |
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
+| Insight | What a feature follows in the face: its detector, its card, its overlays and its measures | Plugin, module |
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |
 | Core | The modules every feature needs. It knows nothing of drowsiness, identity or age | Common, base |
 | Feature | A module that adds one capability and can be removed | Plugin |
