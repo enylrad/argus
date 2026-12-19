@@ -14,7 +14,7 @@ It needs the Android SDK (API 37.2) and a JDK 17 or later; on Windows, the one i
 | --- | --- |
 | `./gradlew :androidApp:installDebug` | Installs the app on the connected phone |
 | `./gradlew :panelApp:run` | Opens the panel on the computer |
-| `./gradlew check` | Runs every check: tests and their coverage, style, detekt, lint, the architecture, the documents, hidden debt, and that the shared code compiles for iOS |
+| `./gradlew check` | Runs every check but the next one: tests and their coverage, style, detekt, lint, the architecture, the documents, hidden debt, and that the shared code compiles for iOS |
 | `./gradlew faults` | Puts faults in the logic on purpose and names those that [no test notices](docs/WORKFLOW.md#faults-put-on-purpose) |
 | `./gradlew ktlintFormat` | Fixes the style of the Kotlin code |
 

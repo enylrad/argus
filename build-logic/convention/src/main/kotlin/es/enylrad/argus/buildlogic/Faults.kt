@@ -15,8 +15,8 @@ private const val PIT = "org.pitest.mutationtest.commandline.MutationCoverageRep
  * `faults` puts faults on purpose in the logic of a module, one at a time, and fails when its tests notice too few.
  *
  * [PIT](https://pitest.org) puts them in the code of the JVM and runs the tests of the JVM. It is called from here
- * because its Gradle plugin only knows modules of Java. It is not part of `check`: `docs/WORKFLOW.md` says when it is
- * run, and which faults mean nothing in Kotlin.
+ * because its Gradle plugin only knows modules of Java. `check` leaves it out because it is slower:
+ * the hook of `git push` and CI ask for it. `docs/WORKFLOW.md` says which faults mean nothing in Kotlin.
  */
 internal fun Project.configureFaults() {
     val jvm = extensions.getByType<KotlinMultiplatformExtension>().targets.withType(KotlinJvmTarget::class.java)

@@ -59,8 +59,7 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | --- | --- |
 | Claude runs a command | It does not skip the hooks, rewrite pushed history, push to the main branches, approve or merge |
 | `git commit` | The message, and the style of the Kotlin code |
-| `git push` | Tests, coverage, detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
-| Before the pull request | [Faults put on purpose](#faults-put-on-purpose) in the logic that changed: `./gradlew faults` |
+| `git push` | Tests, coverage, [faults put on purpose](#faults-put-on-purpose), detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
 | Pull request | All of it again, on a clean machine, and that the app shrunk with R8, as it is published, builds. It cannot be merged without it |
 
 Once the core is closed, Claude cannot edit it outside a `core/*` branch. If a push takes more than 3 minutes, what is
@@ -71,7 +70,8 @@ slow moves to the pull request.
 `./gradlew faults` changes the logic of each shared module, one fault at a time, and runs its tests with each one:
 [PIT](https://pitest.org) turns a `+` into a `−`, a `<` into a `<=`, or takes a call out. It names the faults that no
 test notices, with their file and their line, and fails when a module has less than 80% noticed. A module that did not
-change is not tried again, and `./gradlew :core:vision:faults` tries only one.
+change is not tried again, and `./gradlew :core:vision:faults` tries only one. Read the list before the pull request, also
+when it passes: with a limit of 80%, a hole is named but does not stop anybody.
 
 A fault that is named is a hole in the tests until the opposite is shown. When nobody could notice it, a comment just
 above its line says how many there are and why:
