@@ -19,7 +19,8 @@ drawn face ────┼─► observation ─► single session ───►�
 ```
 
 An **observation** is numbers: how open the eyes and the mouth are, where the head points and the 478 landmarks of the
-face. A **reading** is what a detector concludes from them.
+face. A **reading** is what a detector concludes from them. Until they are code, the whole contracts of phase 2 are in
+[its spec](features/live.md#contracts).
 
 ```kotlin
 /** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
