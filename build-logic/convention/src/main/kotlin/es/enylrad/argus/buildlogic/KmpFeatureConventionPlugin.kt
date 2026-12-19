@@ -10,7 +10,7 @@ class KmpFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("argus.kmp.library")
         pluginManager.apply("argus.kmp.compose")
-        pluginManager.apply("argus.metro")
+        pluginManager.apply("argus.koin")
         // The key of a screen is saved when the phone closes the app.
         pluginManager.apply("org.jetbrains.kotlin.plugin.serialization")
 

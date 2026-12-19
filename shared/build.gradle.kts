@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.argus.kmp.library)
     alias(libs.plugins.argus.kmp.compose)
-    alias(libs.plugins.argus.metro)
+    alias(libs.plugins.argus.koin)
     alias(libs.plugins.kotlin.serialization)
 }
 

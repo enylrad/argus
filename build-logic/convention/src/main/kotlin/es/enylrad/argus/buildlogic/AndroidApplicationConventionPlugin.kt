@@ -13,7 +13,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         configureKtlint()
         configureDetekt("detektDebug", "detektDebugUnitTest")
-        configureMetroGraph()
+        configureKoinGraph()
         lendPublishedBuild()
 
         extensions.configure<ApplicationExtension> {
