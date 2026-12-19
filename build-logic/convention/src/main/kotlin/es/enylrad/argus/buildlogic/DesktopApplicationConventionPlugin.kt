@@ -5,10 +5,9 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 import org.jetbrains.compose.ComposeExtension
-import org.jetbrains.compose.ComposePlugin
 import org.jetbrains.compose.desktop.DesktopExtension
 
-/** A program for the computer, with the Compose libraries of the system it is built on. */
+/** A program for the computer. Compose brings its native library for every system, so none is chosen here. */
 class DesktopApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         configureJvm()
@@ -24,7 +23,7 @@ class DesktopApplicationConventionPlugin : Plugin<Project> {
             }
         }
         dependencies {
-            add("implementation", ComposePlugin.DesktopDependencies.currentOs)
+            add("implementation", libs.lib("compose-ui"))
         }
     }
 }
