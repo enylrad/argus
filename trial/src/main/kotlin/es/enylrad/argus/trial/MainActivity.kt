@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        trial.blocks.onShown()
+        if (hasCamera()) trial.blocks.onShown()
     }
 
     override fun onStop() {

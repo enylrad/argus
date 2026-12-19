@@ -106,7 +106,11 @@ class Blocks(
         if (running != Block.ScreenOff) stop()
     }
 
-    fun onShown() = watch.note("shown")
+    /** Coming back, the camera is on again, unless a block is still at work. */
+    fun onShown() {
+        watch.note("shown")
+        if (job?.isActive != true) start(Request(Block.Look))
+    }
 
     private suspend fun look(request: Request) {
         status = context.getString(R.string.ready)
