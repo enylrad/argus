@@ -14,6 +14,7 @@ import com.google.mediapipe.framework.MediaPipeException
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
+import kotlin.math.roundToInt
 
 const val NANOS_PER_MILLI = 1_000_000L
 private const val NANOS_PER_SECOND = 1_000_000_000L
@@ -30,6 +31,7 @@ class Watch(private val context: Context, private val camera: FaceCamera) {
     private val analysisThread = Executors.newSingleThreadExecutor()
     private val analysis = analysisThread.asCoroutineDispatcher()
 
+    private val lens = Lens(context)
     private var finder: FaceFinder? = null
     private var video: VideoSender? = null
     private val memory = arrayOfNulls<Bitmap>(IMAGES_IN_MEMORY)
@@ -39,6 +41,9 @@ class Watch(private val context: Context, private val camera: FaceCamera) {
     /** The last image analyzed, for the screen. */
     var seen: Seen? by mutableStateOf(null)
         private set
+
+    /** How far the face is. The table keeps the one MediaPipe gives, without correcting it. */
+    val centimeters: Int? get() = seen?.face?.let { (it.distanceInCentimeters * lens.correction).roundToInt() }
 
     var setup: Setup? by mutableStateOf(null)
         private set

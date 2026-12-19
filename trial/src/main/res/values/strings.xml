@@ -6,6 +6,13 @@
     <string name="resting">Cooling down. The camera is off.</string>
     <string name="watching">The trial is using the camera</string>
 
+    <string name="distance">%1$d cm</string>
+    <string name="not_seen">I cannot see you</string>
+    <string name="further">Further</string>
+    <string name="closer">Closer</string>
+    <string name="there">There. Do not move.</string>
+    <string name="silent">Turn up the volume to start: the voice tells you when to open your eyes.</string>
+
     <string name="speed">Speed</string>
     <string name="eyes">Eyes</string>
     <string name="heat">Temperature</string>
@@ -16,7 +23,7 @@
     <string name="eyes_open">Look at the phone</string>
     <string name="eyes_stay">Stay like that, with your eyes open</string>
     <string name="eyes_close">Close your eyes</string>
-    <string name="eyes_reopen">Open</string>
+    <string name="eyes_reopen">Open your eyes</string>
     <string name="eyes_blink">Blink five times</string>
     <string name="turn_left">Turn your head slowly to the left shoulder, and come back</string>
     <string name="turn_right">Now to the right shoulder, and come back</string>
@@ -28,8 +35,8 @@
     <string name="be_turned_right">Touch the screen and turn your head halfway to the right.</string>
     <string name="be_looking_up">Touch the screen and raise your chin.</string>
     <string name="be_looking_down">Touch the screen and lower your chin.</string>
-    <string name="be_far">Touch the screen and move one meter away.</string>
-    <string name="stay_far">Once more at one meter. Touch the screen and go back.</string>
+    <string name="be_far">Move one meter away. I will tell you when you are there.</string>
+    <string name="stay_far">Stay at one meter. Once more.</string>
     <string name="be_dark">Turn off the light, at forty centimeters. Touch the screen when you are ready.</string>
     <string name="be_dark_with_glasses">In the dark, put on the clear glasses. Touch the screen when you are ready.</string>
 </resources>

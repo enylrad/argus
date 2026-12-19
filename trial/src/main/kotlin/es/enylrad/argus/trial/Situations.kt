@@ -5,14 +5,21 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /** Something the voice asks for, and how long the person has to do it. */
-class Step(val name: String, @param:StringRes val order: Int, val time: Duration)
+class Step(val name: String, @param:StringRes val order: Int, val time: Duration) {
+    /** The eyes are closed until then, so it has to be heard. */
+    val opensEyes: Boolean get() = order == R.string.eyes_reopen
+}
 
-/** One way of being in front of the phone. The person gets ready, touches the screen and follows the script. */
+/**
+ * One way of being in front of the phone. The person gets ready, touches the screen and follows the script. When the
+ * place is out of reach of the screen, [centimeters] says it, and being there is enough.
+ */
 class Situation(
     val name: String,
     @param:StringRes val preparation: Int,
     val script: List<Step>,
     val resolution: Resolution = Resolution.Low,
+    val centimeters: IntRange? = null,
 )
 
 private val OpenCloseBlink = listOf(
@@ -35,6 +42,8 @@ private val SlowTurns = listOf(
     Step("right", R.string.turn_right, 10.seconds),
 )
 
+private val OneMeter = 90..110
+
 val Situations = listOf(
     Situation("plain", R.string.be_plain, OpenCloseBlink),
     Situation("clearGlasses", R.string.be_with_glasses, OpenCloseBlink),
@@ -44,8 +53,8 @@ val Situations = listOf(
     Situation("lookingUp", R.string.be_looking_up, OpenClose),
     Situation("lookingDown", R.string.be_looking_down, OpenClose),
     Situation("slowTurns", R.string.be_plain, SlowTurns),
-    Situation("far", R.string.be_far, OpenCloseBlink),
-    Situation("farMedium", R.string.stay_far, OpenCloseBlink, Resolution.Medium),
+    Situation("far", R.string.be_far, OpenCloseBlink, centimeters = OneMeter),
+    Situation("farMedium", R.string.stay_far, OpenCloseBlink, Resolution.Medium, OneMeter),
     Situation("dark", R.string.be_dark, OpenCloseBlink),
     Situation("darkGlasses", R.string.be_dark_with_glasses, OpenCloseBlink),
 )

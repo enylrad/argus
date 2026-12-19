@@ -6,6 +6,13 @@
     <string name="resting">Enfriándose. La cámara está apagada.</string>
     <string name="watching">La prueba está usando la cámara</string>
 
+    <string name="distance">%1$d cm</string>
+    <string name="not_seen">No te veo</string>
+    <string name="further">Más lejos</string>
+    <string name="closer">Más cerca</string>
+    <string name="there">Ahí. No te muevas.</string>
+    <string name="silent">Sube el volumen para empezar: la voz te dice cuándo abrir los ojos.</string>
+
     <string name="speed">Velocidad</string>
     <string name="eyes">Ojos</string>
     <string name="heat">Temperatura</string>
@@ -16,7 +23,7 @@
     <string name="eyes_open">Mira al teléfono</string>
     <string name="eyes_stay">Quédate así, con los ojos abiertos</string>
     <string name="eyes_close">Cierra los ojos</string>
-    <string name="eyes_reopen">Abre</string>
+    <string name="eyes_reopen">Abre los ojos</string>
     <string name="eyes_blink">Parpadea cinco veces</string>
     <string name="turn_left">Gira la cabeza despacio hasta el hombro izquierdo, y vuelve</string>
     <string name="turn_right">Ahora hasta el hombro derecho, y vuelve</string>
@@ -28,8 +35,8 @@
     <string name="be_turned_right">Toca la pantalla y gira la cabeza a medias hacia la derecha.</string>
     <string name="be_looking_up">Toca la pantalla y levanta la barbilla.</string>
     <string name="be_looking_down">Toca la pantalla y baja la barbilla.</string>
-    <string name="be_far">Toca la pantalla y aléjate a un metro.</string>
-    <string name="stay_far">Otra vez a un metro. Toca la pantalla y vuelve a tu sitio.</string>
+    <string name="be_far">Aléjate a un metro. Te aviso cuando llegues.</string>
+    <string name="stay_far">Quédate a un metro. Otra vez.</string>
     <string name="be_dark">Apaga la luz, a cuarenta centímetros. Toca la pantalla cuando estés.</string>
     <string name="be_dark_with_glasses">A oscuras, ponte las gafas transparentes. Toca la pantalla cuando estés.</string>
 </resources>

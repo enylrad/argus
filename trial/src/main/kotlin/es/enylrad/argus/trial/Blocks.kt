@@ -31,6 +31,7 @@ private val SpeedRun = 25.seconds
 private val HeatRun = 15.minutes
 private val ComparisonRun = 7.minutes
 private val LongestRest = 5.minutes
+private val GuideEvery = 3.seconds
 private const val PASSES = 2
 private const val SLOW_RHYTHM = 15
 private const val HTTP = 80
@@ -65,7 +66,7 @@ class Blocks(
     private val voice: Voice,
 ) {
     private var job: Job? = null
-    private var running: Block? = null
+    private var running: Block? by mutableStateOf(null)
     private var tap: CompletableDeferred<Unit>? = null
 
     /** Where the camera is shown. It is there only while the app is on the screen. */
@@ -73,6 +74,9 @@ class Blocks(
 
     var status by mutableStateOf("")
         private set
+
+    /** Only where it helps: writing it would add work to the blocks that measure the speed and the battery. */
+    val showsDistance: Boolean get() = running == Block.Look || running == Block.Eyes
 
     fun start(request: Request) {
         val previous = job
@@ -177,17 +181,40 @@ class Blocks(
     }
 
     private suspend fun eyes(request: Request) {
+        while (voice.isSilent) {
+            status = context.getString(R.string.silent)
+            delay(1.seconds)
+        }
         Situations.withIndex().drop(request.from).forEach { (index, situation) ->
             watch.pass = index
             watch.cue = "${situation.name}:wait"
             watch.start(Setup(request.processor, situation.resolution), screen)
             say(situation.preparation)
-            CompletableDeferred<Unit>().also { tap = it }.await()
+            situation.centimeters?.let { guideTo(it) } ?: CompletableDeferred<Unit>().also { tap = it }.await()
             situation.script.forEach { step ->
                 watch.cue = "${situation.name}:${step.name}"
+                if (step.opensEyes) voice.beepTwice()
                 say(step.order)
                 delay(step.time)
             }
+        }
+    }
+
+    /** Ends when the person has been in the place for a moment, and not just passing by. */
+    private suspend fun guideTo(centimeters: IntRange) {
+        delay(GuideEvery)
+        var arrived = false
+        while (true) {
+            val now = watch.centimeters
+            when {
+                now == null -> say(R.string.not_seen)
+                now < centimeters.first -> say(R.string.further)
+                now > centimeters.last -> say(R.string.closer)
+                arrived -> return
+                else -> say(R.string.there)
+            }
+            arrived = now != null && now in centimeters
+            delay(GuideEvery)
         }
     }
 

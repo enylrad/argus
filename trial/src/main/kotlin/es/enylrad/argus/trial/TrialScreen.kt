@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,10 +42,11 @@ import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
 private const val UPRIGHT_SENSOR = 3f / 4f
 private val LineWidth = 1.5.dp
 private val Gap = 8.dp
+private val LineColor = Color.Green
 private val BigText = TextStyle(color = Color.White, fontSize = 22.sp)
+private val DistanceText = TextStyle(color = LineColor, fontSize = 40.sp)
 private val ButtonText = TextStyle(color = Color.White, fontSize = 18.sp)
 private val ButtonColor = Color.DarkGray
-private val LineColor = Color.Green
 
 private val Lines = listOf(
     FaceLandmarker.FACE_LANDMARKS_CONNECTORS,
@@ -72,6 +74,7 @@ fun TrialScreen(watch: Watch, blocks: Blocks) {
         verticalArrangement = Arrangement.spacedBy(Gap),
     ) {
         LiveFace(watch, onScreen = { blocks.screen = it })
+        if (blocks.showsDistance) Distance(watch)
         BasicText(blocks.status, style = BigText)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Gap), verticalArrangement = Arrangement.spacedBy(Gap)) {
             Buttons.forEach { (block, name) ->
@@ -86,6 +89,15 @@ fun TrialScreen(watch: Watch, blocks: Blocks) {
             }
         }
     }
+}
+
+@Composable
+private fun Distance(watch: Watch) {
+    val centimeters by remember(watch) { derivedStateOf { watch.centimeters } }
+    BasicText(
+        text = centimeters?.let { stringResource(R.string.distance, it) } ?: stringResource(R.string.not_seen),
+        style = DistanceText,
+    )
 }
 
 @Composable
