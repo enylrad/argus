@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
 
 plugins {
     `kotlin-dsl`
@@ -21,6 +22,12 @@ kotlin {
 
 ktlint {
     version.set(libs.versions.ktlint)
+}
+
+// After a failure it looks at everything again, as in the modules (`Ktlint.kt`).
+tasks.withType<KtLintCheckTask>().configureEach {
+    val reports = layout.buildDirectory.dir("reports/ktlint").get().asFileTree.matching { include("*Check/*.txt") }
+    outputs.upToDateWhen { reports.none { it.length() > 0 } }
 }
 
 dependencies {
