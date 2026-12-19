@@ -12,7 +12,12 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
 | Openness | How open an eye or the mouth is, from 0 (closed) to 1 | Ratio, score | Apertura |
-| Gesture | One of the 52 movements of a face, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
+| Turn | The head to one side, positive to the left of the person | Yaw | Giro |
+| Tilt | The head up or down, positive with the chin up | Pitch | Inclinación |
+| Lean | The head towards a shoulder, positive to the left one | Roll | Ladeo |
+| Closure | The eyes closed, from when they close until they open | | Cierre |
+| Blink | A closure of less than half a second | Microsleep | Parpadeo |
+| Gesture | One of the 51 movements of a face that MediaPipe measures, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
 | Measure | One number worth watching, with its name, its unit and its range | Metric, stat, value | Dato |
 | Measurement | One number of a measure, with its own time | Sample, data point | Valor |
 | Reading | What a detector concludes: awake, it is you, around 34 | Prediction, state | Lectura |

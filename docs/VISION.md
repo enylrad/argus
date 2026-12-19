@@ -62,5 +62,4 @@ What the authors of each model or method publish. What Argus gets is measured an
 | --- | --- |
 | Age, as one of nine ranges | The right one 61% of the times, and at most one away 97% ([tinylens](https://huggingface.co/tinylens/age-classifier-small)) |
 | Age, in years | 7 years on average, and only from 18 to 75 ([Intel](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/age-gender-recognition-retail-0013/README.md)) |
-| Distance to the phone, from the size of the iris | 4.3% on average, 4.8% with glasses ([Google](https://research.google/blog/mediapipe-iris-real-time-iris-tracking-depth-estimation/)) |
 | Pulse through the camera | About 4 beats per minute, and only 43% of the everyday videos gave one ([Google](https://arxiv.org/html/2503.03783v2)) |

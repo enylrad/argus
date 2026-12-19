@@ -112,7 +112,8 @@ The tests of `quality/` watch each rule, and each has an example that breaks it 
 3. `model/` does not know Compose, Android or the network.
 4. Only `core/camera` uses CameraX and MediaPipe. Only `core/designsystem` uses Material 3, raw colors and raw sizes.
 5. The image can only leave the phone through `feature/panel-link`, which is not in the published build. That build has
-   no Internet permission either.
+   no Internet permission either, and until the panel exists none has it. The permissions and the services of each build
+   are a closed list: a library that adds one is refused.
 6. Only the apps and `shared` ask Koin for anything. A feature and the core use its annotations, and what they need
    arrives in their constructors.
 
@@ -157,8 +158,8 @@ same logic.
 
 | Build | For | Speed | Panel | Internet permission |
 | --- | --- | --- | --- | --- |
-| `debug` | Developing | Slower | Yes | Yes, the cable needs it |
-| `lab` | Measuring | As published | Yes | Yes, the cable needs it |
+| `debug` | Developing | Slower | Yes | From phase 3, the cable needs it |
+| `lab` | Measuring | As published | Yes | From phase 3, the cable needs it |
 | `release` | Anybody | As published | No | No |
 
 ## Technology
@@ -180,6 +181,7 @@ Versions chosen on 2026-12-18. Once a piece is in `gradle/libs.versions.toml`, t
 | Risk | What contains it |
 | --- | --- |
 | Young tools: detekt 2 (alpha), Konsist for the architecture tests (beta), Kotlin's check of public interfaces (experimental) | They live in `build-logic` and `quality`: they can be replaced without touching the app |
-| MediaPipe sends statistics of use | The published build cannot send anything ([ADR 0006](adr/0006-the-image-leaves-only-by-cable.md)), and the test builds can [leave them without a way out](research/vision-trial.md#the-statistics-of-mediapipe) |
+| MediaPipe sends statistics of use | The service that gives them a destination is removed from every build: compared with an app that sends them, [nothing goes out](research/live-checks.md#the-statistics-of-mediapipe) |
 | The lines arrive later than the image | Each image carries its time. At 640×480 they are [one image late](research/vision-trial.md#speed), and drawing the analyzed image makes them match |
+| MediaPipe breaks when the app is shrunk | Three rules and a library left out, found by [trying it](research/live-checks.md#the-shrunk-app). `lab` is shrunk like the published build, and is used in each phase |
 | The core grows until everything depends on it | The second rule, and closing it at the end of phase 3 |
