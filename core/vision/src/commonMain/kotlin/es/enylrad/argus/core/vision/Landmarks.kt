@@ -9,6 +9,9 @@ private const val NUMBERS_OF_A_LANDMARK = 3
  */
 data class Landmark(val x: Float, val y: Float, val z: Float)
 
+/** A line that joins two landmarks, by their places in [Landmarks]. */
+data class Line(val from: Int, val to: Int)
+
 /** The 478 landmarks of a face, in the order of MediaPipe. The [numbers] are x, y and z of one after another. */
 class Landmarks(numbers: FloatArray) {
     init {

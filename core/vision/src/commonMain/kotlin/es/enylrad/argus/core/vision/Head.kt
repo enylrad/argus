@@ -35,10 +35,10 @@ private const val DEGREES_PER_RADIAN = (180 / PI).toFloat()
 class Head(val turn: Float, val tilt: Float, val lean: Float, val distance: Float)
 
 /** The head in a [pose] of MediaPipe. [faceOf] says what each thing is. */
-internal fun headOf(pose: FloatArray, imageHeight: Int, focalLength: Float): Head {
+internal fun headOf(pose: FloatArray, lens: Lens): Head {
     // The front is 1 long unless the pose has a scale, which must not change the tilt.
     val lengthOfFront = hypot(hypot(pose[FRONT_X], pose[FRONT_Y]), pose[FRONT_Z])
-    val lensCorrection = focalLength / supposedFocalLength(imageHeight)
+    val lensCorrection = lens.focalLength / supposedFocalLength(lens.imageHeight)
     return Head(
         turn = atan2(pose[FRONT_X], pose[FRONT_Z]) * DEGREES_PER_RADIAN,
         tilt = asin(pose[FRONT_Y] / lengthOfFront) * DEGREES_PER_RADIAN,
