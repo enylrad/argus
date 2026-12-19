@@ -1,6 +1,6 @@
 # 0007. Metro joins the pieces
 
-Date: 2026-12-18 · Status: accepted
+Date: 2026-12-18 · Status: superseded by 0008
 
 ## Context
 

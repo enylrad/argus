@@ -7,15 +7,14 @@ plugins {
 
 group = "es.enylrad.argus.buildlogic"
 
-// The plugin of Metro needs 21. Gradle always runs on a newer one: see gradle/gradle-daemon-jvm.properties.
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_21)
+        jvmTarget.set(JvmTarget.JVM_17)
         allWarningsAsErrors.set(true)
     }
 }
@@ -31,7 +30,7 @@ dependencies {
     compileOnly(libs.ktlint.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
     compileOnly(libs.kover.gradlePlugin)
-    compileOnly(libs.metro.gradlePlugin)
+    compileOnly(libs.koin.gradlePlugin)
 }
 
 gradlePlugin {
@@ -60,9 +59,9 @@ gradlePlugin {
             id = "argus.kmp.feature"
             implementationClass = "es.enylrad.argus.buildlogic.KmpFeatureConventionPlugin"
         }
-        register("metro") {
-            id = "argus.metro"
-            implementationClass = "es.enylrad.argus.buildlogic.MetroConventionPlugin"
+        register("koin") {
+            id = "argus.koin"
+            implementationClass = "es.enylrad.argus.buildlogic.KoinConventionPlugin"
         }
     }
 }

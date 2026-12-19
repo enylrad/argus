@@ -46,7 +46,5 @@ None.
 
 ## Learned
 
-- The graph asks every app for its version, with or without this feature. If only this one used it, taking it out would
-  leave a version nobody asks for, which Metro warns about, and warnings do not compile.
 - The first real screen showed that one was seen through another during the back gesture. Now `shared` gives each its
   background, so no feature has to.

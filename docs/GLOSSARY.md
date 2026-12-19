@@ -42,6 +42,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Core | The modules every feature needs. It knows nothing of drowsiness, identity or age | Common, base |
 | Feature | A module that adds one capability and can be removed | Plugin |
 | Manifest | What a feature hands to the app: everything it brings, in one `Feature` | Registry, descriptor |
+| Koin module | The class of a feature that lets the apps find its manifest, such as `SettingsModule`. A module, without more, is one of Gradle | Module |
 | Screen | One place of the app, opened by its key | Page, route |
 | Destinations | The screens of a feature, and the button that opens the first one | Navigation graph |
 | Home | The screen the app opens with | Main, start |

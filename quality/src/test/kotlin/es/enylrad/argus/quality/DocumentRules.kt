@@ -27,7 +27,7 @@ private val Section = Regex("^## (.+)$", RegexOption.MULTILINE)
 private val OfThisRepository = Regex(
     """argus|enylrad|\b(androidApp|panelApp|shared|core|feature|quality|build-logic|tooling)/|""" +
         """\b(face|camera|panel|drowsiness|phone)\b|""" +
-        """\b(kotlin|java|android|ios|gradle|compose|konsist|ktlint|detekt|kover|mediapipe|camerax|ktor|metro)\b""",
+        """\b(kotlin|java|android|ios|gradle|compose|konsist|ktlint|detekt|kover|mediapipe|camerax|ktor|koin)\b""",
     RegexOption.IGNORE_CASE,
 )
 
