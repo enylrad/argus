@@ -2,10 +2,6 @@
 # Refuses a commit on the main branches, and one whose Kotlin breaks ktlint: formatting, line length and the unused
 # imports it can see. ktlint matches names, so an import whose name also appears as a named argument slips past: run
 # Android Studio's Optimize Imports too.
-#
-# Only what is staged is checked. ktlint reads the working tree, so the Kotlin changes left out of the commit (and
-# ktlint's rules in .editorconfig) are set aside while it runs and copied back byte for byte afterwards, also when it
-# fails or the hook is interrupted.
 case "$(git branch --show-current)" in
     develop | master)
         echo "pre-commit: develop and master only change through a pull request. Create a branch first." >&2
@@ -13,54 +9,27 @@ case "$(git branch --show-current)" in
         ;;
 esac
 
-if ! git diff --cached --name-only --diff-filter=ACMR | grep -qE '\.kts?$'; then
+if git diff --cached --quiet --diff-filter=ACMR -- '*.kt' '*.kts'; then
     exit 0
 fi
 . "$(dirname "$0")/gradle.sh"
 
-aside=$(mktemp -d)
-started="$aside/started"
+# ktlint reads files and not what is staged, so it runs on a copy of that. The files of whoever commits are not touched.
+staged="$PWD/build/staged"
+if [ -e "$staged.index.lock" ]; then
+    # The last copy was interrupted: it is incomplete, and git refuses to write another while its lock is there.
+    rm -rf "$staged" "$staged.index" "$staged.index.lock"
+fi
+mkdir -p "$staged" && tree=$(git write-tree) || exit 1
+GIT_INDEX_FILE="$staged.index" git --work-tree="$staged" read-tree --reset -u "$tree" || exit 1
+[ ! -f local.properties ] || cp local.properties "$staged" || exit 1
+started="$staged.started"
 touch "$started"
 
-restore() {
-    if [ -d "$aside/files" ]; then
-        cp -Rp "$aside/files/." .
-    fi
-    if [ -f "$aside/deleted" ]; then
-        while IFS= read -r path; do
-            rm -f "$path"
-        done < "$aside/deleted"
-    fi
-    rm -rf "$aside"
-}
-trap restore EXIT
-trap 'exit 1' INT TERM
-
-# Keeps a copy of a file outside the repository, at the same relative path.
-keep() {
-    mkdir -p "$aside/files/$(dirname "$1")"
-    cp -p "$1" "$aside/files/$1"
-}
-
-git diff --name-only --diff-filter=M -- '*.kt' '*.kts' .editorconfig > "$aside/modified"
-git diff --name-only --diff-filter=D -- '*.kt' '*.kts' > "$aside/deleted"
-git ls-files --others --exclude-standard -- '*.kt' '*.kts' > "$aside/untracked"
-while IFS= read -r path; do
-    keep "$path"
-    git checkout --quiet -- "$path"
-done < "$aside/modified"
-while IFS= read -r path; do
-    git checkout --quiet -- "$path"
-done < "$aside/deleted"
-while IFS= read -r path; do
-    keep "$path"
-    rm -f "$path"
-done < "$aside/untracked"
-
 echo "pre-commit: ktlintCheck"
-if ! gradle ktlintCheck --continue; then
+if ! gradle --project-dir "$staged" ktlintCheck --continue; then
     # Gradle's quiet output hides the findings; ktlint writes them to a report per source set.
-    find . -path '*/build/reports/ktlint/*Check/*.txt' -newer "$started" -size +0 -exec cat {} + >&2
+    find "$staged" -path '*/build/reports/ktlint/*Check/*.txt' -newer "$started" -size +0 -exec cat {} + >&2
     echo "pre-commit: ktlint failed. Run ./gradlew ktlintFormat, review, and commit again." >&2
     exit 1
 fi
