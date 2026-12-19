@@ -1,3 +1,5 @@
+import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
+
 plugins {
     base
     alias(libs.plugins.android.application) apply false
@@ -15,6 +17,12 @@ plugins {
 
 ktlint {
     version.set(libs.versions.ktlint)
+}
+
+// After a failure it looks at everything again, as in the modules (`Ktlint.kt` of build-logic).
+tasks.withType<KtLintCheckTask>().configureEach {
+    val reports = layout.buildDirectory.dir("reports/ktlint").get().asFileTree.matching { include("*Check/*.txt") }
+    outputs.upToDateWhen { reports.none { it.length() > 0 } }
 }
 
 // The modules check themselves. The scripts of the root and build-logic, a build of its own, are checked from here.
