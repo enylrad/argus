@@ -53,8 +53,8 @@ Other things it showed:
 
 - **Most of the delay is the camera.** An image takes 98 ms to reach the analysis, and the detection adds 20.
 - **The gestures are almost free:** without them the detection takes 1 ms less, which is within the noise.
-- **Drawing the analyzed image with its own lines** makes them match always. The image is then 149 ms behind the world,
-  in the place of 122. It is the way out if the lines are ever seen late.
+- **Drawing the analyzed image with its own lines** makes them match always. With little light, the image is then 149 ms
+  behind the world, in the place of 122. It is the way out if the lines are ever seen late.
 - **The distance of MediaPipe has to be corrected on each phone.** It supposes a lens that sees 63° from top to bottom,
   and this one sees 73°: it has to be multiplied by 0.83. It was not compared with a ruler.
 
@@ -72,16 +72,17 @@ consumption is of the whole phone.
 
 Neither slowed down in 15 minutes, and Android gave no warning of heat. The charge counter of the battery gives the same
 consumption within 1%. The analysis is what each row spends over the camera alone: 0.83 W on the CPU, 0.56 on the GPU,
-and 0.49 on the CPU with half of the images. Alone, the camera chose to give fewer images, so its row may be a little low.
+and 0.49 on the CPU with half of the images. Alone, the camera chose to give fewer images, so its row may be a little
+low.
 
 **Asking for 15 gave 12.7**, because the camera was giving 25 and one of each two was skipped. The session has to choose
 among what the camera gives, not to count on 30.
 
 ## Eyes
 
-On the CPU, at 640×480 and with 30 to 40 lux unless it says otherwise. A voice said when to open and close them, and the first 2.5 seconds
-after each order are left out. The gesture is the mean of `eyeBlinkLeft` and `eyeBlinkRight`. The height is the one of
-the eye divided by its width, from the landmarks. Both are medians, open and then closed.
+On the CPU, at 640×480 and with 30 to 40 lux unless it says otherwise. A voice said when to open and close them, and the
+first 2.5 seconds after each order are left out. The gesture is the mean of `eyeBlinkLeft` and `eyeBlinkRight`. The
+height is the one of the eye divided by its width, from the landmarks. Both are medians, open and then closed.
 
 | Situation | Gesture | Height | Told apart |
 | --- | --- | --- | --- |
@@ -101,7 +102,7 @@ What it means for what comes next:
 
 - **Closed eyes behind sunglasses look open, and nothing says so.** Drowsiness has to answer "I can't see your eyes"
   there, and that needs another signal, because the face is found and the numbers look healthy.
-- **No fixed limit works for everybody and every position.** It depends on the light and on where the head points.
+- **No fixed limit works for every position.** It depends on the light and on where the head points.
   Learning how open the eyes of the owner normally are, as phase 4 plans, is needed and not a refinement.
 - **Looking down looks like falling asleep.** The position of the head has to take part.
 
@@ -129,8 +130,8 @@ Two and a half minutes of each with a service, and 40 seconds without it. 640×4
 | The same, keeping the processor awake | They go on until the end: 14.5 per second |
 
 **The analysis becomes three times slower**, 59 ms for each image in the place of 19, on the CPU and also on the GPU (62
-ms). It is just enough for 15 per second. The phone spends 1.7 to 1.8 W, and keeping the processor awake adds nothing.
-Longer times, when Android saves more, were not tried.
+ms, in 50 seconds). That is the most it gives, just under 15 per second. The phone spends 1.7 to 1.8 W, and keeping the
+processor awake adds nothing. Longer times, when Android saves more, were not tried.
 
 ## The connection through the cable
 
