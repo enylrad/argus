@@ -23,9 +23,6 @@ koin = "4.2.2"
 # Each version of the compiler plugin of Koin works with some versions of Kotlin: raise them together.
 # https://github.com/InsertKoinIO/koin-compiler-plugin/releases
 koinCompiler = "1.3.0-Beta1"
-# Each version of Metro works with some versions of Kotlin: raise them together.
-# https://zacsweers.github.io/metro/latest/compatibility/
-metro = "1.6.1"
 # Google publishes the stack of screens, and JetBrains what draws it outside Android, with the same version.
 navigation3 = "1.2.0"
 
@@ -63,7 +60,6 @@ ktlint-gradlePlugin = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle"
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 kover-gradlePlugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plugin", version.ref = "kover" }
 koin-gradlePlugin = { group = "io.insert-koin", name = "koin-compiler-gradle-plugin", version.ref = "koinCompiler" }
-metro-gradlePlugin = { group = "dev.zacsweers.metro", name = "gradle-plugin", version.ref = "metro" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -77,7 +73,6 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 koin-compiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koinCompiler" }
-metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 
 # Convention plugins (build-logic).
 argus-android-application = { id = "argus.android.application" }
@@ -87,4 +82,3 @@ argus-kmp-library = { id = "argus.kmp.library" }
 argus-kmp-compose = { id = "argus.kmp.compose" }
 argus-kmp-feature = { id = "argus.kmp.feature" }
 argus-koin = { id = "argus.koin" }
-argus-metro = { id = "argus.metro" }
