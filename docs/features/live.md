@@ -1,6 +1,6 @@
 # Live screen, and the core under it
 
-Status: approved · Modules: `feature/live`, `core/vision`, `core/session`, `core/camera`, `core/testing`,
+Status: in progress · Modules: `feature/live`, `core/vision`, `core/session`, `core/camera`, `core/testing`,
 `core/designsystem` and the new parts of `core/feature`
 
 ## Goal
@@ -147,8 +147,9 @@ class Head(val turn: Float, val tilt: Float, val lean: Float, val distance: Floa
 - **The time** counts from a moment that only its source knows: only the difference between two says something.
 - **Landmarks** go from 0 to 1 over the analyzed image, held upright and not mirrored. Their `z` has the scale of `x`.
 - **`faceOf(…)` builds a `Face` from what MediaPipe gives**, as plain arrays: 478 × 3 landmarks, the gestures, the pose
-  (16 numbers, column by column), the size of the image and the focal length in pixels of that image. All the
-  calculations are here, where a test does not need a phone.
+  (16 numbers, column by column), the size of the image and the focal length in pixels of that image. Without landmarks
+  there is no face, and it gives null; with more or fewer than 478, it fails. All the calculations are here, where a
+  test does not need a phone.
 - **The light and the sharpness** are calculated here too, from the brightness of each point:
   `0.299 R + 0.587 G + 0.114 B`, from 0 to 255. Each one is asked for where it is, so no copy of the image is made.
 
@@ -394,7 +395,7 @@ every build shows the drawn face.
 
 | # | Delivers | Files | Level | Done when | State |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The observation: landmarks, head and distance | `core/vision` | max | Each number is the one calculated by hand, also with the head turned, tilted and leaned at once. The lens of the Pixel 6a gives 0.83 held upright and 1.11 on its side | [ ] |
+| 1 | The observation: landmarks, head and distance | `core/vision` | max | Each number is the one calculated by hand, also with the head turned, tilted and leaned at once. The lens of the Pixel 6a gives 0.83 held upright and 1.11 on its side | [x] |
 | 2 | Eyes, gaze, gestures, light, sharpness and the lines | `core/vision` | max | Each number is the one calculated by hand, and an eye turned 50° is as open as facing the phone. The nose is there, and no line uses a point that does not exist | [ ] |
 | 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | Taking an assertion out of a test makes it fail. 80% of the faults are noticed, or another figure is proposed with the faults that mean nothing | [ ] |
 | 4 | The drawn face: its observation and its drawing | `core/testing`, `quality` | extra | Each part of a pose measures what was asked for, alone and together. Open eyes stay above 0.6 and closed ones below 0.15, turned up to 50° and tilted up to 40°. Its previews look like the sketch | [ ] |
