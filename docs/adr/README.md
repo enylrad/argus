@@ -14,6 +14,7 @@ never reused. An accepted decision is not rewritten: a new one supersedes it, an
 | [0007](0007-metro-joins-the-pieces.md) | Metro joins the pieces | Superseded by 0008 |
 | [0008](0008-koin-joins-the-pieces.md) | Koin joins the pieces | Accepted |
 | [0009](0009-the-lines-are-drawn-over-the-live-image.md) | The lines are drawn over the live image | Accepted |
+| [0010](0010-a-detector-answers-image-by-image.md) | A detector answers image by image | Accepted |
 
 ## Template
 

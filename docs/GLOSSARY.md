@@ -25,7 +25,8 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Reading | What a detector concludes: awake, it is you, around 34 | Prediction, state | Lectura |
 | Event | Something that happens at a moment: a microsleep, a yawn, a nod, looking away, leaving | Incident, notice | Suceso |
 | Alert | The vibration and the sound when somebody falls asleep | Alarm, notification | Aviso |
-| Overlay | What is drawn over the image; each one can be turned on and off | Mask, filter | Capa |
+| Overlay | What is drawn over the image; each one can be turned on and off | Mask, filter, layer | Capa |
+| Card | What a feature shows of its reading below the live image | Chip, widget | Tarjeta |
 | Microsleep | Eyes closed for a moment by somebody who is awake | Blink | Microsueño |
 | Nod | The head falls and recovers | | Cabezada |
 | Drawn face | The face made of lines that stands in for a real one in tests, previews and screenshots | Mock, dummy | Cara dibujada |
@@ -45,6 +46,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Source | Where observations or measures come from: the camera, a drawn face, a recording, phone sensors | Input, provider |
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
+| Insight | What a feature follows in the face: its detector, its card, its overlays and its measures | Plugin, module |
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |
 | Core | The modules every feature needs. It knows nothing of drowsiness, identity or age | Common, base |
 | Feature | A module that adds one capability and can be removed | Plugin |

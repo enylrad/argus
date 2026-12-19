@@ -25,14 +25,21 @@ face. A **reading** is what a detector concludes from them.
 /** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
 interface ObservationSource { fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight> }
 
+/** Follows the face. There is a new one each time the source is turned on, so it can remember. */
+fun interface Detector<out Reading : Any> { fun read(observation: FaceObservation): Reading }
+
+/** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
+class Measure<in Reading : Any>(val id: MeasureId, /* name, unit, range */ val number: (Reading) -> Float?)
+```
+
+These wait for the phase that needs them:
+
+```kotlin
 /** One number of a measure, with its own time. Charts, recordings and the CSV are made of them. */
 data class Measurement(val measure: MeasureId, val time: Duration, val number: Float)
 
 /** Where non-face measures come from: phone sensors, performance, a watch. */
 interface MeasureSource { fun measurements(): Flow<Measurement> }
-
-/** Turns what is seen over time into a reading. */
-interface Detector<out Reading : Any> { fun readings(observations: Flow<FaceObservation>): Flow<Reading> }
 
 /** A detector that also needs the pixels of the face. The crop lives only in memory, so a recording has none. */
 interface FaceCropDetector<out Reading : Any> {
@@ -41,9 +48,6 @@ interface FaceCropDetector<out Reading : Any> {
 
 /** Where results go besides the screen: the panel, a sound, a light. */
 interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
-
-/** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
-data class Measure(val id: MeasureId, val unit: MeasureUnit, val range: ClosedFloatingPointRange<Float>)
 ```
 
 **What a feature brings is said by `Feature`**, in
@@ -52,8 +56,8 @@ The other parts are added when something uses them, and what a feature does not 
 
 | Part | Phase | What it waits for |
 | --- | --- | --- |
-| `measures`, `detector` | 2 | `FaceObservation`, in `core/vision` |
-| `overlay`, `liveCard` | 2 | The live screen, where they are drawn |
+| `insight`: its detector, its card, its overlays and its measures | 2 | `FaceObservation`, in `core/vision` |
+| `home` | 2 | The live screen, the one the app opens with |
 | `measureSource`, `output` | 3 | The numbers of the phone, and the panel that gets the results |
 | `settings` | 4 | Something to adjust: the alert |
 | `cropDetector` | 5 | A model that needs the pixels of the face |
@@ -68,6 +72,8 @@ The other parts are added when something uses them, and what a feature does not 
   in the background will be one more module.
 - **The image does not go through the session.** The source shows it and the lines go over it
   ([ADR 0009](adr/0009-the-lines-are-drawn-over-the-live-image.md)).
+- **A detector answers image by image** ([ADR 0010](adr/0010-a-detector-answers-image-by-image.md)), without flows or
+  coroutines.
 
 ## The modules
 
