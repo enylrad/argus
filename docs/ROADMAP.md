@@ -59,7 +59,7 @@ done.
 | State | Work | Level |
 | --- | --- | --- |
 | `[x]` | [Spec](features/live.md), with [its look](design/README.md) and [what was checked for it](research/live-checks.md) · [#25](https://github.com/enylrad/argus/pull/25) [#26](https://github.com/enylrad/argus/pull/26) [#27](https://github.com/enylrad/argus/pull/27) | max |
-| `[ ]` | 1 and 2. `core/vision`: what is measured in an image · [#28](https://github.com/enylrad/argus/pull/28) [#29](https://github.com/enylrad/argus/pull/29) | max |
+| `[x]` | 1 and 2. `core/vision`: what is measured in an image · [#28](https://github.com/enylrad/argus/pull/28) [#29](https://github.com/enylrad/argus/pull/29) [#30](https://github.com/enylrad/argus/pull/30) | max |
 | `[ ]` | 3. Faults put on purpose | high |
 | `[ ]` | 4. `core/testing`: the drawn face | extra |
 | `[ ]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session | max |

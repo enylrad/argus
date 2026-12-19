@@ -12,13 +12,15 @@ class FaceObservation(val time: Duration, val image: ImageFacts, val face: Face?
 /**
  * How the image was, to know whether the detection fails or the light does. [isMirror] says how it is shown.
  *
- * Its [width] and its [height] are those of the analyzed image, which is upright. The [exposure] and the [iso] are
- * null when the source cannot say them.
+ * Its [width] and its [height] are those of the analyzed image, which is upright. [clarityOf] says its [light] and its
+ * [sharpness], from 0 to 1. The [exposure] and the [iso] are null when the source cannot say them.
  */
 data class ImageFacts(
     val width: Int,
     val height: Int,
     val isMirror: Boolean,
+    val light: Float,
+    val sharpness: Float,
     val exposure: Duration?,
     val iso: Int?,
 )

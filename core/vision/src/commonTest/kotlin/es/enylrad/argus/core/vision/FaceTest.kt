@@ -43,7 +43,7 @@ class FaceTest {
     /** When MediaPipe finds nobody, it gives neither landmarks nor gestures nor a pose. */
     @Test
     fun anImageWithoutAFaceIsObservedToo() {
-        val image = ImageFacts(width = 480, height = 640, isMirror = true, exposure = 33.milliseconds, iso = 800)
+        val image = ImageFacts(480, 640, isMirror = true, light = 0.4f, sharpness = 0.6f, 33.milliseconds, iso = 800)
         val nothing = floatArrayOf()
         val face = faceOf(nothing, gestures = nothing, pose = nothing, Lens(480, 640, focalLength = 435.5f))
 

@@ -10,6 +10,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Image | One image of the camera, with the time it was taken | Frame, picture, photo | Imagen |
 | Live image | What the camera sees now, on the screen, with the lines over it | Preview | Imagen en vivo |
 | Rhythm | How many images are analyzed: all of them, or 15 per second | Frame rate, FPS | Ritmo |
+| Clarity | How clear an image is where the face is, from 0 to 1: its light and its sharpness | Quality | Claridad |
 | Observation | What is measured in one image: how open the eyes and the mouth are, where the head points, the landmarks | Result, sample | Observación |
 | Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
