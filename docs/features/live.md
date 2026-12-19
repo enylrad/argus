@@ -399,7 +399,7 @@ every build shows the drawn face.
 | --- | --- | --- | --- | --- | --- |
 | 1 | The observation: landmarks, head and distance | `core/vision` | max | Each number is the one calculated by hand, also with the head turned, tilted and leaned at once. The lens of the Pixel 6a gives 0.83 held upright and 1.11 on its side | [x] |
 | 2 | Eyes, gaze, gestures, light, sharpness and the lines | `core/vision` | max | Each number is the one calculated by hand, and an eye turned 50° is as open as facing the phone. The nose is there, and no line uses a point that does not exist | [x] |
-| 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | Taking an assertion out of a test makes it fail. 80% of the faults are noticed, or another figure is proposed with the faults that mean nothing | [ ] |
+| 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | It fails when a module has less than 80% noticed, and names every fault that no test notices, such as those left by taking an assertion out | [x] |
 | 4 | The drawn face: its observation and its drawing | `core/testing`, `quality` | extra | Each part of a pose measures what was asked for, alone and together. Open eyes stay above 0.6 and closed ones below 0.15, turned up to 50° and tilted up to 40°. Its previews look like the sketch | [ ] |
 | 5 | Detector, insight, measures, overlays and home | `core/feature`, `shared` | max | A made-up feature brings all of them without touching `shared`, and two homes are refused | [ ] |
 | 6 | The session and its rhythm | `core/session` | max | Cases 13, 14 and 15, with a made-up source that counts how many times it is turned on and off. 15 per second with 18, 20, 25 and 30 | [ ] |

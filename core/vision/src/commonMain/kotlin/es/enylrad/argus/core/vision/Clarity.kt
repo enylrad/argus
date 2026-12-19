@@ -39,6 +39,7 @@ fun clarityOf(face: Face?, imageWidth: Int, imageHeight: Int, brightness: Bright
     val rows = face?.landmarks?.points?.placesOf(imageHeight) { it.y } ?: middleHalfOf(imageHeight)
     val light = Spread()
     val laplacians = Spread()
+    // 1 fault nobody could notice: with four rows in the place of three, each one is still found in its own.
     val kept = List(ROWS_KEPT) { FloatArray(columns.count()) }
     for (y in rows) {
         val below = kept[y % ROWS_KEPT]

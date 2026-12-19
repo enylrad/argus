@@ -24,8 +24,8 @@ if [ -n "$(git status --porcelain)" ]; then
     exit 1
 fi
 
-echo "pre-push: tests, style, lint and the two apps"
-if ! node --test --test-reporter=dot "tooling/**/*.test.ts" || ! gradle check :androidApp:assembleDebug; then
+echo "pre-push: tests, faults put on purpose, style, lint and the two apps"
+if ! node --test --test-reporter=dot "tooling/**/*.test.ts" || ! gradle check faults :androidApp:assembleDebug; then
     echo "pre-push: checks failed; nothing was pushed." >&2
     exit 1
 fi

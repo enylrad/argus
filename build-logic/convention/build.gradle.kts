@@ -38,6 +38,10 @@ dependencies {
     compileOnly(libs.detekt.gradlePlugin)
     compileOnly(libs.kover.gradlePlugin)
     compileOnly(libs.koin.gradlePlugin)
+    implementation(libs.asm.tree)
+
+    // The one of the Kotlin that Gradle brings, which compiles this.
+    testImplementation(kotlin("test"))
 }
 
 gradlePlugin {

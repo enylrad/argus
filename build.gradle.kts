@@ -26,6 +26,6 @@ tasks.withType<KtLintCheckTask>().configureEach {
 }
 
 // The modules check themselves. The scripts of the root and build-logic, a build of its own, are checked from here.
-tasks.check { dependsOn(tasks.ktlintCheck) }
+tasks.check { dependsOn(tasks.ktlintCheck, gradle.includedBuild("build-logic").task(":convention:test")) }
 tasks.ktlintCheck { dependsOn(gradle.includedBuild("build-logic").task(":convention:ktlintCheck")) }
 tasks.ktlintFormat { dependsOn(gradle.includedBuild("build-logic").task(":convention:ktlintFormat")) }

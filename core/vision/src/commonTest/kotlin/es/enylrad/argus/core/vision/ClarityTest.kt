@@ -44,6 +44,23 @@ class ClarityTest {
         }
     }
 
+    @Test
+    fun aFaceAsSmallAsAPointHasItsLight() {
+        val face = faceBetween(left = 0.5f, top = 0.5f, right = 0.5f, bottom = 0.5f)
+        val clarity = clarityOf(face, imageWidth = 10, imageHeight = 20) { x, y ->
+            if (x == 5 &&
+                y == 10
+            ) {
+                51f
+            } else {
+                255f
+            }
+        }
+
+        assertEquals(0.2f, clarity.light, TOLERANCE)
+        assertEquals(0f, clarity.sharpness)
+    }
+
     /** 100.3 / 255. Adding up so many points with less precision would show. */
     @Test
     fun anImageOfTheCameraIsAsLightAsItsPoints() {
@@ -75,7 +92,10 @@ class ClarityTest {
         assertEquals(12, asked, "asking for a point more than once takes time from every image")
     }
 
-    /** One landmark is at the left and at the bottom, and all the others at the right and at the top. */
-    private fun faceBetween(left: Float, top: Float, right: Float, bottom: Float): Face =
-        faceWith(floatArrayOf(left, bottom, 0f) + FloatArray(477 * 3) { floatArrayOf(right, top, 0f)[it % 3] })
+    /** Its first landmark is in the middle, another at the left and the bottom, and the others at the right and top. */
+    private fun faceBetween(left: Float, top: Float, right: Float, bottom: Float): Face {
+        val middle = floatArrayOf((left + right) / 2, (top + bottom) / 2, 0f)
+        val others = FloatArray(476 * 3) { floatArrayOf(right, top, 0f)[it % 3] }
+        return faceWith(middle + floatArrayOf(left, bottom, 0f) + others)
+    }
 }

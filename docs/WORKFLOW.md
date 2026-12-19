@@ -59,12 +59,42 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | --- | --- |
 | Claude runs a command | It does not skip the hooks, rewrite pushed history, push to the main branches, approve or merge |
 | `git commit` | The message, and the style of the Kotlin code |
-| `git push` | Tests, coverage, detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
-| Before the pull request | Faults put on purpose in the logic that changed. From phase 2, when there is logic |
+| `git push` | Tests, coverage, [faults put on purpose](#faults-put-on-purpose), detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
 | Pull request | All of it again, on a clean machine, and that the app shrunk with R8, as it is published, builds. It cannot be merged without it |
 
 Once the core is closed, Claude cannot edit it outside a `core/*` branch. If a push takes more than 3 minutes, what is
 slow moves to the pull request.
+
+### Faults put on purpose
+
+`./gradlew faults` changes the logic of each shared module, one fault at a time, and runs its tests with each one:
+[PIT](https://pitest.org) turns a `+` into a `−`, a `<` into a `<=`, or takes a call out. It names the faults that no
+test notices, with their file and their line, and fails when a module has less than 80% noticed. A module that did not
+change is not tried again, and `./gradlew :core:vision:faults` tries only one. Read the list before the pull request, also
+when it passes: with a limit of 80%, a hole is named but does not stop anybody.
+
+A fault that is named is a hole in the tests until the opposite is shown. When nobody could notice it, a comment just
+above its line says how many there are and why:
+
+```kotlin
+// 2 faults nobody could notice: whether a head at exactly 44° or 40° is still measured.
+if (abs(head.turn) > MAX_TURN_DEGREES || abs(head.tilt) > MAX_TILT_DEGREES) return null
+```
+
+With any other number the check fails, so the comment cannot hide the fault of a test that becomes worse.
+
+PIT looks at the compiled code, where Kotlin writes a lot by itself. These faults mean nothing and are not counted:
+
+| Fault | In `core/vision` |
+| --- | --- |
+| In the getter of a property, which has no logic | `ImageFacts.light` giving 0 |
+| In an inline function that nobody runs. Its copies are run, and count in the line that calls it | `placesOf`, copied twice into `clarityOf` |
+| In the checks of null that Kotlin adds | The one of `numbers.copyOf()`, in `Gestures` |
+| In the `Unit` that a lambda returns, and in the copy of an interface for old versions of Java | None yet; both are in other modules |
+
+Composables are not counted either, because a screen has no figure to reach. Numbers are not changed: PIT can do it, but
+most of those faults are in zeros that Kotlin writes. So a wrong constant still needs a test with its value by hand, and
+the lists copied into `FaceLines` add nothing and take no time.
 
 ## Documents
 
