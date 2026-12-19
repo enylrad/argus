@@ -150,8 +150,10 @@ class Head(val turn: Float, val tilt: Float, val lean: Float, val distance: Floa
   pose (16 numbers, column by column) and the `Lens`: the size of the image and the focal length in pixels of that
   image. Without landmarks there is no face, and it gives null; with more or fewer of them, or of the gestures, it
   fails. All the calculations are here, where a test does not need a phone.
-- **The light and the sharpness** are calculated here too, from the brightness of each point:
-  `0.299 R + 0.587 G + 0.114 B`, from 0 to 255. Each one is asked for where it is, so no copy of the image is made.
+- **The light and the sharpness** are calculated here too, by `clarityOf(…)`, from the brightness of each point:
+  `0.299 R + 0.587 G + 0.114 B`, from 0 to 255. Each one is asked for where it is, and only once, so no copy of the
+  image is made. Both go from 0 to 1, and are shown as a percentage. What a face has out of the image does not count,
+  and the points at the edge of the box have no Laplacian, because they lack one beside them.
 
 | | Calculation |
 | --- | --- |
@@ -396,7 +398,7 @@ every build shows the drawn face.
 | # | Delivers | Files | Level | Done when | State |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The observation: landmarks, head and distance | `core/vision` | max | Each number is the one calculated by hand, also with the head turned, tilted and leaned at once. The lens of the Pixel 6a gives 0.83 held upright and 1.11 on its side | [x] |
-| 2 | Eyes, gaze, gestures, light, sharpness and the lines | `core/vision` | max | Each number is the one calculated by hand, and an eye turned 50° is as open as facing the phone. The nose is there, and no line uses a point that does not exist | [ ] |
+| 2 | Eyes, gaze, gestures, light, sharpness and the lines | `core/vision` | max | Each number is the one calculated by hand, and an eye turned 50° is as open as facing the phone. The nose is there, and no line uses a point that does not exist | [x] |
 | 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | Taking an assertion out of a test makes it fail. 80% of the faults are noticed, or another figure is proposed with the faults that mean nothing | [ ] |
 | 4 | The drawn face: its observation and its drawing | `core/testing`, `quality` | extra | Each part of a pose measures what was asked for, alone and together. Open eyes stay above 0.6 and closed ones below 0.15, turned up to 50° and tilted up to 40°. Its previews look like the sketch | [ ] |
 | 5 | Detector, insight, measures, overlays and home | `core/feature`, `shared` | max | A made-up feature brings all of them without touching `shared`, and two homes are refused | [ ] |
