@@ -6,7 +6,6 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.compose.ComposeExtension
-import org.jetbrains.compose.ComposePlugin
 import org.jetbrains.compose.resources.ResourcesExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest
@@ -32,7 +31,6 @@ class KmpComposeConventionPlugin : Plugin<Project> {
             // Screens are tested on the JVM, where they need neither an emulator nor fake Android classes.
             sourceSets.jvmTest.dependencies {
                 implementation(libs.lib("compose-ui-test"))
-                implementation(ComposePlugin.DesktopDependencies.currentOs)
             }
         }
         tasks.withType<KotlinJvmTest>().configureEach { jvmArgs(ALLOW_NATIVE_ACCESS) }
