@@ -31,6 +31,7 @@ dependencies {
     compileOnly(libs.ktlint.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
     compileOnly(libs.kover.gradlePlugin)
+    compileOnly(libs.koin.gradlePlugin)
     compileOnly(libs.metro.gradlePlugin)
 }
 
@@ -59,6 +60,10 @@ gradlePlugin {
         register("kmpFeature") {
             id = "argus.kmp.feature"
             implementationClass = "es.enylrad.argus.buildlogic.KmpFeatureConventionPlugin"
+        }
+        register("koin") {
+            id = "argus.koin"
+            implementationClass = "es.enylrad.argus.buildlogic.KoinConventionPlugin"
         }
         register("metro") {
             id = "argus.metro"

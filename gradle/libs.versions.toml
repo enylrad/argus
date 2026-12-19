@@ -12,11 +12,17 @@ minSdk = "31"
 
 # Kotlin documents which Android plugin and Gradle versions it is tested with: raise the three together.
 # https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html
+# Not 9.5.1: the R8 it brings fails on the code that Koin generates.
+# https://github.com/InsertKoinIO/koin-compiler-plugin/issues/153
 agp = "9.4.1"
 kotlin = "2.5.0"
 
 activityCompose = "1.13.1"
 composeMultiplatform = "1.13.0"
+koin = "4.2.2"
+# Each version of the compiler plugin of Koin works with some versions of Kotlin: raise them together.
+# https://github.com/InsertKoinIO/koin-compiler-plugin/releases
+koinCompiler = "1.3.0-Beta1"
 # Each version of Metro works with some versions of Kotlin: raise them together.
 # https://zacsweers.github.io/metro/latest/compatibility/
 metro = "1.6.1"
@@ -44,6 +50,8 @@ compose-components-resources = { group = "org.jetbrains.compose.components", nam
 navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
 navigation3-ui = { group = "org.jetbrains.androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
 
+koin-annotations = { group = "io.insert-koin", name = "koin-annotations", version.ref = "koin" }
+koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 
@@ -54,6 +62,7 @@ compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "
 ktlint-gradlePlugin = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlintGradle" }
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 kover-gradlePlugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plugin", version.ref = "kover" }
+koin-gradlePlugin = { group = "io.insert-koin", name = "koin-compiler-gradle-plugin", version.ref = "koinCompiler" }
 metro-gradlePlugin = { group = "dev.zacsweers.metro", name = "gradle-plugin", version.ref = "metro" }
 
 [plugins]
@@ -67,6 +76,7 @@ compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMu
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+koin-compiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koinCompiler" }
 metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 
 # Convention plugins (build-logic).
@@ -76,4 +86,5 @@ argus-jvm-tests = { id = "argus.jvm.tests" }
 argus-kmp-library = { id = "argus.kmp.library" }
 argus-kmp-compose = { id = "argus.kmp.compose" }
 argus-kmp-feature = { id = "argus.kmp.feature" }
+argus-koin = { id = "argus.koin" }
 argus-metro = { id = "argus.metro" }
