@@ -35,8 +35,12 @@ Phases 1 to 6 end with the owner trying it on their phone.
 
 ## Phase 1. Trial
 
-**Level:** high. Throwaway code in the branch `trial/vision`, which is never merged. It can start now. What stays is a
-report in `docs/research/` that answers:
+| State | Work | Level | Done when |
+| --- | --- | --- | --- |
+| `[x]` | [The report of the trial](research/vision-trial.md) · [#24](https://github.com/enylrad/argus/pull/24) | high | Resolution, rhythm and processor are chosen with numbers, and it says what could not be measured |
+
+It chose 640×480, the CPU and every image the camera gives, or 15 per second when nobody looks at the lines. The code
+was thrown away: it stays in the branch `trial/vision`, which is never merged. The report answers:
 
 - Images per second, and milliseconds for each one, with the CPU and with the GPU.
 - Temperature and battery after a while.
@@ -65,8 +69,10 @@ the app turns the camera off and coming back turns it on, and the emulator works
 
 - The look is not coded until the owner has seen the colors, the type and the icon, in light and dark, starting from the
   sketches.
-- MediaPipe sends statistics of use to Google and does not say how to turn them off. The spec looks for a way to keep
-  them out of the test builds, the only ones with Internet.
+- MediaPipe sends statistics of use to Google and does not say how to turn them off. The trial
+  [found a way](research/vision-trial.md#the-statistics-of-mediapipe) to keep them out of the test builds, the only ones
+  with Internet: the spec checks it against an app that does send them.
+- The GPU does not work on the emulator: whatever the processor chosen, the CPU has to be able to take its place.
 - Faults put on purpose in the code (PIT) start here, with the first logic. In Kotlin some mean nothing, and the filter
   for those needs a commercial license: if 80% is not realistic without it, another figure is proposed.
 
@@ -99,6 +105,9 @@ repeating a recording gives the same result, and declaring a new measure is enou
 
 It learns how open the eyes of its owner normally are, and says awake, tired, microsleep, asleep, or "I can't see your
 eyes". It uses how long they are closed, the yawns and the nods. A simple alert vibrates and sounds.
+
+The [trial](research/vision-trial.md#eyes) leaves it two problems: closed eyes behind sunglasses are measured as open,
+and looking down is measured as half closed.
 
 It starts with a microsleep between 1 and 2 seconds and asleep from 3. Those values are attributed to
 [Euro NCAP](https://cdn.euroncap.com/cars/assets/SD_202_Driver_Monitoring_Test_Procedure_v1_2_d3420cb629.pdf) and

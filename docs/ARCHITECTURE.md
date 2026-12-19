@@ -180,6 +180,6 @@ Versions chosen on 2026-12-18. Once a piece is in `gradle/libs.versions.toml`, t
 | Risk | What contains it |
 | --- | --- |
 | Young tools: detekt 2 (alpha), Konsist for the architecture tests (beta), Kotlin's check of public interfaces (experimental) | They live in `build-logic` and `quality`: they can be replaced without touching the app |
-| MediaPipe sends statistics of use | The published build cannot send anything ([ADR 0006](adr/0006-the-image-leaves-only-by-cable.md)) |
-| The lines arrive later than the image | Each image carries its time, and phase 1 measures the delay on a phone |
+| MediaPipe sends statistics of use | The published build cannot send anything ([ADR 0006](adr/0006-the-image-leaves-only-by-cable.md)), and the test builds can [leave them without a way out](research/vision-trial.md#the-statistics-of-mediapipe) |
+| The lines arrive later than the image | Each image carries its time. At 640×480 they are [one image late](research/vision-trial.md#speed), and drawing the analyzed image makes them match |
 | The core grows until everything depends on it | The second rule, and closing it at the end of phase 3 |
