@@ -20,7 +20,7 @@ class Landmarks(numbers: FloatArray) {
         }
     }
 
-    private val points = List(LANDMARKS_OF_A_FACE) { index ->
+    internal val points = List(LANDMARKS_OF_A_FACE) { index ->
         val start = index * NUMBERS_OF_A_LANDMARK
         Landmark(x = numbers[start], y = numbers[start + 1], z = numbers[start + 2])
     }
