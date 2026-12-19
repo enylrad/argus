@@ -24,6 +24,7 @@ class Eyes(val left: Float, val right: Float, val gazeAside: Float, val gazeUp: 
 
 /** The eyes of a face, or null when its head is turned or tilted too much to measure them. */
 internal fun eyesOf(landmarks: Landmarks, gestures: Gestures, head: Head, lens: Lens): Eyes? {
+    // 2 faults nobody could notice: whether a head at exactly 44° or 40° is still measured.
     if (abs(head.turn) > MAX_TURN_DEGREES || abs(head.tilt) > MAX_TILT_DEGREES) return null
     val toTheLeft = gestures[Gesture.EyeLookOutLeft] + gestures[Gesture.EyeLookInRight]
     val toTheRight = gestures[Gesture.EyeLookInLeft] + gestures[Gesture.EyeLookOutRight]
