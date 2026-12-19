@@ -8,7 +8,7 @@ android {
     defaultConfig {
         applicationId = "es.enylrad.argus"
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = libs.versions.app.get()
     }
 
     buildTypes {

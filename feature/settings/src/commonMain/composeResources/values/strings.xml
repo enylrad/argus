@@ -1,0 +1,8 @@
+<resources>
+    <string name="about">About</string>
+    <string name="app_name">Argus</string>
+    <string name="back">Back</string>
+    <string name="privacy">Everything is analyzed on the phone, and no image is ever stored.</string>
+    <string name="version">Version %1$s</string>
+    <string name="what_it_is">Watches a face with the camera of a phone and says what it sees, live.</string>
+</resources>

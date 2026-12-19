@@ -130,6 +130,8 @@ them. Everything outside the manifest and `contract/` stays `internal` by defaul
 coupling before `quality/` even runs; if a feature's contract later slows down builds, extract it to
 `:feature:<name>:contract`.
 
+Its `build.gradle.kts` only applies `argus.kmp.feature`, which brings the contract, the design system and Metro.
+
 | Need | Where it goes |
 | --- | --- |
 | A new number to watch | A `Measure` in the manifest. The list, the charts, the recordings and the CSV take it from there |
