@@ -53,28 +53,31 @@ was thrown away: it stays in the branch `trial/vision`, which is never merged. T
 
 ## Phase 2. Core and live screen
 
+The numbers are those of [the spec](features/live.md#pull-requests), which says what each one delivers and when it is
+done.
+
 | State | Work | Level |
 | --- | --- | --- |
-| `[ ]` | Spec | max |
-| `[ ]` | `core/vision` and `core/session`, with the drawn face in `core/testing` | max |
-| `[ ]` | `core/camera` | extra |
-| `[ ]` | `core/designsystem`: the real look, in the place of the placeholder | high |
-| `[ ]` | `feature/live`: the camera, the lines, the answers below, and the measures of eyes, head, gestures and image | high |
-| `[ ]` | Review: the core | max |
-| `[ ]` | Review: the screen | extra |
+| `[x]` | [Spec](features/live.md), with [its look](design/README.md) and [what was checked for it](research/live-checks.md) · [#25](https://github.com/enylrad/argus/pull/25) [#26](https://github.com/enylrad/argus/pull/26) [#27](https://github.com/enylrad/argus/pull/27) | max |
+| `[ ]` | 1 and 2. `core/vision`: what is measured in an image | max |
+| `[ ]` | 3. Faults put on purpose | high |
+| `[ ]` | 4. `core/testing`: the drawn face | extra |
+| `[ ]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session | max |
+| `[ ]` | 7 and 8. `core/designsystem`: the real look, in the place of the placeholder | high |
+| `[ ]` | 9 and 10. `feature/live`: the live image with its lines | high |
+| `[ ]` | 11. A closed list of the permissions and services of each build | extra |
+| `[ ]` | 12 to 14. `core/camera`, and the camera on the phone | extra |
+| `[ ]` | 15 and 16. `feature/live`: what is read below, and the measures of eyes and head | extra |
+| `[ ]` | 17 and 18. `feature/live`: the list of data, and the measures of gestures and image | high |
+| `[ ]` | 19. Review: the core | max |
+| `[ ]` | 20. Review: the screen | extra |
 | `[ ]` | Claude commands (`/feature-spec`, `/feature-pr`, `/review-pr`, `/core-pr`) and hooks, and `docs/REUSE.md`, once the workflow has been proved on a real feature | medium |
 
 **Closes when** the lines follow the face without a delay that can be noticed, closing the eyes shows at once, leaving
 the app turns the camera off and coming back turns it on, and the emulator works with the drawn face.
 
-- The look is not coded until the owner has seen the colors, the type and the icon, in light and dark, starting from the
-  sketches.
-- MediaPipe sends statistics of use to Google and does not say how to turn them off. The trial
-  [found a way](research/vision-trial.md#the-statistics-of-mediapipe) to keep them out of the test builds, the only ones
-  with Internet: the spec checks it against an app that does send them.
-- The GPU does not work on the emulator: whatever the processor chosen, the CPU has to be able to take its place.
-- Faults put on purpose in the code (PIT) start here, with the first logic. In Kotlin some mean nothing, and the filter
-  for those needs a commercial license: if 80% is not realistic without it, another figure is proposed.
+In Kotlin some of the faults put on purpose mean nothing, and the filter for those needs a commercial license: if 80% is
+not realistic without it, another figure is proposed.
 
 ## Phase 3. Panel
 
@@ -106,8 +109,8 @@ repeating a recording gives the same result, and declaring a new measure is enou
 It learns how open the eyes of its owner normally are, and says awake, tired, microsleep, asleep, or "I can't see your
 eyes". It uses how long they are closed, the yawns and the nods. A simple alert vibrates and sounds.
 
-The [trial](research/vision-trial.md#eyes) leaves it two problems: closed eyes behind sunglasses are measured as open,
-and looking down is measured as half closed.
+Phases 1 and 2 leave it two problems: [behind sunglasses](research/vision-trial.md#eyes) closed eyes are measured as
+open, and [looking down](research/live-checks.md#eyes), with the chin down or not, is measured as closing them.
 
 It starts with a microsleep between 1 and 2 seconds and asleep from 3. Those values are attributed to
 [Euro NCAP](https://cdn.euroncap.com/cars/assets/SD_202_Driver_Monitoring_Test_Procedure_v1_2_d3420cb629.pdf) and
@@ -158,7 +161,7 @@ A screen with the licenses, a README with screenshots of the drawn face, and a s
 | --- | --- | --- |
 | Eyes | Openness of each one, blinks per minute and how long they last, time closed, longest closure, where they look | 2 |
 | Head | Turn, tilt, lean, movement, and distance to the phone | 2 |
-| Gestures | Mouth, smile, eyebrows, narrowed eyes and the rest of the 52; whether the person is talking | 2 |
+| Gestures | Mouth, smile, eyebrows, narrowed eyes and the rest of the 51; whether the person is talking | 2 |
 | Image | Light, sharpness, exposure, ISO and resolution, to know whether the detection fails or the light does | 2 |
 | Performance | Images per second and lost, milliseconds of each step, delay to the screen and to the computer, processor, memory | 3 |
 | Phone | Temperature, margin before it slows down, battery, consumption, ambient light and movement of the device | 3 |
