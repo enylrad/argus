@@ -1,4 +1,5 @@
 # The same checks as the hooks (.githooks), on a clean machine, for every pull request and on the protected branches.
+# It also builds `lab`, shrunk with R8 like the published app: what only R8 refuses would otherwise appear on release.
 # The `checks` job is the status check the repository's rulesets require before a merge.
 name: CI
 
@@ -55,5 +56,5 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      - name: Tests, style, lint and the two apps
-        run: ./gradlew check :androidApp:assembleDebug
+      - name: Tests, style, lint, the two apps and the shrunk one
+        run: ./gradlew check :androidApp:assembleDebug :androidApp:assembleLab
