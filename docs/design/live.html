@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus, the live screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;display=swap">
+<style>
+/* One pixel is one dp, and these are the values that were approved: core/designsystem takes them from here. */
+.light {
+  color-scheme: light; --page: #f5f4ed; --card: #ffffff; --line: #d3d1c7; --text: #1f1e1d; --quiet: #5f5e5a;
+  --good: #0f6e56; --on: #e1f5ee; --on-text: #085041;
+}
+.dark {
+  color-scheme: dark; --page: #1a1918; --card: #262624; --line: #4a4945; --text: #f5f4ed; --quiet: #b4b2a9;
+  --good: #5dcaa5; --on: #085041; --on-text: #bfeedd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #8c8b86; font: 16px/22px "Atkinson Hyperlegible Next", sans-serif; }
+#tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+#tools[hidden] { display: none; }
+#tools button { padding: 8px 14px; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+#board { display: grid; grid-template-columns: repeat(3, 411px); gap: 24px; }
+.frame {
+  display: flex; flex-direction: column; gap: 16px; overflow: hidden; background: var(--page); color: var(--text);
+}
+.phone { width: 411px; height: 891px; padding: 44px 16px 32px; border-radius: 36px; }
+.wide { grid-column: span 2; height: 528px; padding: 24px; border-radius: 16px; flex-direction: row; gap: 24px; }
+.between { display: flex; justify-content: space-between; align-items: flex-end; }
+.beside { display: flex; flex: 1; flex-direction: column; gap: 12px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; font-size: 14px; }
+
+.camera { display: block; width: 100%; border-radius: 16px; }
+.over {
+  font-family: "Atkinson Hyperlegible Mono", monospace; font-weight: 600;
+  fill: #f5f4ed; stroke: #04241e; stroke-opacity: .55; stroke-width: 3px; paint-order: stroke;
+}
+.answer, .title { font-size: 28px; line-height: 34px; font-weight: 600; }
+.answer { display: flex; align-items: center; gap: 10px; }
+.answer::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--tone); }
+.detail { font-size: 20px; line-height: 26px; color: var(--quiet); }
+.numbers { display: flex; gap: 32px; }
+.numbers b { display: block; font: 600 30px/36px "Atkinson Hyperlegible Mono", monospace; }
+.name { font-size: 14px; line-height: 18px; color: var(--quiet); }
+.small .answer { font-size: 22px; line-height: 28px; }
+.small .detail { font-size: 16px; line-height: 22px; }
+.small .numbers { gap: 16px; }
+.small .numbers b { font-size: 20px; line-height: 26px; }
+
+.button {
+  align-self: flex-end; padding: 12px 24px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); color: inherit; font: 600 16px/22px "Atkinson Hyperlegible Next", sans-serif;
+}
+.main { align-self: flex-start; border: 0; background: var(--good); color: var(--page); }
+.overlays { display: flex; flex-wrap: wrap; gap: 8px; }
+.overlays span {
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 14px; line-height: 20px; color: var(--quiet);
+}
+.overlays .on { border-color: transparent; background: var(--on); color: var(--on-text); }
+h2 { margin: 8px 0 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.row {
+  display: flex; justify-content: space-between; gap: 8px; padding: 9px 0;
+  border-bottom: 1px solid var(--line); color: var(--quiet);
+}
+.row b { color: var(--text); font: 400 16px/22px "Atkinson Hyperlegible Mono", monospace; white-space: nowrap; }
+.card {
+  display: flex; flex-direction: column; gap: 16px; margin: auto 0; padding: 24px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.icons { align-items: center; justify-content: center; gap: 24px; height: 528px; border-radius: 16px; }
+.icons svg { width: 120px; border-radius: 28px; }
+.icons svg + svg { width: 72px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div id="tools"></div>
+<div id="board"></div>
+<script src="drawn-face-points.js"></script>
+<script src="drawn-face.js"></script>
+<script>
+const TEXTS = {
+  en: {
+    seen: 'I see you', open: 'Eyes open', closed: 'Eyes closed, 1.4 s',
+    nobody: 'I can’t see anybody', come: 'Get in front of the camera',
+    distance: 'Distance', turn: 'Turn', turned: 'Turned to the left', data: 'Data', close: 'Close', about: 'About',
+    overlays: ['Contour', 'Mesh', 'Arrow', 'Numbers'],
+    eyes: ['Eyes', [
+      ['Left eye', '0.93'], ['Right eye', '0.95'], ['Blinks', '16 /min'], ['Length of a blink', '140 ms'],
+      ['Closed, last minute', '4 %'], ['Longest closure', '0.4 s'],
+    ]],
+    head: ['Head', [['Turn', '12°'], ['Tilt', '−3°'], ['Lean', '1°'], ['Distance', '42 cm'], ['Movement', '7 °/s']]],
+    needs: 'Argus needs the camera', allow: 'Let it use the camera',
+    why: 'It watches your face to say what it sees. Everything is analyzed on the phone, and no image is ever stored.',
+  },
+  es: {
+    seen: 'Te veo', open: 'Ojos abiertos', closed: 'Ojos cerrados, 1,4 s',
+    nobody: 'No veo a nadie', come: 'Ponte delante de la cámara',
+    distance: 'Distancia', turn: 'Giro', turned: 'Giro a la izquierda', data: 'Datos', close: 'Cerrar', about: 'Acerca de',
+    overlays: ['Contorno', 'Malla', 'Flecha', 'Números'],
+    eyes: ['Ojos', [
+      ['Ojo izquierdo', '0,93'], ['Ojo derecho', '0,95'], ['Parpadeos', '16 /min'], ['Duración de un parpadeo', '140 ms'],
+      ['Cerrados, último minuto', '4 %'], ['Cierre más largo', '0,4 s'],
+    ]],
+    head: ['Cabeza', [
+      ['Giro', '12°'], ['Inclinación', '−3°'], ['Ladeo', '1°'], ['Distancia', '42 cm'], ['Movimiento', '7 °/s'],
+    ]],
+    needs: 'Argus necesita la cámara', allow: 'Dejar usar la cámara',
+    why: 'Mira tu cara para decir lo que ve. Todo se analiza en el teléfono y nunca se guarda ninguna imagen.',
+  },
+}
+const CHOICES = {
+  look: ['light', 'dark'], language: ['es', 'en'], moment: ['open', 'closed', 'nobody'], mesh: ['yes', 'no'],
+}
+const asked = new URLSearchParams(location.search)
+const chosen = Object.fromEntries(
+  Object.entries(CHOICES).map(([name, values]) => [name, asked.get(name) ?? values[0]]),
+)
+
+/** The eye made of landmarks. The icon of Android is 108 wide and shows the 72 in the middle. */
+function drawIcon(ground, line, points, iris) {
+  const corners = [[27, 54], [38, 44], [54, 39], [70, 44], [81, 54], [70, 64], [54, 69], [38, 64]]
+  const dots = corners.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${points}"/>`).join('')
+  return `<svg viewBox="18 18 72 72"><rect x="18" y="18" width="72" height="72" fill="${ground}"/>` +
+    `<polygon points="${corners.join(' ')}" fill="none" stroke="${line}" stroke-width="2.5"/>${dots}` +
+    `<circle cx="54" cy="54" r="7.5" fill="${iris}"/></svg>`
+}
+
+/** The camera, [wide] dp across. Whoever holds the phone sees themselves as in a mirror. */
+function drawCamera(wide, change, numbers) {
+  const unit = IMAGE.width / wide
+  const face = see(pose(change), change)
+  const overlays = { contour: true, mesh: chosen.mesh === 'yes', arrow: true }
+  const seen = chosen.moment === 'nobody'
+    ? `<rect width="${IMAGE.width}" height="${IMAGE.height}" fill="${LOOK.room}"/>`
+    : drawPerson(face, change) + drawLines(face, change, unit, overlays)
+  // The numbers are not mirrored with the face: nobody could read them.
+  const beside = [[EYES.left, CHEEKS[1], 'end', -1], [EYES.right, CHEEKS[0], 'start', 1]]
+  const openness = beside.map(([{ iris }, cheek, anchor, side], i) => {
+    const x = IMAGE.width - face[cheek][0] + side * 8 * unit
+    return `<text class="over" x="${x}" y="${face[iris][1] + 4 * unit}" text-anchor="${anchor}"` +
+      ` font-size="${14 * unit}">${numbers[i]}</text>`
+  })
+  return `<svg class="camera" viewBox="0 0 ${IMAGE.width} ${IMAGE.height}">` +
+    `<g transform="translate(${IMAGE.width} 0) scale(-1 1)">${seen}</g>${numbers.length ? openness.join('') : ''}</svg>`
+}
+
+function build() {
+  const text = TEXTS[chosen.language]
+  const isSeen = chosen.moment !== 'nobody'
+  const open = chosen.moment === 'closed' ? 0 : 1
+  const change = { ...AT_REST, distance: 45.5, turn: 12, tilt: -3, lean: 1, left: open, right: open }
+  const said = isSeen ? [text.seen, text[chosen.moment], 'good'] : [text.nobody, text.come, 'quiet']
+  const answer = `<div><div class="answer" style="--tone: var(--${said[2]})">${said[0]}</div>` +
+    `<div class="detail">${said[1]}</div></div>`
+  const number = (value, name) => `<div><b>${isSeen ? value : '–'}</b><span class="name">${name}</span></div>`
+  const numbers = `<div class="numbers">${number('42 cm', text.distance)}` +
+    `${number('12°', isSeen ? text.turned : text.turn)}</div>`
+  const overlays = count => `<div class="overlays">${text.overlays.map((overlay, i) => {
+    const isOn = i < count && (i !== 1 || chosen.mesh === 'yes')
+    return `<span class="${isOn ? 'on' : ''}">${overlay}</span>`
+  }).join('')}</div>`
+  const row = ([name, value]) => `<div class="row"><span>${name}</span><b>${isSeen ? value : '–'}</b></div>`
+  const group = ([title, rows], count) => `<div><h2>${title}</h2>${rows.slice(0, count).map(row).join('')}</div>`
+  const button = (name, kind = '', style = '') => `<button class="button ${kind}" style="${style}">${name}</button>`
+  const frame = (kind, ...inside) => `<section class="frame ${kind} ${chosen.look}">${inside.join('')}</section>`
+  const column = (width, inside) => `<div style="flex: none; width: ${width}px">${inside}</div>`
+
+  const live = frame('phone', drawCamera(379, change, []), answer,
+    `<div class="between">${numbers}${button(text.data)}</div>`)
+  const withData = frame('phone',
+    `<div style="display: flex; gap: 16px">${column(162, drawCamera(162, change, []))}<div class="small beside">` +
+      `${answer}${numbers}${button(text.close, '', 'margin-top: auto; align-self: flex-start')}</div></div>`,
+    overlays(3), group(text.eyes), group(text.head))
+  const withoutPermission = frame('phone',
+    `<div class="card"><div class="title">${text.needs}</div><div class="detail">${text.why}</div>` +
+      `${button(text.allow, 'main')}</div>`,
+    button(text.about, '', 'align-self: center'))
+  const openness = isSeen ? text.eyes[1].map(([, value]) => value).slice(0, 2) : []
+  const wide = frame('wide', column(360, drawCamera(360, change, openness)),
+    `<div class="beside">${answer}${numbers}${overlays(4)}` +
+      `<div class="columns">${group(text.eyes, 4)}${group(text.head, 4)}</div></div>`)
+  const themed = chosen.look === 'light' ? ['#CFE6DC', '#0F3D31'] : ['#0F3D31', '#CFE6DC']
+  const icons = frame('icons', drawIcon('#04342C', '#5DCAA5', '#9FE1CB', '#FAC775'),
+    drawIcon(themed[0], themed[1], themed[1], themed[1]))
+  document.getElementById('board').innerHTML = live + withData + withoutPermission + wide + icons
+}
+
+const tools = document.getElementById('tools')
+for (const [name, values] of Object.entries(CHOICES)) {
+  const button = document.createElement('button')
+  const show = () => { button.textContent = `${name}: ${chosen[name]}` }
+  button.addEventListener('click', () => {
+    chosen[name] = values[(values.indexOf(chosen[name]) + 1) % values.length]
+    show()
+    build()
+  })
+  show()
+  tools.append(button)
+}
+// The pictures of this folder are taken with `?picture&look=light` and `?picture&look=dark`, 1329 by 1491.
+tools.hidden = asked.has('picture')
+build()
+</script>
+</body>
+</html>
