@@ -22,8 +22,8 @@ An **observation** is numbers: how open the eyes and the mouth are, where the he
 face. A **reading** is what a detector concludes from them.
 
 ```kotlin
-/** Where face observations come from: the camera, a drawn face, a recording. */
-interface ObservationSource { fun observations(): Flow<FaceObservation> }
+/** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
+interface ObservationSource { fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight> }
 
 /** One number of a measure, with its own time. Charts, recordings and the CSV are made of them. */
 data class Measurement(val measure: MeasureId, val time: Duration, val number: Float)
@@ -66,6 +66,8 @@ The other parts are added when something uses them, and what a feature does not 
   of the phone, and is absent when repeating a recording.
 - **The camera belongs to the session, not to a screen** ([ADR 0004](adr/0004-the-session-owns-the-camera.md)). Watching
   in the background will be one more module.
+- **The image does not go through the session.** The source shows it and the lines go over it
+  ([ADR 0009](adr/0009-the-lines-are-drawn-over-the-live-image.md)).
 
 ## The modules
 
@@ -73,9 +75,9 @@ The other parts are added when something uses them, and what a feature does not 
 androidApp/          the app of the phone: start, permissions, icon and signature
 panelApp/            the panel for Windows
 shared/              joins the pieces: the list of features, navigation and theme
-core/vision          what is seen: FaceObservation, its calculations and ObservationSource
+core/vision          what is seen: FaceObservation and its calculations, in plain Kotlin
 core/camera          CameraX and MediaPipe; only Android for now
-core/session         WatchSession: turns on, stops, measures and hands out
+core/session         WatchSession: turns the source on and off and hands out what is seen; ObservationSource
 core/feature         the Feature contract
 core/telemetry       the messages between phone and panel (numbers and image) and the format of the recordings
 core/designsystem    colors, sizes, components and charts
@@ -89,9 +91,9 @@ build-logic/         the Gradle setup every module shares
 tooling/             the checks that are not about Kotlin
 ```
 
-Every shared module compiles for Android, for the JVM (the panel and the fast tests) and for iOS. Platform-only modules
-such as `core/camera` (Android-only at first) use a platform convention plugin or empty stubs until another platform
-arrives. `core/inference` and `core/storage` are born in phase 5, when something needs them.
+Every shared module compiles for Android, for the JVM (the panel and the fast tests) and for iOS. `core/camera` is only
+for Android, with a convention plugin of its own, and only `androidApp` uses it. `core/inference` and `core/storage` are
+born in phase 5, when something needs them.
 
 **Where a feature is listed.** In `shared/build.gradle.kts`, one line each: `api(projects.feature.<name>)`. No code
 names it. The feature announces itself: its manifest is a `@Singleton`, and beside it a class marked with `@Module`,
@@ -182,6 +184,6 @@ Versions chosen on 2026-12-18. Once a piece is in `gradle/libs.versions.toml`, t
 | --- | --- |
 | Young tools: detekt 2 (alpha), Konsist for the architecture tests (beta), Kotlin's check of public interfaces (experimental) | They live in `build-logic` and `quality`: they can be replaced without touching the app |
 | MediaPipe sends statistics of use | The service that gives them a destination is removed from every build: compared with an app that sends them, [nothing goes out](research/live-checks.md#the-statistics-of-mediapipe) |
-| The lines arrive later than the image | Each image carries its time. At 640×480 they are [one image late](research/vision-trial.md#speed), and drawing the analyzed image makes them match |
+| The lines arrive later than the image | At 640×480 they are [one image late](research/vision-trial.md#speed), and the owner [chose it so](adr/0009-the-lines-are-drawn-over-the-live-image.md) |
 | MediaPipe breaks when the app is shrunk | Three rules and a library left out, found by [trying it](research/live-checks.md#the-shrunk-app). `lab` is shrunk like the published build, and is used in each phase |
 | The core grows until everything depends on it | The second rule, and closing it at the end of phase 3 |
