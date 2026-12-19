@@ -30,6 +30,7 @@ Phases 1 to 6 end with the owner trying it on their phone.
 | `[x]` | ktlint, detekt, lint, coverage, hooks, guards and CI · [#4](https://github.com/enylrad/argus/pull/4) [#5](https://github.com/enylrad/argus/pull/5) [#6](https://github.com/enylrad/argus/pull/6) | high | A wrong message or a broken test does not get through |
 | `[x]` | `quality/`: tests of the architecture, the documents and hidden debt · [#10](https://github.com/enylrad/argus/pull/10) [#11](https://github.com/enylrad/argus/pull/11) [#12](https://github.com/enylrad/argus/pull/12) | extra | Each rule fires when it is broken |
 | `[x]` | `core/feature` and Metro graph (entry points ready for `debug`/`lab`/`release` and `panelApp`) · [#17](https://github.com/enylrad/argus/pull/17) [#18](https://github.com/enylrad/argus/pull/18) | max | A module can contribute a `Feature` without touching `shared` internals |
+| `[x]` | The graph, with Koin instead of Metro · [#22](https://github.com/enylrad/argus/pull/22) | max | A missing piece does not compile, and a feature that would be left out is refused |
 | `[x]` | Navigation 3 and `feature/settings` with "About" · [#16](https://github.com/enylrad/argus/pull/16) [#17](https://github.com/enylrad/argus/pull/17) [#19](https://github.com/enylrad/argus/pull/19) | high | Removing the feature is deleting its module and one line |
 
 ## Phase 1. Trial
@@ -165,5 +166,6 @@ What is put off on purpose. An entry leaves when it is paid.
 | --- | --- | --- | --- |
 | detekt is an alpha version | The last stable one neither runs on JDK 25 nor reads Kotlin 2 | 2026-12-18 | detekt 2.0 |
 | detekt runs in a process of its own, which is slower | Inside the one of Gradle it [keeps the jars of the modules open](https://github.com/detekt/detekt/issues/9793) | 2026-12-18 | The version of detekt that closes them |
+| The compiler plugin of Koin is a beta version | The last stable one does not compile with Kotlin 2.5.0 | 2026-12-19 | Version 1.3.0 of the plugin |
 | The look of the app is a placeholder: black and white, in `core/designsystem` | The real colors, type and spacing have not been chosen yet | 2026-12-18 | Phase 2 |
 | The shared code compiles for iOS, but its tests do not run there | It needs a Mac | 2026-12-18 | iOS |

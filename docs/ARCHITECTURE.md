@@ -94,13 +94,14 @@ such as `core/camera` (Android-only at first) use a platform convention plugin o
 arrives. `core/inference` and `core/storage` are born in phase 5, when something needs them.
 
 **Where a feature is listed.** In `shared/build.gradle.kts`, one line each: `api(projects.feature.<name>)`. No code
-names it. The feature announces itself with `@ContributesIntoSet(AppScope::class)`, and Metro puts it in the graph of
-each app, `AndroidGraph` and `PanelGraph`. The first one is compiled for each build, so a feature that only some have is
-listed there instead: `feature/panel-link`, with `debugImplementation` and `labImplementation` in `androidApp` and
-`implementation` in `panelApp`, never enters `shared` or the published build.
+names it. The feature announces itself: its manifest is a `@Singleton`, and beside it a class marked with `@Module`,
+`@Configuration` and `@ComponentScan` lets Koin find it and put it in the graph of each app, `AndroidGraph` and
+`PanelGraph`. The first one is compiled for each build, so a feature that only some have is listed there instead:
+`feature/panel-link`, with `debugImplementation` and `labImplementation` in `androidApp` and `implementation` in
+`panelApp`, never enters `shared` or the published build.
 
-The build refuses a feature that would not reach the graph: one that is not public, or one listed with
-`implementation` in `shared`, where the apps cannot see it.
+The build refuses a feature that would not reach the graph: one that lacks any of the four annotations, or one listed
+with `implementation` in `shared`, where the apps cannot see it.
 
 ## Who may use what
 
@@ -112,6 +113,8 @@ The tests of `quality/` watch each rule, and each has an example that breaks it 
 4. Only `core/camera` uses CameraX and MediaPipe. Only `core/designsystem` uses Material 3, raw colors and raw sizes.
 5. The image can only leave the phone through `feature/panel-link`, which is not in the published build. That build has
    no Internet permission either.
+6. Only the apps and `shared` ask Koin for anything. A feature and the core use its annotations, and what they need
+   arrives in their constructors.
 
 **The core closes at the end of phase 3.** From then on it only changes in `core/*` branches, with an ADR if its
 interface changes.
@@ -125,12 +128,12 @@ interface changes.
 | `ui/` | Its card, its overlay, its screens and its settings |
 | `contract/` | What others may use, only if somebody needs it |
 
-Beside them is its manifest, the `Feature` it hands to the app graph. Folders appear when there is something to put in
-them. Everything outside the manifest and `contract/` stays `internal` by default so the compiler blocks unintended
-coupling before `quality/` even runs; if a feature's contract later slows down builds, extract it to
+Beside them are its manifest, the `Feature` it hands to the app graph, and its Koin module. Folders appear when there is
+something to put in them. Everything outside those two and `contract/` stays `internal` by default so the compiler
+blocks unintended coupling before `quality/` even runs; if a feature's contract later slows down builds, extract it to
 `:feature:<name>:contract`.
 
-Its `build.gradle.kts` only applies `argus.kmp.feature`, which brings the contract, the design system and Metro.
+Its `build.gradle.kts` only applies `argus.kmp.feature`, which brings the contract, the design system and Koin.
 
 | Need | Where it goes |
 | --- | --- |
@@ -167,7 +170,7 @@ Versions chosen on 2026-12-18. Once a piece is in `gradle/libs.versions.toml`, t
 | Face and eyes | MediaPipe Face Landmarker 1.5.0 | One model gives the landmarks, the gestures and where the head points ([ADR 0005](adr/0005-mediapipe-for-the-face.md)) |
 | Camera | CameraX 1.7.0 | It drops the images that arrive late and is drawn inside Compose |
 | Identity and age | LiteRT | It comes with MediaPipe and runs on the CPU, the GPU or the NPU |
-| Joining the pieces | Metro 1.6.1 | A missing dependency does not compile ([ADR 0007](adr/0007-metro-joins-the-pieces.md)) |
+| Joining the pieces | Koin 4.2.2 and its compiler plugin 1.3.0-Beta1 | A missing dependency does not compile ([ADR 0008](adr/0008-koin-joins-the-pieces.md)) |
 | Navigation | Navigation 3, 1.2.0 | Each feature brings its screens. [Outside Android](https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html) each destination needs its serializer |
 | Panel | Compose for desktop 1.13.0 and Ktor 3.6.3 | The computer listens and the phones connect, also an iPhone one day |
 | Base | Kotlin 2.5.0, AGP 9.4.1 and Gradle 9.6.0 | The newest set [Kotlin documents](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html). If a piece does not fit, Kotlin 2.4.21 |
