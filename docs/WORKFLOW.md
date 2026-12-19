@@ -61,7 +61,7 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | `git commit` | The message, and the style of the Kotlin code |
 | `git push` | Tests, coverage, detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
 | Before the pull request | Faults put on purpose in the logic that changed. From phase 2, when there is logic |
-| Pull request | All of it again, on a clean machine. It cannot be merged without it |
+| Pull request | All of it again, on a clean machine, and that the app shrunk with R8, as it is published, builds. It cannot be merged without it |
 
 Once the core is closed, Claude cannot edit it outside a `core/*` branch. If a push takes more than 3 minutes, what is
 slow moves to the pull request.

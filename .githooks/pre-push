@@ -1,5 +1,6 @@
 #!/bin/sh
-# Refuses a push to the main branches, and any push that fails the checks CI runs (.github/workflows/ci.yml).
+# Refuses a push to the main branches, and any push that fails the checks CI runs (.github/workflows/ci.yml), except
+# one: the app shrunk with R8 (`:androidApp:assembleLab`) is built only there, because it would make every push slower.
 DELETED=0000000000000000000000000000000000000000
 pushes_code=false
 while read -r _ local_commit remote_ref _; do
