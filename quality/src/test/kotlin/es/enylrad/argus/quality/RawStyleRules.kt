@@ -5,8 +5,8 @@ private const val ROADMAP = "docs/ROADMAP.md"
 /** Where a color or a measure gets its name. Android draws the icon and the first window before Compose starts. */
 private val HomeOfStyle = Regex("""^core/designsystem/|^androidApp/src/main/res/values[^/]*/colors\.xml$""")
 
-/** Tests write the value they expect by hand, and Gradle draws nothing. */
-private val DrawsNothing = Regex("""/src/\w*[tT]est/|^build-logic/|\.kts$""")
+/** Tests write the value they expect by hand, Gradle draws nothing, and the trial is an app of its own. */
+private val DrawsNothing = Regex("""/src/\w*[tT]est/|^build-logic/|^trial/|\.kts$""")
 
 val KotlinComment = Regex("""/\*[\s\S]*?\*/|//.*""")
 private val XmlComment = Regex("""<!--[\s\S]*?-->""")

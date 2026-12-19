@@ -92,8 +92,8 @@ fun namesUsed(repository: Repository): Map<String, Set<String>> {
     }
 }
 
-/** Neither these tests nor the setup of Gradle reach the phone or the panel. */
-private val OutsideTheApp = Regex("^(quality|build-logic)/")
+/** Neither these tests nor the setup of Gradle reach the phone or the panel, and the trial is an app of its own. */
+private val OutsideTheApp = Regex("^(quality|build-logic|trial)/")
 
 /** Files that use what the architecture does not let them use. */
 fun forbiddenUses(repository: Repository): List<String> = forbiddenUses(namesUsed(repository))
