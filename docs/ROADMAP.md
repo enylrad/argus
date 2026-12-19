@@ -60,7 +60,7 @@ done.
 | --- | --- | --- |
 | `[x]` | [Spec](features/live.md), with [its look](design/README.md) and [what was checked for it](research/live-checks.md) · [#25](https://github.com/enylrad/argus/pull/25) [#26](https://github.com/enylrad/argus/pull/26) [#27](https://github.com/enylrad/argus/pull/27) | max |
 | `[x]` | 1 and 2. `core/vision`: what is measured in an image · [#28](https://github.com/enylrad/argus/pull/28) [#29](https://github.com/enylrad/argus/pull/29) [#30](https://github.com/enylrad/argus/pull/30) | max |
-| `[ ]` | 3. Faults put on purpose | high |
+| `[x]` | 3. [Faults put on purpose](WORKFLOW.md#faults-put-on-purpose) · [#31](https://github.com/enylrad/argus/pull/31) | high |
 | `[ ]` | 4. `core/testing`: the drawn face | extra |
 | `[ ]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session | max |
 | `[ ]` | 7 and 8. `core/designsystem`: the real look, in the place of the placeholder | high |
@@ -75,9 +75,6 @@ done.
 
 **Closes when** the lines follow the face without a delay that can be noticed, closing the eyes shows at once, leaving
 the app turns the camera off and coming back turns it on, and the emulator works with the drawn face.
-
-In Kotlin some of the faults put on purpose mean nothing, and the filter for those needs a commercial license: if 80% is
-not realistic without it, another figure is proposed.
 
 ## Phase 3. Panel
 
