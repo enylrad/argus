@@ -8,6 +8,9 @@ import kotlin.io.path.invariantSeparatorsPathString
 import kotlin.io.path.writeText
 
 private const val FEATURES = "es.enylrad.argus.feature."
+private const val MANIFEST = "es.enylrad.argus.core.feature.Feature"
+private const val KOIN = "org.koin."
+private const val KOIN_ANNOTATIONS = "org.koin.core.annotation."
 
 private val Compose = listOf("androidx.compose.", "org.jetbrains.compose.")
 private val Android = listOf("android.", "androidx.", "com.google.android.")
@@ -51,6 +54,12 @@ enum class UseRule(val reason: String, val forbids: (path: String, name: String)
     /** The panel runs on the computer: the image is already out of the phone when it arrives there. */
     OnlyThePanelLinkUsesTheNetwork("only feature/panel-link uses the network of the phone", { path, name ->
         !path.startsWith("feature/panel-link/") && !path.startsWith("panelApp/") && name.startsWithAny(Network)
+    }),
+
+    /** What a class needs arrives in its constructor: one that asks Koin hides it, and cannot be tested without it. */
+    OnlyTheAppsAskKoin("a feature and the core only use the annotations of Koin", { path, name ->
+        path.startsWithAny(listOf("feature/", "core/")) &&
+            name.startsWith(KOIN) && !name.startsWith(KOIN_ANNOTATIONS)
     }),
 }
 
@@ -96,6 +105,18 @@ fun forbiddenUses(namesByPath: Map<String, Set<String>>): List<String> = namesBy
         UseRule.entries.flatMap { rule ->
             names.filter { name -> rule.forbids(path, name) }.map { name -> "$path: $name: ${rule.reason}" }
         }
+    }
+
+/** What lets the apps find a feature. Without one of them, Koin leaves it out without a word. */
+private val Announcement = listOf("Module", "Configuration", "ComponentScan", "Singleton")
+private val ManifestFile = Regex("^feature/.*/src/[^/]*Main/")
+
+/** Features that would not reach the app: what the file of each manifest lacks. */
+fun featuresLeftOut(namesByPath: Map<String, Set<String>>): List<String> = namesByPath
+    .filter { (path, names) -> ManifestFile.containsMatchIn(path) && MANIFEST in names }
+    .flatMap { (path, names) ->
+        Announcement.filterNot { "$KOIN_ANNOTATIONS$it" in names }
+            .map { "$path: it does not use @$it, so the feature would not reach the app" }
     }
 
 /**

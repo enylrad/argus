@@ -10,6 +10,7 @@ compose.desktop {
 
 dependencies {
     implementation(projects.shared)
+    testImplementation(libs.kotlin.test)
 }
 
 tasks.processResources {

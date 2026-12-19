@@ -3,6 +3,7 @@ package es.enylrad.argus.quality
 import es.enylrad.argus.quality.UseRule.CoreKnowsNoFeature
 import es.enylrad.argus.quality.UseRule.FeaturesOnlyThroughContracts
 import es.enylrad.argus.quality.UseRule.ModelIsPlainKotlin
+import es.enylrad.argus.quality.UseRule.OnlyTheAppsAskKoin
 import es.enylrad.argus.quality.UseRule.OnlyTheCameraModuleSeesTheCamera
 import es.enylrad.argus.quality.UseRule.OnlyTheDesignSystemUsesMaterial
 import es.enylrad.argus.quality.UseRule.OnlyThePanelLinkUsesTheNetwork
@@ -13,6 +14,9 @@ import kotlin.test.assertEquals
 class ArchitectureTest {
     @Test
     fun everyFileUsesOnlyWhatItMay() = assertNoProblems(forbiddenUses(thisRepositoryNames))
+
+    @Test
+    fun everyFeatureReachesTheApp() = assertNoProblems(featuresLeftOut(thisRepositoryNames))
 
     @Test
     fun theCoreDoesNotSpeakAboutFeatures() = assertNoProblems(featureWordsInTheCore(thisRepository))
@@ -54,6 +58,22 @@ class ArchitectureTest {
         val expected =
             "$path: es.enylrad.argus.feature.identity.model.Likeness: a feature only uses the contract of another"
         assertEquals(listOf(expected), forbiddenUses(madeUpRepository(path to code)))
+    }
+
+    @Test
+    fun aFeatureThatIsNotAnnouncedIsFound() {
+        val path = "feature/age/src/commonMain/kotlin/AgeFeature.kt"
+        val annotations = setOf("Module", "Configuration", "ComponentScan", "Singleton")
+        fun leftOutWith(used: Set<String>): List<String> {
+            val names = used.map { "org.koin.core.annotation.$it" } + "es.enylrad.argus.core.feature.Feature"
+            return featuresLeftOut(mapOf(path to names.toSet()))
+        }
+
+        assertEquals(emptyList(), leftOutWith(annotations))
+        for (missing in annotations) {
+            val expected = listOf("$path: it does not use @$missing, so the feature would not reach the app")
+            assertEquals(expected, leftOutWith(annotations - missing))
+        }
     }
 
     @Test
@@ -113,6 +133,12 @@ class ArchitectureTest {
                 "io.ktor.client.HttpClient",
             ),
             Triple(OnlyThePanelLinkUsesTheNetwork, "androidApp/src/main/kotlin/A.kt", "java.net.Socket"),
+            Triple(
+                OnlyTheAppsAskKoin,
+                "feature/age/src/commonMain/kotlin/A.kt",
+                "org.koin.core.component.KoinComponent",
+            ),
+            Triple(OnlyTheAppsAskKoin, "core/session/src/commonMain/kotlin/A.kt", "org.koin.mp.KoinPlatform"),
         )
 
         val ALLOWED = listOf(
@@ -126,6 +152,8 @@ class ArchitectureTest {
             "feature/panel-link/src/jvmMain/kotlin/A.kt" to "io.ktor.server.engine.embeddedServer",
             "panelApp/src/main/kotlin/A.kt" to "java.net.ServerSocket",
             "shared/src/commonMain/kotlin/A.kt" to "es.enylrad.argus.feature.age.AgeFeature",
+            "feature/age/src/commonMain/kotlin/A.kt" to "org.koin.core.annotation.Singleton",
+            "androidApp/src/main/kotlin/A.kt" to "org.koin.plugin.module.dsl.startKoin",
         )
 
         fun importing(path: String, name: String) = madeUpRepository(path to "package a\nimport $name\nval a = 1")
