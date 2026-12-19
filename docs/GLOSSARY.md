@@ -14,6 +14,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Crop | The part of an image with the face, for what needs its pixels. It lives only in memory | Cutout, patch | Recorte |
 | Landmark | One of the 478 points of a face | Keypoint | Punto |
 | Openness | How open an eye or the mouth is, from 0 (closed) to 1 | Ratio, score | Apertura |
+| Pose | How a head is in front of the lens: where it points and where it is. MediaPipe gives it as 16 numbers; that of the drawn face also says its eyes and its mouth | Matrix, transformation | Postura |
 | Turn | The head to one side, positive to the left of the person | Yaw | Giro |
 | Tilt | The head up or down, positive with the chin up | Pitch | Inclinación |
 | Lean | The head towards a shoulder, positive to the left one | Roll | Ladeo |
