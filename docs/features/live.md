@@ -308,9 +308,17 @@ interface CameraAccess {
 - **Nobody waits for the screen.** Whoever is late misses updates and gets the newest, without holding back the
   detectors or the others. What cannot miss any, such as a recording, will be an output, in phase 3.
 - **Off means off:** nothing is kept, not even for a moment, and turning it on again waits for the former to close.
+- **Without permission the source stays off**, and the session says `Blocked(NoPermission)`. Giving it turns the source
+  on, and taking it away turns it off. `tryAgain` turns it off and on, whatever it was doing.
 - Each image goes through every detector, in order and away from the thread of the screen. An image whose time is not
-  later than the last one is dropped. A detector that fails closes the app: it is a fault, and it is not hidden. After
-  any `Blocked` the detectors are new, so the time without images is not taken for closed eyes.
+  later than the last one is dropped. After any `Blocked` the detectors are new and the last time is forgotten, so the
+  time without images is not taken for closed eyes.
+- **A detector that fails closes the app:** it is a fault, and it is not hidden. `watch` throws it to everybody who
+  watches, and with that the source goes off.
+- **The insights go in the order of the ids of their features.** Koin promises none, and the cards must not move from
+  one build to the next.
+- **Two measures, or two overlays, with the same id are refused at the start**, also in the same insight, and the error
+  names the id. A recording could not tell one from the other.
 - Koin creates `WatchSession` with every feature, and `feature/live` needs it, so it asks for `Lazy<WatchSession>`. Each
   app gives the source and the access, so `shared` has to let them see this module. It enters the graph with number 9,
   which has the first source: Koin does not compile while something is missing.
@@ -438,7 +446,7 @@ every build shows the drawn face.
 | 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | It fails when a module has less than 80% noticed, and names every fault that no test notices, such as those left by taking an assertion out | [x] |
 | 4 | The drawn face: its observation and its drawing | `core/testing`, `quality` | extra | Each part of a pose measures what was asked for, alone and together. Open eyes stay above 0.6 and closed ones below 0.15, turned up to 50° and tilted up to 40°. Its previews look like the sketch | [x] |
 | 5 | Detector, insight, measures, overlays and home | `core/feature`, `shared` | max | A made-up feature brings all of them without touching `shared`, and two homes are refused | [x] |
-| 6 | The session and its rhythm | `core/session` | max | Cases 13, 14 and 15, with a made-up source that counts how many times it is turned on and off. 15 per second with 18, 20, 25 and 30 | [ ] |
+| 6 | The session and its rhythm | `core/session` | max | Cases 13, 14 and 15, with a made-up source that counts how many times it is turned on and off. 15 per second with 18, 20, 25 and 30 | [x] |
 | 7 | The look: colors, letters, sizes, text, buttons and the icon | `core/designsystem`, `androidApp` | high | Like the sketch, in light and dark. The accepted debt about the placeholder goes away | [ ] |
 | 8 | The pieces of the live screen: answer, large number, toggle, card and row | `core/designsystem` | high | Their previews are like the sketch. The toggle works with a keyboard and says whether it is on | [ ] |
 | 9 | The live screen as the home, with the drawn face as its source | `core/testing`, `feature/live`, both apps | high | It moves on `Test_Phone` and on the panel, and turning the phone does not turn it off. Koin creates the session. "About" opens from below the image until 17 makes the list. Case 23 | [ ] |

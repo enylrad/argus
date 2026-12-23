@@ -1,6 +1,9 @@
 package es.enylrad.argus.core.session
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import es.enylrad.argus.core.vision.FaceObservation
+import es.enylrad.argus.core.vision.ImageFacts
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -13,6 +16,10 @@ interface ObservationSource {
      * says which images the [rhythm] asks for.
      */
     fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight>
+
+    /** Shows what it sees, whole, and as in a mirror when [ImageFacts.isMirror]. A recording has nothing to show. */
+    @Composable
+    fun LiveImage(modifier: Modifier) = Unit
 }
 
 /** What a source says at a moment. */
