@@ -1,7 +1,10 @@
 package es.enylrad.argus.core.session
 
+import es.enylrad.argus.core.feature.Detector
+import es.enylrad.argus.core.feature.Insight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -13,6 +16,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -152,6 +156,74 @@ class WatchSessionTest {
     }
 
     @Test
+    fun eachImageGoesThroughEveryDetectorInOrder() = runTest {
+        val read = mutableListOf<String>()
+        fun following(name: String) = MadeUpFeature(
+            name,
+            Insight({ Detector { image -> name.also { read += "$name at ${image.time}" } } }),
+        )
+        val pear = following("pear")
+        val plum = following("plum")
+        val features = listOf(plum, MadeUpFeature("nothing", insight = null), pear)
+        val session = sessionOf(seeing(imageAt(0.seconds), imageAt(1.seconds)), features)
+
+        val somebody = Watching(session)
+        advanceTimeBy(1.seconds)
+
+        assertEquals(listOf("pear at 0s", "plum at 0s", "pear at 1s", "plum at 1s"), read)
+        val conclusions = somebody.images.last().conclusions
+        assertEquals(listOf("pear", "plum"), conclusions.map { it.reading })
+        assertEquals(listOf(pear.insight, plum.insight), conclusions.map { it.insight })
+        assertEquals(listOf(pear.insight, plum.insight), session.insights)
+    }
+
+    @Test
+    fun anImageThatIsNotLaterThanTheLastOneIsDropped() = runTest {
+        val images = listOf(-5, 40, 40, 20, 80).map { imageAt(it.milliseconds) }
+
+        val somebody = Watching(sessionOf(seeing(*images.toTypedArray())))
+        advanceTimeBy(1.seconds)
+
+        assertEquals(listOf("starting", "-5 ms", "40 ms", "80 ms"), somebody.told)
+    }
+
+    @Test
+    fun theDetectorsAreNewEachTimeItIsTurnedOnAndAfterItWasBlocked() = runTest {
+        val source = seeing(imageAt(1.seconds), imageAt(2.seconds), Sight.Blocked(Blocker.InUse), imageAt(1.seconds))
+        val counting = Insight({
+            var images = 0
+            Detector { ++images }
+        })
+        val session = sessionOf(source, listOf(MadeUpFeature("pear", counting)))
+
+        val first = Watching(session)
+        advanceTimeBy(1.seconds)
+        first.leave()
+        val second = Watching(session)
+        advanceTimeBy(1.seconds)
+
+        for (somebody in listOf(first, second)) {
+            assertEquals(listOf("starting", "1000 ms", "2000 ms", "InUse", "1000 ms"), somebody.told)
+            assertEquals(listOf(1, 2, 1), somebody.images.map { it.conclusions.single().reading })
+        }
+    }
+
+    @Test
+    fun theFaultOfADetectorIsNotHiddenAndTurnsTheSourceOff() = runTest {
+        val source = MadeUpSource()
+        var hasFault = true
+        val feature = MadeUpFeature("pear", Insight({ Detector { check(!hasFault) } }))
+        val session = sessionOf(source, listOf(feature))
+
+        val everybody = List(2) { async { runCatching { session.watch(EveryImage).collect {} } } }
+
+        everybody.forEach { assertIs<IllegalStateException>(it.await().exceptionOrNull()) }
+        source.assertTurned(on = 1, off = 1)
+        hasFault = false
+        assertEquals(listOf("starting", "0 ms"), Watching(session).told)
+    }
+
+    @Test
     fun withoutPermissionTheSourceIsOff() = runTest {
         val source = MadeUpSource()
         access.isAllowed.value = false
@@ -193,8 +265,9 @@ class WatchSessionTest {
 
     private fun TestScope.sessionOf(
         source: ObservationSource,
+        features: List<MadeUpFeature> = emptyList(),
         scope: CoroutineScope = backgroundScope,
-    ) = WatchSession(source, access, scope)
+    ) = WatchSession(source, access, features, scope)
 
     /** Somebody who watches until they leave, and what they are told. */
     private inner class Watching(

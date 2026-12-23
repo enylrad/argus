@@ -9,6 +9,6 @@ sealed interface SessionUpdate {
 
     class Blocked(val why: Blocker) : SessionUpdate
 
-    /** What is seen in the last image. */
-    class Watching(val observation: FaceObservation) : SessionUpdate
+    /** What is seen in the last image, and what each insight says of it. */
+    class Watching(val observation: FaceObservation, val conclusions: List<Conclusion<*>>) : SessionUpdate
 }
