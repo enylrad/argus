@@ -9,6 +9,9 @@ kotlin {
         api(projects.core.feature)
         api(libs.kotlinx.coroutines.core)
     }
+    sourceSets.commonTest.dependencies {
+        implementation(libs.kotlinx.coroutines.test)
+    }
     sourceSets.jvmTest.dependencies {
         implementation(projects.core.testing)
     }

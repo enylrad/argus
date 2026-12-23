@@ -21,13 +21,9 @@ drawn face ────┼─► observation ─► single session ───►�
 An **observation** is numbers: how open the eyes and the mouth are, where the head points and the 478 landmarks of the
 face. A **reading** is what a detector concludes from them.
 
-These contracts are not code yet. The first one is whole in [the spec of phase 2](features/live.md#coresession), and the
-others wait for the phase that needs them:
+These contracts are not code yet. They wait for the phase that needs them:
 
 ```kotlin
-/** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
-interface ObservationSource { fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight> }
-
 /** One number of a measure, with its own time. Charts, recordings and the CSV are made of them. */
 data class Measurement(val measure: MeasureId, val time: Duration, val number: Float)
 
@@ -42,6 +38,9 @@ interface FaceCropDetector<out Reading : Any> {
 /** Where results go besides the screen: the panel, a sound, a light. */
 interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
 ```
+
+**Where what is seen comes from is said by `ObservationSource`**, in
+[`core/session`](../core/session/src/commonMain/kotlin/es/enylrad/argus/core/session/ObservationSource.kt).
 
 **What a feature brings is said by `Feature`**, in
 [`core/feature`](../core/feature/src/commonMain/kotlin/es/enylrad/argus/core/feature/Feature.kt). Today it can bring

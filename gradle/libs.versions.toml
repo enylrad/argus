@@ -57,6 +57,7 @@ konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist"
 pitest = { group = "org.pitest", name = "pitest-command-line", version.ref = "pitest" }
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 
 # Gradle plugins as libraries, for the build-logic convention plugins.
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }

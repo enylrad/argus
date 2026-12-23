@@ -240,7 +240,10 @@ class Home(val content: @Composable (ways: List<Destinations>, open: (NavKey) ->
 ```kotlin
 /** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
 interface ObservationSource {
-    /** What it sees, image by image, or why it cannot. It is on while somebody collects it, shown or not. */
+    /**
+     * What it sees, image by image, or why it cannot. It is on while somebody collects it, shown or not. Everything is
+     * closed before the collection ends, because after that it can be turned on again.
+     */
     fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight>
 
     /** Shows what it sees, whole, and as in a mirror when [ImageFacts.isMirror]. A recording has nothing to show. */
@@ -261,7 +264,12 @@ class RhythmKeeper(rhythm: StateFlow<Rhythm>) {
 }
 
 /** Turns the source on and off and hands out what is seen. There is only one. */
-class WatchSession(source: ObservationSource, access: CameraAccess, features: List<Feature>) {
+class WatchSession(
+    source: ObservationSource,
+    access: CameraAccess,
+    features: List<Feature>,
+    scope: CoroutineScope = CoroutineScope(Dispatchers.Default),
+) {
     /** Everything that is followed, also while there are no images. */
     val insights: List<Insight<*>>
 
@@ -304,7 +312,8 @@ interface CameraAccess {
   later than the last one is dropped. A detector that fails closes the app: it is a fault, and it is not hidden. After
   any `Blocked` the detectors are new, so the time without images is not taken for closed eyes.
 - Koin creates `WatchSession` with every feature, and `feature/live` needs it, so it asks for `Lazy<WatchSession>`. Each
-  app gives the source and the access, so `shared` has to let them see this module.
+  app gives the source and the access, so `shared` has to let them see this module. It enters the graph with number 9,
+  which has the first source: Koin does not compile while something is missing.
 - **`Saving`** chooses by time, not one of every two. An image is analyzed when its time reaches the next one due, and
   then the next is due 1/15 of a second after that, or now if it is already late. It gives 15 exact with a camera of 18,
   20, 25 or 30 per second, and all of them with one of fewer than 15. The time goes on also while every image is asked
@@ -404,6 +413,8 @@ lifecycle, and that is all that turns the camera on and off.
 
 - **Each one gives its source and its `CameraAccess`.** The one of Android asks through its activity, and looks again
   each time the app is seen. On the panel, the drawn face and a permission that is always there.
+- **The panel needs `kotlinx-coroutines-swing`.** Collecting with the lifecycle of a screen asks for `Dispatchers.Main`,
+  and without it a computer has none: the panel fails when it opens.
 - **Turning the phone does not create the activity again** (`configChanges`), so nothing starts over.
 - **The thumbnail of the recent apps:** `setRecentsScreenshotEnabled(false)` since Android 13. On Android 12,
   `FLAG_SECURE`, which also forbids the screenshots.
@@ -430,7 +441,7 @@ every build shows the drawn face.
 | 6 | The session and its rhythm | `core/session` | max | Cases 13, 14 and 15, with a made-up source that counts how many times it is turned on and off. 15 per second with 18, 20, 25 and 30 | [ ] |
 | 7 | The look: colors, letters, sizes, text, buttons and the icon | `core/designsystem`, `androidApp` | high | Like the sketch, in light and dark. The accepted debt about the placeholder goes away | [ ] |
 | 8 | The pieces of the live screen: answer, large number, toggle, card and row | `core/designsystem` | high | Their previews are like the sketch. The toggle works with a keyboard and says whether it is on | [ ] |
-| 9 | The live screen as the home, with the drawn face as its source | `core/testing`, `feature/live`, both apps | high | It moves on `Test_Phone` and on the panel, and turning the phone does not turn it off. "About" opens from below the image until 17 makes the list. Case 23 | [ ] |
+| 9 | The live screen as the home, with the drawn face as its source | `core/testing`, `feature/live`, both apps | high | It moves on `Test_Phone` and on the panel, and turning the phone does not turn it off. Koin creates the session. "About" opens from below the image until 17 makes the list. Case 23 | [ ] |
 | 10 | The lines | `feature/live` | high | The four overlays go over the drawn face, mirrored like it, also when it is small | [ ] |
 | 11 | A closed list of what each build asks for | `quality`, `build-logic` | extra | It has the permissions, services, receivers and providers of `debug`, `lab` and `release`, and one more is refused | [ ] |
 | 12 | MediaPipe, without a way out for its statistics | `core/camera`, `build-logic`, `androidApp` | extra | It finds the drawn face on `Test_Phone`. Case 4. Neither the builds nor the tests have where to send anything | [ ] |
