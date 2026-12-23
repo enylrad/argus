@@ -43,8 +43,8 @@ internal fun Project.configureFaults() {
                 listOf(
                     "--mutableCodePaths=${classes.files.joinToString(",")}",
                     "--targetClasses=$modulePackage.*",
-                    // What Compose generates, and a copy of the interfaces for old Java, which nobody calls.
-                    "--excludedClasses=$modulePackage.resources.*,*\$DefaultImpls",
+                    // What Compose generates.
+                    "--excludedClasses=$modulePackage.resources.*",
                     "--features=+FANN(annotation[Composable])",
                     // The checks of null that Kotlin adds by itself.
                     "--avoidCallsTo=kotlin.jvm.internal",

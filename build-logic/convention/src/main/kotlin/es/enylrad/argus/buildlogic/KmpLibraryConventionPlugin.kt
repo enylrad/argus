@@ -37,11 +37,13 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
                 lint { refuseWarnings() }
                 compilerOptions {
                     jvmTarget.set(ArgusJvmTarget)
+                    jvmDefault.set(ArgusJvmDefault)
                 }
             }
             jvm {
                 compilerOptions {
                     jvmTarget.set(ArgusJvmTarget)
+                    jvmDefault.set(ArgusJvmDefault)
                 }
             }
             iosArm64()

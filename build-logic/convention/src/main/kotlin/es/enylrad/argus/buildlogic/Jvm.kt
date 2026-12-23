@@ -15,6 +15,7 @@ internal fun Project.configureJvm() {
     extensions.configure<KotlinJvmProjectExtension> {
         compilerOptions {
             jvmTarget.set(ArgusJvmTarget)
+            jvmDefault.set(ArgusJvmDefault)
             allWarningsAsErrors.set(true)
         }
     }
