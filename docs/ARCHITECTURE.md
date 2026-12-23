@@ -19,23 +19,15 @@ drawn face ────┼─► observation ─► single session ───►�
 ```
 
 An **observation** is numbers: how open the eyes and the mouth are, where the head points and the 478 landmarks of the
-face. A **reading** is what a detector concludes from them. Until they are code, the whole contracts of phase 2 are in
-[its spec](features/live.md#contracts).
+face. A **reading** is what a detector concludes from them.
+
+These contracts are not code yet. The first one is whole in [the spec of phase 2](features/live.md#coresession), and the
+others wait for the phase that needs them:
 
 ```kotlin
 /** Where what is seen comes from: the camera, a drawn face, the cable, a recording. */
 interface ObservationSource { fun sights(rhythm: StateFlow<Rhythm>): Flow<Sight> }
 
-/** Follows the face. There is a new one each time the source is turned on, so it can remember. */
-fun interface Detector<out Reading : Any> { fun read(observation: FaceObservation): Reading }
-
-/** One number worth watching. Declaring it is enough to list it, plot it, record it and export it. */
-class Measure<in Reading : Any>(val id: MeasureId, /* name, unit, range */ val number: (Reading) -> Float?)
-```
-
-These wait for the phase that needs them:
-
-```kotlin
 /** One number of a measure, with its own time. Charts, recordings and the CSV are made of them. */
 data class Measurement(val measure: MeasureId, val time: Duration, val number: Float)
 
@@ -52,13 +44,13 @@ interface SessionOutput { suspend fun deliver(updates: Flow<SessionUpdate>) }
 ```
 
 **What a feature brings is said by `Feature`**, in
-[`core/feature`](../core/feature/src/commonMain/kotlin/es/enylrad/argus/core/feature/Feature.kt). Today, its screens.
-The other parts are added when something uses them, and what a feature does not bring stays null:
+[`core/feature`](../core/feature/src/commonMain/kotlin/es/enylrad/argus/core/feature/Feature.kt). Today it can bring
+its screens, an `insight`, which is what it follows in the face with its detector, its card, its overlays and its
+measures, and the `home`, the screen the app opens with. The other parts are added when something uses them, and what a
+feature does not bring stays null:
 
 | Part | Phase | What it waits for |
 | --- | --- | --- |
-| `insight`: its detector, its card, its overlays and its measures | 2 | `FaceObservation`, in `core/vision` |
-| `home` | 2 | The live screen, the one the app opens with |
 | `measureSource`, `output` | 3 | The numbers of the phone, and the panel that gets the results |
 | `settings` | 4 | Something to adjust: the alert |
 | `cropDetector` | 5 | A model that needs the pixels of the face |
