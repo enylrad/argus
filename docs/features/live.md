@@ -254,6 +254,12 @@ sealed interface Sight {
 enum class Blocker { NoPermission, NoCamera, InUse, Disabled, Broken }
 enum class Rhythm { EveryImage, Saving }
 
+/** Says which images are analyzed with a rhythm. A source has a new one each time it is turned on. */
+class RhythmKeeper(rhythm: StateFlow<Rhythm>) {
+    /** It is asked once for each image, in order. */
+    fun takes(time: Duration): Boolean
+}
+
 /** Turns the source on and off and hands out what is seen. There is only one. */
 class WatchSession(source: ObservationSource, access: CameraAccess, features: List<Feature>) {
     /** Everything that is followed, also while there are no images. */
@@ -273,7 +279,11 @@ sealed interface SessionUpdate {
 }
 
 /** What an insight says of one image. It shows its card, draws its overlays and gives its numbers by itself. */
-class Conclusion<Reading : Any>(val insight: Insight<Reading>, val reading: Reading)
+class Conclusion<Reading : Any>(val insight: Insight<Reading>, val reading: Reading) {
+    @Composable fun Card(isSmall: Boolean)
+    fun draw(scope: OverlayScope, face: Face, on: Set<OverlayId>)
+    fun numbers(): Map<MeasureId, Float?>
+}
 
 /** Whether the camera can be used, and how to ask for it. Each app gives its own. */
 interface CameraAccess {
@@ -297,8 +307,8 @@ interface CameraAccess {
   app gives the source and the access, so `shared` has to let them see this module.
 - **`Saving`** chooses by time, not one of every two. An image is analyzed when its time reaches the next one due, and
   then the next is due 1/15 of a second after that, or now if it is already late. It gives 15 exact with a camera of 18,
-  20, 25 or 30 per second, and all of them with one of fewer than 15. It is a class of this module that each source
-  uses.
+  20, 25 or 30 per second, and all of them with one of fewer than 15. The time goes on also while every image is asked
+  for. Each source uses `RhythmKeeper`, so all of them do the same.
 
 ### core/camera
 

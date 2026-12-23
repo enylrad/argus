@@ -23,6 +23,7 @@ koin = "4.2.2"
 # Each version of the compiler plugin of Koin works with some versions of Kotlin: raise them together.
 # https://github.com/InsertKoinIO/koin-compiler-plugin/releases
 koinCompiler = "1.3.0-Beta1"
+kotlinxCoroutines = "1.11.0"
 # Google publishes the stack of screens, and JetBrains what draws it outside Android, with the same version.
 navigation3 = "1.2.0"
 
@@ -55,6 +56,7 @@ koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin"
 konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 pitest = { group = "org.pitest", name = "pitest-command-line", version.ref = "pitest" }
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 
 # Gradle plugins as libraries, for the build-logic convention plugins.
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
