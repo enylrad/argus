@@ -334,7 +334,11 @@ Only for Android, so it has a convention plugin of its own, `argus.android.libra
   same way of moving them. From a pose it gives a `FaceObservation`, through `faceOf`, and how the person is drawn. What
   is measured in it has to be what was asked for, so the distance of a pose is the one to the eyes: 3.47 cm less than in
   the sketch. Its gestures are written by hand: `eyeBlink` is what the openness lacks to 1, `jawOpen` and `mouthSmile`
-  go up to 0.4. `quality` lets this module hold raw colors.
+  go up to 0.4, and the `eyeLook…` of the side it looks to, up to 0.5. `browOuterUp`, which nobody has measured in it,
+  is what was asked for. `quality` lets this module hold raw colors.
+- **It says the turn it has, and MediaPipe says less:** 44° of a head turned 50. So `core/vision` measures its eyes up to
+  44°, one less than the loop below reaches. Between 44 and 50 what is checked is its landmarks, with the pose of a head
+  that faces the lens.
 - **`DrawnFaceSource`** plays it in a loop of 24 seconds, 30 images per second: it looks and blinks twice (4 s), closes
   its eyes (3 s), opens them (2 s), opens its mouth (2 s), smiles (2 s), turns 45° to each side (4 s), raises and lowers
   the chin (2 s), comes to 30 cm and goes to 60 (2 s), and leaves (3 s). It obeys the rhythm and has its `LiveImage`.
