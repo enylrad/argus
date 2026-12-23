@@ -1,5 +1,7 @@
 package es.enylrad.argus.core.session
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,9 +28,11 @@ import kotlinx.coroutines.launch
  */
 class WatchSession(
     private val source: ObservationSource,
+    private val access: CameraAccess,
     scope: CoroutineScope = CoroutineScope(Dispatchers.Default),
 ) {
     private val watchers = MutableStateFlow(emptyList<Watcher>())
+    private val attempts = MutableStateFlow(0)
 
     init {
         scope.launch {
@@ -60,14 +64,38 @@ class WatchSession(
         }
     }.distinctUntilChanged()
 
+    /** Shows what the source sees. */
+    @Composable
+    fun LiveImage(modifier: Modifier) = source.LiveImage(modifier)
+
+    fun askForCamera() = access.ask()
+
+    /** Turns the source off and on again, such as after a fault. */
+    fun tryAgain() {
+        // 1 fault nobody could notice: whether the attempts are counted up or down.
+        attempts.update { it + 1 }
+    }
+
     /** The source is on, and gives its [updates], until this is cancelled. */
     private suspend fun turnOn(updates: MutableStateFlow<SessionUpdate>) = coroutineScope {
-        source.sights(rhythmOfAll().stateIn(this)).map(::updateOf).collect(updates)
+        val rhythm = rhythmOfAll().stateIn(this)
+        combine(access.isAllowed, attempts) { isAllowed, _ -> isAllowed }.collectLatest { isAllowed ->
+            seenWhen(isAllowed, rhythm).collect(updates)
+        }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun rhythmOfAll(): Flow<Rhythm> = watchers.flatMapLatest { everybody ->
         combine(everybody.map { it.rhythm }) { if (Rhythm.EveryImage in it) Rhythm.EveryImage else Rhythm.Saving }
+    }
+
+    private fun seenWhen(isAllowed: Boolean, rhythm: StateFlow<Rhythm>): Flow<SessionUpdate> = flow {
+        if (isAllowed) {
+            emit(SessionUpdate.Starting)
+            emitAll(source.sights(rhythm).map(::updateOf))
+        } else {
+            emit(SessionUpdate.Blocked(Blocker.NoPermission))
+        }
     }
 }
 

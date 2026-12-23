@@ -308,6 +308,8 @@ interface CameraAccess {
 - **Nobody waits for the screen.** Whoever is late misses updates and gets the newest, without holding back the
   detectors or the others. What cannot miss any, such as a recording, will be an output, in phase 3.
 - **Off means off:** nothing is kept, not even for a moment, and turning it on again waits for the former to close.
+- **Without permission the source stays off**, and the session says `Blocked(NoPermission)`. Giving it turns the source
+  on, and taking it away turns it off. `tryAgain` turns it off and on, whatever it was doing.
 - Each image goes through every detector, in order and away from the thread of the screen. An image whose time is not
   later than the last one is dropped. A detector that fails closes the app: it is a fault, and it is not hidden. After
   any `Blocked` the detectors are new, so the time without images is not taken for closed eyes.

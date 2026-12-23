@@ -22,6 +22,8 @@ private val Saving = MutableStateFlow(Rhythm.Saving)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class WatchSessionTest {
+    private val access = MadeUpAccess()
+
     @Test
     fun theSourceIsOnOnlyWhileSomebodyWatches() = runTest {
         val source = MadeUpSource()
@@ -149,10 +151,50 @@ class WatchSessionTest {
         assertEquals(listOf("starting", "1000 ms", "InUse", "2000 ms"), somebody.told)
     }
 
+    @Test
+    fun withoutPermissionTheSourceIsOff() = runTest {
+        val source = MadeUpSource()
+        access.isAllowed.value = false
+        val somebody = Watching(sessionOf(source))
+        assertEquals(listOf("starting", "NoPermission"), somebody.told)
+        source.assertTurned(on = 0, off = 0)
+
+        access.isAllowed.value = true
+        runCurrent()
+        assertEquals("0 ms", somebody.told.last())
+        source.assertTurned(on = 1, off = 0)
+
+        access.isAllowed.value = false
+        runCurrent()
+        assertEquals("NoPermission", somebody.told.last())
+        source.assertTurned(on = 1, off = 1)
+    }
+
+    @Test
+    fun theAppAsksForTheCamera() = runTest {
+        sessionOf(MadeUpSource()).askForCamera()
+
+        assertEquals(1, access.timesAsked)
+    }
+
+    @Test
+    fun tryingAgainTurnsTheSourceOffAndOn() = runTest {
+        val source = seeing(Sight.Blocked(Blocker.Broken), imageAt(1.seconds))
+        val session = sessionOf(source)
+        val somebody = Watching(session)
+        advanceTimeBy(60.milliseconds)
+
+        session.tryAgain()
+        advanceTimeBy(60.milliseconds)
+
+        source.assertTurned(on = 2, off = 1)
+        assertEquals(listOf("starting", "Broken", "starting", "Broken"), somebody.told)
+    }
+
     private fun TestScope.sessionOf(
         source: ObservationSource,
         scope: CoroutineScope = backgroundScope,
-    ) = WatchSession(source, scope)
+    ) = WatchSession(source, access, scope)
 
     /** Somebody who watches until they leave, and what they are told. */
     private inner class Watching(
