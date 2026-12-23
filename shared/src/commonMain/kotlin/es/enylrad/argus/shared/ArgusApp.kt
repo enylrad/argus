@@ -19,9 +19,12 @@ import es.enylrad.argus.core.feature.Screen
 /** The whole app, the same on the phone and in a window: its home, and the screens its [features] bring. */
 @Composable
 fun ArgusApp(features: Set<Feature>, modifier: Modifier = Modifier) {
+    val home = remember(features) { features.firstNotNullOfOrNull(Feature::home) ?: HomeWithButtons }
     // A set promises no order, and the buttons must not move from one build to the next.
-    val destinations = remember(features) { features.sortedBy { it.id.name }.mapNotNull(Feature::destinations) }
-    val screens = remember(destinations) { destinations.flatMap(Destinations::screens) }
+    val ways = remember(features) {
+        features.filter { it.home == null }.sortedBy { it.id.name }.mapNotNull(Feature::destinations)
+    }
+    val screens = remember(features) { features.mapNotNull(Feature::destinations).flatMap(Destinations::screens) }
     val backStack = rememberBackStack(screens)
     NavDisplay(
         backStack = backStack,
@@ -30,7 +33,7 @@ fun ArgusApp(features: Set<Feature>, modifier: Modifier = Modifier) {
             .background(ArgusColors.background),
         onBack = backStack::goBack,
         entryProvider = entryProvider {
-            entry<Home> { Opaque { HomeScreen(destinations, onOpen = backStack::open) } }
+            entry<HomeKey> { Opaque { home.content(ways, backStack::open) } }
             screens.forEach { screen -> add(screen, goBack = backStack::goBack) }
         },
     )

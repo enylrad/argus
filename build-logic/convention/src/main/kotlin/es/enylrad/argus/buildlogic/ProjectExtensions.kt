@@ -8,6 +8,7 @@ import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 private const val BASE_PACKAGE = "es.enylrad.argus"
@@ -15,6 +16,12 @@ private const val BASE_PACKAGE = "es.enylrad.argus"
 /** The bytecode every module is compiled to, on the phone and on the computer. */
 internal val ArgusJvmTarget = JvmTarget.JVM_17
 internal val ArgusJavaVersion = JavaVersion.VERSION_17
+
+/**
+ * What an interface does by itself is not copied into each of its classes. Only code for old Java needs the copies, and
+ * no test would notice a fault in one.
+ */
+internal val ArgusJvmDefault = JvmDefaultMode.NO_COMPATIBILITY
 
 /** Compose draws on the computer with a native library, which recent Java versions only load when told to. */
 internal const val ALLOW_NATIVE_ACCESS = "--enable-native-access=ALL-UNNAMED"

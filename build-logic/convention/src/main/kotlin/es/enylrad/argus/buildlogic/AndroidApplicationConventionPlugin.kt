@@ -36,6 +36,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         extensions.configure<KotlinAndroidProjectExtension> {
             compilerOptions {
                 jvmTarget.set(ArgusJvmTarget)
+                jvmDefault.set(ArgusJvmDefault)
                 allWarningsAsErrors.set(true)
             }
         }

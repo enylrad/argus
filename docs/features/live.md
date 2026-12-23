@@ -196,6 +196,15 @@ class Measure<in Reading : Any>(
     val number: (Reading) -> Float?,
 )
 
+/** In what a measure is counted: its symbol, empty when it has none, and how many decimals are worth reading. */
+class MeasureUnit(val symbol: String, val decimals: Int) {
+    /** A number as it is read, such as `42 cm` or `0.93`, or a dash when it is null. */
+    fun textOf(number: Float?, decimalPoint: String): String
+}
+
+/** What separates the decimals of a number in the language of the texts: a point in English, a comma in Spanish. */
+@Composable fun decimalPoint(): String
+
 /** Something drawn over the live image, that can be turned on and off. */
 class Overlay<in Reading : Any>(
     val id: OverlayId, val name: StringResource, val isOnAtFirst: Boolean,
@@ -213,14 +222,16 @@ interface OverlayScope : DrawScope {
     fun write(number: Float, unit: MeasureUnit, beside: Offset, side: Float)
 }
 
-/** The screen the app opens with. It gets the ways in to the other features. */
+/** The screen the app opens with. It gets the ways in to the other features, and opens their screens and its own. */
 class Home(val content: @Composable (ways: List<Destinations>, open: (NavKey) -> Unit) -> Unit)
 ```
 
 - `Feature` gains `insight` and `home`, both null by default. Two features with a `home` are a mistake, refused at the
   start. Without one, `shared` keeps its list of buttons.
 - `MeasureGroup` is a title and its measures. A `MeasureId` is written in recordings, so it never changes: `eyes.left`.
-- `MeasureUnit` knows its symbol and its decimals. The decimal point is the one of the language.
+- `MeasureUnit` knows its symbol and its decimals, and writes a number as the sketch does: `42 cm`, `−3°`, `0.93`, or
+  `–` when it cannot be said. The decimal point is the one of the language of the texts, and arrives from outside: an
+  overlay writes numbers too, and is not a composable.
 - The color of the lines stays green until a detector can say something better: that part of the contract comes with
   phase 4.
 
@@ -405,7 +416,7 @@ every build shows the drawn face.
 | 2 | Eyes, gaze, gestures, light, sharpness and the lines | `core/vision` | max | Each number is the one calculated by hand, and an eye turned 50° is as open as facing the phone. The nose is there, and no line uses a point that does not exist | [x] |
 | 3 | Faults put on purpose, with [PIT](https://github.com/hcoles/pitest) | `build-logic` | high | It fails when a module has less than 80% noticed, and names every fault that no test notices, such as those left by taking an assertion out | [x] |
 | 4 | The drawn face: its observation and its drawing | `core/testing`, `quality` | extra | Each part of a pose measures what was asked for, alone and together. Open eyes stay above 0.6 and closed ones below 0.15, turned up to 50° and tilted up to 40°. Its previews look like the sketch | [x] |
-| 5 | Detector, insight, measures, overlays and home | `core/feature`, `shared` | max | A made-up feature brings all of them without touching `shared`, and two homes are refused | [ ] |
+| 5 | Detector, insight, measures, overlays and home | `core/feature`, `shared` | max | A made-up feature brings all of them without touching `shared`, and two homes are refused | [x] |
 | 6 | The session and its rhythm | `core/session` | max | Cases 13, 14 and 15, with a made-up source that counts how many times it is turned on and off. 15 per second with 18, 20, 25 and 30 | [ ] |
 | 7 | The look: colors, letters, sizes, text, buttons and the icon | `core/designsystem`, `androidApp` | high | Like the sketch, in light and dark. The accepted debt about the placeholder goes away | [ ] |
 | 8 | The pieces of the live screen: answer, large number, toggle, card and row | `core/designsystem` | high | Their previews are like the sketch. The toggle works with a keyboard and says whether it is on | [ ] |

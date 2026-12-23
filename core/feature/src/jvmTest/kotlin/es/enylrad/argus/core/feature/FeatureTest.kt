@@ -16,12 +16,14 @@ private data object Second : NavKey
 
 class FeatureTest {
     @Test
-    fun aFeatureCanDoWithoutScreens() {
+    fun whatAFeatureDoesNotBringIsNull() {
         val feature = object : Feature {
             override val id = FeatureId("made-up")
         }
 
         assertNull(feature.destinations)
+        assertNull(feature.insight)
+        assertNull(feature.home)
     }
 
     @Test

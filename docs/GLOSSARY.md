@@ -26,6 +26,8 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Blink | A closure of less than half a second | Microsleep | Parpadeo |
 | Gesture | One of the 51 movements of a face that MediaPipe measures, from 0 to 1: a smile, a raised eyebrow | Blendshape, expression | Gesto |
 | Measure | One number worth watching, with its name, its unit and its range | Metric, stat, value | Dato |
+| Unit | In what a measure is counted: its symbol, and how many decimals are worth reading | | Unidad |
+| Group | The measures that are listed together under a title, such as Eyes or Head | Section, category | Grupo |
 | Measurement | One number of a measure, with its own time | Sample, data point | Valor |
 | Reading | What a detector concludes: awake, it is you, around 34 | Prediction, state | Lectura |
 | Event | Something that happens at a moment: a microsleep, a yawn, a nod, looking away, leaving | Incident, notice | Suceso |
@@ -60,6 +62,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Screen | One place of the app, opened by its key | Page, route |
 | Destinations | The screens of a feature, and the button that opens the first one | Navigation graph |
 | Home | The screen the app opens with | Main, start |
+| Way in | The button of the home that opens the first screen of another feature | Entry, shortcut |
 | Contract | What a feature lets others use | API |
 | Panel | The program for the computer | Dashboard, desktop app |
 | View | The measures chosen to be seen together on the panel: Sleep, Face, Performance | Layout, tab |

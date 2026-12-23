@@ -16,7 +16,7 @@ import kotlinx.serialization.serializer
 @Composable
 internal fun rememberBackStack(screens: List<Screen<*>>): NavBackStack<NavKey> {
     val configuration = remember(screens) { savedStateOf(screens) }
-    return rememberNavBackStack(configuration, Home)
+    return rememberNavBackStack(configuration, HomeKey)
 }
 
 /** Opens a screen, unless it is the one on top: pressing a button twice does not open it twice. */
@@ -32,7 +32,7 @@ internal fun MutableList<NavKey>.goBack() {
 private fun savedStateOf(screens: List<Screen<*>>) = SavedStateConfiguration {
     serializersModule = SerializersModule {
         polymorphic(NavKey::class) {
-            subclass(Home::class, serializer())
+            subclass(HomeKey::class, serializer())
             screens.forEach { screen -> add(screen) }
         }
     }
