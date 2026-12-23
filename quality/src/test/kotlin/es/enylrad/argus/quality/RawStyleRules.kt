@@ -5,17 +5,23 @@ private const val ROADMAP = "docs/ROADMAP.md"
 /** Where a color or a measure gets its name. Android draws the icon and the first window before Compose starts. */
 private val HomeOfStyle = Regex("""^core/designsystem/|^androidApp/src/main/res/values[^/]*/colors\.xml$""")
 
+/** The drawn face stands in for what a camera sees, so its colors are not those of the app. Its measures are. */
+private val HomeOfDrawing = Regex("^core/testing/")
+
 /** Tests write the value they expect by hand, and Gradle draws nothing. */
 private val DrawsNothing = Regex("""/src/\w*[tT]est/|^build-logic/|\.kts$""")
 
 val KotlinComment = Regex("""/\*[\s\S]*?\*/|//.*""")
 private val XmlComment = Regex("""<!--[\s\S]*?-->""")
 
-private val RawInKotlin = listOf(
+private val RawColorInKotlin = listOf(
     """\bColor\( *(0x|\d|red\b)""",
     """\bColor\.(Companion\.)?(?i:black|white|(dark_?|light_?)?gray|red|green|blue|yellow|cyan|magenta)\b""",
     """\bColor\.(hsl|hsv|rgb|argb|parseColor)\b""",
     """"#[0-9a-fA-F]{6,8}"""",
+).joinToString("|").toRegex()
+
+private val RawMeasureInKotlin = listOf(
     """\b(?!0(?:\.0+)?f?\.dp\b)\d+(\.\d+)?f?\.(dp|sp|em)\b""",
     """\b(Dp|TextUnit)\( *\d""",
 ).joinToString("|").toRegex()
@@ -43,15 +49,17 @@ fun rawStyle(repository: Repository, accepted: Map<String, String>): List<String
 }
 
 private fun rawStyleIn(path: String, repository: Repository): List<String> {
-    val (raw, comment) = when (path.substringAfterLast('.')) {
-        "kt" -> RawInKotlin to KotlinComment
-        "xml" -> RawInXml to XmlComment
-        else -> return emptyList()
+    val (raw, comment) = when {
+        path.endsWith(".xml") -> listOf(RawInXml) to XmlComment
+        !path.endsWith(".kt") -> return emptyList()
+        HomeOfDrawing.containsMatchIn(path) -> listOf(RawMeasureInKotlin) to KotlinComment
+        else -> listOf(RawColorInKotlin, RawMeasureInKotlin) to KotlinComment
     }
     // What is left of a comment is its lines, so the ones below keep their number.
     val withoutComments = repository.read(path).replace(comment) { keepNewlines(it.value) }
     val code = if (path.endsWith(".kt")) withoutPreviews(withoutComments) else withoutComments
-    return raw.findAll(code).problems(path, code, "name it in core/designsystem and use its name")
+    val found = raw.asSequence().flatMap { it.findAll(code) }
+    return found.problems(path, code, "name it in core/designsystem and use its name")
 }
 
 private fun keepNewlines(text: String): String = text.map { if (it == '\n') '\n' else ' ' }.joinToString("")

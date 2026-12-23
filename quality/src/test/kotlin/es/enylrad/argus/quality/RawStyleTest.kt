@@ -84,6 +84,24 @@ class RawStyleTest {
     }
 
     @Test
+    fun theDrawnFaceHasColorsOfItsOwnButNoMeasures() {
+        val code = "val Skin = Color(0xFFD9A88A)\nval Width = 12.dp"
+        val repository = madeUpRepository(
+            ROADMAP to "",
+            "core/testing/src/commonMain/kotlin/A.kt" to code,
+            "core/session/src/commonMain/kotlin/A.kt" to code,
+        )
+
+        val found = rawStyle(repository, accepted = emptyMap()).map { it.substringBefore(": name it") }
+        val expected = listOf(
+            "core/testing/src/commonMain/kotlin/A.kt:2: 12.dp",
+            "core/session/src/commonMain/kotlin/A.kt:1: Color(0x",
+            "core/session/src/commonMain/kotlin/A.kt:2: 12.dp",
+        )
+        assertEquals(expected, found)
+    }
+
+    @Test
     fun acceptedDebtIsAllowedWhileTheRoadmapSaysSo() {
         val accepted = mapOf(CODE to "Colors in shared")
 
