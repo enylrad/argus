@@ -120,6 +120,7 @@ The tests of `quality/` watch each rule, and each has an example that breaks it 
 2. The core does not import features, and has no word of drowsiness, identity or age.
 3. `model/` does not know Compose, Android or the network.
 4. Only `core/camera` uses CameraX and MediaPipe. Only `core/designsystem` uses Material 3, raw colors and raw sizes.
+   The drawn face, in `core/testing`, is the only thing with colors of its own.
 5. The image can only leave the phone through `feature/panel-link`, which is not in the published build. That build has
    no Internet permission either, and until the panel exists none has it. The permissions and the services of each build
    are a closed list: a library that adds one is refused.

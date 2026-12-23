@@ -61,7 +61,7 @@ done.
 | `[x]` | [Spec](features/live.md), with [its look](design/README.md) and [what was checked for it](research/live-checks.md) · [#25](https://github.com/enylrad/argus/pull/25) [#26](https://github.com/enylrad/argus/pull/26) [#27](https://github.com/enylrad/argus/pull/27) | max |
 | `[x]` | 1 and 2. `core/vision`: what is measured in an image · [#28](https://github.com/enylrad/argus/pull/28) [#29](https://github.com/enylrad/argus/pull/29) [#30](https://github.com/enylrad/argus/pull/30) | max |
 | `[x]` | 3. [Faults put on purpose](WORKFLOW.md#faults-put-on-purpose) · [#31](https://github.com/enylrad/argus/pull/31) | high |
-| `[ ]` | 4. `core/testing`: the drawn face · [#32](https://github.com/enylrad/argus/pull/32) | extra |
+| `[x]` | 4. `core/testing`: the drawn face · [#32](https://github.com/enylrad/argus/pull/32) [#33](https://github.com/enylrad/argus/pull/33) | extra |
 | `[ ]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session | max |
 | `[ ]` | 7 and 8. `core/designsystem`: the real look, in the place of the placeholder | high |
 | `[ ]` | 9 and 10. `feature/live`: the live image with its lines | high |

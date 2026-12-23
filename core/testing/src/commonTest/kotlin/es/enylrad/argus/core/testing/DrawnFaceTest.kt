@@ -21,7 +21,7 @@ private const val EYE_TOLERANCE = 0.1f
 /** What is lost by keeping the coordinates as Float. */
 private const val SUM_TOLERANCE = 0.001
 
-private val AllAtOnce = DrawnPose(
+internal val AllAtOnce = DrawnPose(
     turn = -25f,
     tilt = 15f,
     lean = 10f,
@@ -106,6 +106,7 @@ class DrawnFaceTest {
         val points = AverageFace.points.flatMap { (x, y, z) -> listOf(x, y, z) }
 
         assertEquals(80_286.8100, weighedSumOf(points), SUM_TOLERANCE)
+        assertEquals(30_687_337.0, weighedSumOf(AverageSkin.triangles.flatten().map(Int::toFloat)))
     }
 
     @Test

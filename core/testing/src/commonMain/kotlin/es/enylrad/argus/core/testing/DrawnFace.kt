@@ -25,7 +25,7 @@ private const val WIDEST_MOUTH = 0.4f
 private const val WIDEST_SMILE = 0.4f
 private const val FURTHEST_GAZE = 0.5f
 
-/** Those of the sketch at rest, as `clarityOf` measures them. */
+/** Those of its drawing at rest, as `clarityOf` measures them. */
 private const val LIGHT = 0.53f
 private const val SHARPNESS = 0.88f
 
@@ -42,13 +42,13 @@ class DrawnFace(val pose: DrawnPose) {
     private val middleDistance = pose.distance + eyesInFront.toFloat()
 
     /** How many pixels of the image a centimeter is, at the distance of the middle of the head. */
-    private val scale = FOCAL_LENGTH / middleDistance
+    internal val scale = FOCAL_LENGTH / middleDistance
 
     /** The 478 landmarks, where the lens sees them. */
-    private val points = pointsOf(pose).map { seen(it.turnedBy(pose)) }
+    internal val points = pointsOf(pose).map { seen(it.turnedBy(pose)) }
 
     /** Where the lens sees a [place], which does not turn with the head. */
-    private fun seen(place: Place): SeenPoint {
+    internal fun seen(place: Place): SeenPoint {
         val scale = FOCAL_LENGTH / (middleDistance - place.z)
         return SeenPoint(IMAGE_WIDTH / 2 + scale * place.x, IMAGE_HEIGHT / 2 - scale * place.y, place)
     }
