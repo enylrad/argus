@@ -15,6 +15,7 @@ import es.enylrad.argus.core.designsystem.ArgusColors
 import es.enylrad.argus.core.designsystem.ArgusSpacing
 import es.enylrad.argus.core.designsystem.ArgusText
 import es.enylrad.argus.core.feature.Destinations
+import es.enylrad.argus.core.feature.Home
 import es.enylrad.argus.core.feature.screen
 import es.enylrad.argus.shared.resources.Res
 import es.enylrad.argus.shared.resources.app_name
@@ -22,11 +23,14 @@ import es.enylrad.argus.shared.resources.nothing_to_see
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
 
-/** Opens the first screen. It is always at the bottom of the stack, so there is always something to draw. */
-@Serializable
-internal data object Home : NavKey
+/** The home of an app where no feature brings one. */
+internal val HomeWithButtons = Home { ways, open -> HomeScreen(ways, onOpen = open) }
 
-/** What is seen on opening the app until there is a camera: a button for each feature with screens. */
+/** Opens the home. It is always at the bottom of the stack, so there is always something to draw. */
+@Serializable
+internal data object HomeKey : NavKey
+
+/** A button for each feature with screens. */
 @Composable
 internal fun HomeScreen(destinations: List<Destinations>, onOpen: (NavKey) -> Unit, modifier: Modifier = Modifier) {
     Column(
@@ -49,6 +53,6 @@ internal fun HomeScreen(destinations: List<Destinations>, onOpen: (NavKey) -> Un
 @PreviewLightDark
 @Composable
 private fun HomeScreenPreview() {
-    val destinations = Destinations(Res.string.app_name, start = Home, screens = listOf(screen<Home> { _, _ -> }))
+    val destinations = Destinations(Res.string.app_name, start = HomeKey, screens = listOf(screen<HomeKey> { _, _ -> }))
     HomeScreen(listOf(destinations), onOpen = {}, modifier = Modifier.background(ArgusColors.background))
 }

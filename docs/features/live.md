@@ -222,7 +222,7 @@ interface OverlayScope : DrawScope {
     fun write(number: Float, unit: MeasureUnit, beside: Offset, side: Float)
 }
 
-/** The screen the app opens with. It gets the ways in to the other features. */
+/** The screen the app opens with. It gets the ways in to the other features, and opens their screens and its own. */
 class Home(val content: @Composable (ways: List<Destinations>, open: (NavKey) -> Unit) -> Unit)
 ```
 

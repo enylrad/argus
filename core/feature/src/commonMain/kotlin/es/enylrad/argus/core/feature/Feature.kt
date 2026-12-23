@@ -14,6 +14,9 @@ interface Feature {
     val destinations: Destinations? get() = null
 
     val insight: Insight<*>? get() = null
+
+    /** Only one feature can bring it. Without any, the app opens with a button for each feature. */
+    val home: Home? get() = null
 }
 
 /** The name of a feature in the code, such as `settings`. */

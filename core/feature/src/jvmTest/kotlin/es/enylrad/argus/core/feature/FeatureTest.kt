@@ -23,6 +23,7 @@ class FeatureTest {
 
         assertNull(feature.destinations)
         assertNull(feature.insight)
+        assertNull(feature.home)
     }
 
     @Test

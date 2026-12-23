@@ -62,6 +62,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Screen | One place of the app, opened by its key | Page, route |
 | Destinations | The screens of a feature, and the button that opens the first one | Navigation graph |
 | Home | The screen the app opens with | Main, start |
+| Way in | The button of the home that opens the first screen of another feature | Entry, shortcut |
 | Contract | What a feature lets others use | API |
 | Panel | The program for the computer | Dashboard, desktop app |
 | View | The measures chosen to be seen together on the panel: Sleep, Face, Performance | Layout, tab |

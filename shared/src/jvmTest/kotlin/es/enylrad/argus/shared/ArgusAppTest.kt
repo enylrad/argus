@@ -21,11 +21,13 @@ import es.enylrad.argus.core.designsystem.ArgusText
 import es.enylrad.argus.core.feature.Destinations
 import es.enylrad.argus.core.feature.Feature
 import es.enylrad.argus.core.feature.FeatureId
+import es.enylrad.argus.core.feature.Home
 import es.enylrad.argus.core.feature.screen
 import es.enylrad.argus.shared.resources.Res
 import es.enylrad.argus.shared.resources.open_apples
 import es.enylrad.argus.shared.resources.open_pears
 import kotlinx.serialization.Serializable
+import org.jetbrains.compose.resources.stringResource
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -59,6 +61,17 @@ private object PearFeature : Feature {
         start = Pears,
         screens = listOf(screen<Pears> { _, goBack -> ArgusButton("Back from the pears", onClick = goBack) }),
     )
+}
+
+/** The same pears, in a feature that also brings the home. */
+private object PearTree : Feature by PearFeature {
+    override val home = Home { ways, open ->
+        Column {
+            ArgusText("Pear tree: ${ways.map { stringResource(it.title) }}")
+            ArgusButton("To the apples", onClick = { open(Apples(count = 7)) })
+            ArgusButton("To the pears", onClick = { open(Pears) })
+        }
+    }
 }
 
 private object FeatureWithoutScreens : Feature {
@@ -95,6 +108,27 @@ class ArgusAppTest {
                 val pears = onNodeWithText("Open pears").getUnclippedBoundsInRoot()
                 assertTrue(apples.bottom <= pears.top, "the apples go first")
             }
+        }
+    }
+
+    @Test
+    fun theHomeOfAFeatureGetsTheWaysInToTheOthers() = runComposeUiTest {
+        setContent { ArgusApp(features = setOf(PearTree, AppleFeature)) }
+
+        onNodeWithText("Argus").assertDoesNotExist()
+        onNodeWithText("Pear tree: [Open apples]").assertIsDisplayed()
+    }
+
+    @Test
+    fun theHomeOfAFeatureOpensAnyScreenAndIsBehindIt() = runComposeUiTest {
+        setContent { ArgusApp(features = setOf(PearTree, AppleFeature)) }
+
+        for ((way, back) in mapOf("To the apples" to "Back twice", "To the pears" to "Back from the pears")) {
+            onNodeWithText(way).performClick()
+            onNodeWithText("Pear tree: [Open apples]").assertDoesNotExist()
+
+            onNodeWithText(back).performClick()
+            onNodeWithText("Pear tree: [Open apples]").assertIsDisplayed()
         }
     }
 
