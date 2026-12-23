@@ -196,6 +196,15 @@ class Measure<in Reading : Any>(
     val number: (Reading) -> Float?,
 )
 
+/** In what a measure is counted: its symbol, empty when it has none, and how many decimals are worth reading. */
+class MeasureUnit(val symbol: String, val decimals: Int) {
+    /** A number as it is read, such as `42 cm` or `0.93`, or a dash when it is null. */
+    fun textOf(number: Float?, decimalPoint: String): String
+}
+
+/** What separates the decimals of a number in the language of the texts: a point in English, a comma in Spanish. */
+@Composable fun decimalPoint(): String
+
 /** Something drawn over the live image, that can be turned on and off. */
 class Overlay<in Reading : Any>(
     val id: OverlayId, val name: StringResource, val isOnAtFirst: Boolean,
@@ -220,7 +229,9 @@ class Home(val content: @Composable (ways: List<Destinations>, open: (NavKey) ->
 - `Feature` gains `insight` and `home`, both null by default. Two features with a `home` are a mistake, refused at the
   start. Without one, `shared` keeps its list of buttons.
 - `MeasureGroup` is a title and its measures. A `MeasureId` is written in recordings, so it never changes: `eyes.left`.
-- `MeasureUnit` knows its symbol and its decimals. The decimal point is the one of the language.
+- `MeasureUnit` knows its symbol and its decimals, and writes a number as the sketch does: `42 cm`, `−3°`, `0.93`, or
+  `–` when it cannot be said. The decimal point is the one of the language of the texts, and arrives from outside: an
+  overlay writes numbers too, and is not a composable.
 - The color of the lines stays green until a detector can say something better: that part of the contract comes with
   phase 4.
 

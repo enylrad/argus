@@ -12,6 +12,8 @@ interface Feature {
     val id: FeatureId
 
     val destinations: Destinations? get() = null
+
+    val insight: Insight<*>? get() = null
 }
 
 /** The name of a feature in the code, such as `settings`. */
