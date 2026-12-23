@@ -54,6 +54,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
 | Insight | What a feature follows in the face: its detector, its card, its overlays and its measures | Plugin, module |
+| Conclusion | What an insight says of one image: a reading, that shows itself with the card, the overlays and the measures of its insight | Result |
 | Output | Where results go besides the screen: the panel, a sound, a light | Sink, listener |
 | Core | The modules every feature needs. It knows nothing of drowsiness, identity or age | Common, base |
 | Feature | A module that adds one capability and can be removed | Plugin |

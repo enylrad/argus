@@ -279,7 +279,11 @@ sealed interface SessionUpdate {
 }
 
 /** What an insight says of one image. It shows its card, draws its overlays and gives its numbers by itself. */
-class Conclusion<Reading : Any>(val insight: Insight<Reading>, val reading: Reading)
+class Conclusion<Reading : Any>(val insight: Insight<Reading>, val reading: Reading) {
+    @Composable fun Card(isSmall: Boolean)
+    fun draw(scope: OverlayScope, face: Face, on: Set<OverlayId>)
+    fun numbers(): Map<MeasureId, Float?>
+}
 
 /** Whether the camera can be used, and how to ask for it. Each app gives its own. */
 interface CameraAccess {
