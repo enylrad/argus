@@ -54,7 +54,7 @@ renaming it everywhere. "Not" lists the names that are not used for it. "In Span
 | Sight | What a source says at a moment: an observation, or what blocks it | Signal, message |
 | Blocker | Why a source sees nothing: it has no permission, there is no camera, another app has it, it is disabled or it is broken | Error, failure |
 | Session | What turns the source on and off, measures it and hands out what is seen. There is only one | Pipeline, engine |
-| Update | What the session says at a moment: the source is turning on, something blocks it, or what is seen | State, status |
+| Update | What the session says at a moment: the source is turning on, something blocks it, or what is seen and its conclusions | State, status |
 | Detector | Turns observations over time into readings | Analyzer, classifier |
 | Insight | What a feature follows in the face: its detector, its card, its overlays and its measures | Plugin, module |
 | Conclusion | What an insight says of one image: a reading, that shows itself with the card, the overlays and the measures of its insight | Result |

@@ -62,7 +62,7 @@ done.
 | `[x]` | 1 and 2. `core/vision`: what is measured in an image · [#28](https://github.com/enylrad/argus/pull/28) [#29](https://github.com/enylrad/argus/pull/29) [#30](https://github.com/enylrad/argus/pull/30) | max |
 | `[x]` | 3. [Faults put on purpose](WORKFLOW.md#faults-put-on-purpose) · [#31](https://github.com/enylrad/argus/pull/31) | high |
 | `[x]` | 4. `core/testing`: the drawn face · [#32](https://github.com/enylrad/argus/pull/32) [#33](https://github.com/enylrad/argus/pull/33) | extra |
-| `[ ]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session · [#34](https://github.com/enylrad/argus/pull/34) [#35](https://github.com/enylrad/argus/pull/35) [#37](https://github.com/enylrad/argus/pull/37) [#38](https://github.com/enylrad/argus/pull/38) | max |
+| `[x]` | 5 and 6. `core/feature` and `core/session`: what a feature follows, and the session · [#34](https://github.com/enylrad/argus/pull/34) [#35](https://github.com/enylrad/argus/pull/35) [#37](https://github.com/enylrad/argus/pull/37) [#38](https://github.com/enylrad/argus/pull/38) [#39](https://github.com/enylrad/argus/pull/39) | max |
 | `[ ]` | 7 and 8. `core/designsystem`: the real look, in the place of the placeholder | high |
 | `[ ]` | 9 and 10. `feature/live`: the live image with its lines | high |
 | `[ ]` | 11. A closed list of the permissions and services of each build | extra |
