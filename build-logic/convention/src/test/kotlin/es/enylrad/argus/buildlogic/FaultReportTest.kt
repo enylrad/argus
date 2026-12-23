@@ -1,5 +1,10 @@
 package es.enylrad.argus.buildlogic
 
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.Opcodes.ARETURN
+import org.objectweb.asm.Opcodes.IF_ACMPNE
+import org.objectweb.asm.Opcodes.INVOKESTATIC
+import org.objectweb.asm.tree.ClassNode
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +26,19 @@ private class Sample(val kept: Int) {
     private fun caller() = inlined { kept }
 
     private inline fun inlined(number: () -> Int) = number() + 1
+
+    suspend fun waitsOnce(step: suspend () -> Unit) = step()
+
+    suspend fun waitsTwice(step: suspend () -> Unit) {
+        step()
+        step()
+    }
+
+    suspend fun adds(step: suspend () -> Int) = step() + step()
 }
+
+private val SampleClasses = File(Sample::class.java.protectionDomain.codeSource.location.toURI())
+private val SampleCode by lazy { CompiledCode(SampleClasses.walk().asIterable()) }
 
 class FaultReportTest {
     @Test
@@ -30,6 +47,20 @@ class FaultReportTest {
         assertEquals(null, changeIn("inlined", NEGATED, OF_INLINED, status = "NO_COVERAGE"))
         assertEquals(null, changeIn("caller", NEGATED, file = "Comparisons.kt"))
         assertEquals(null, changeIn("caller", "$NOTHING_RETURNED for a/b::c", OF_UNIT))
+        assertEquals(null, changeIn("caller", NEGATED, line = 0))
+    }
+
+    @Test
+    fun whatStopsACoroutineAndGoesOnWithItDoesNotCount() {
+        val throwsFailure = listOf(INVOKESTATIC)
+        val stops = listOf(IF_ACMPNE, ARETURN)
+        val returnsUnit = listOf(ARETURN)
+        val waitsTwice = throwsFailure + stops + throwsFailure + stops + throwsFailure
+
+        assertEquals(stops + returnsUnit, leftOutIn("waitsOnce"))
+        assertEquals(waitsTwice + returnsUnit, leftOutIn("waitsTwice"))
+        assertEquals(waitsTwice, leftOutIn("adds"), "what it returns counts")
+        assertEquals(emptyList(), leftOutIn("getCalculated"))
     }
 
     @Test
@@ -71,6 +102,15 @@ class FaultReportTest {
         assertEquals(listOf(4, 9), wrong.wrongComments.map { it.line })
     }
 
+    /** The instructions of a method of [Sample] whose faults do not count, in their order. */
+    private fun leftOutIn(method: String): List<Int> {
+        val code = ClassNode().also { ClassReader(Sample::class.java.name).accept(it, 0) }
+        val written = code.methods.single { it.name == method }
+        return written.instructions.map { it.opcode }.filterIndexed { i, opcode ->
+            opcode >= 0 && changeIn(method, NEGATED, written.desc, place = i + 1) == null
+        }
+    }
+
     private fun fault(line: Int, isNoticed: Boolean = false) = Fault(SourceLine(FILE, line), NEGATED, isNoticed)
 
     /** What is said of a fault in a method of [Sample], or null when it does not count. */
@@ -80,12 +120,14 @@ class FaultReportTest {
         descriptor: String = OF_CALLER,
         status: String = "SURVIVED",
         file: String = "FaultReportTest.kt",
+        line: Int = 1,
+        place: Int = 1,
     ): String? {
-        val classes = File(Sample::class.java.protectionDomain.codeSource.location.toURI())
         val report = "<mutations><mutation detected='false' status='$status'><sourceFile>$file</sourceFile>" +
             "<mutatedClass>$PACKAGE.Sample</mutatedClass><mutatedMethod>$method</mutatedMethod>" +
-            "<methodDescription>$descriptor</methodDescription><lineNumber>1</lineNumber>" +
+            "<methodDescription>$descriptor</methodDescription><lineNumber>$line</lineNumber>" +
+            "<indexes><index>$place</index></indexes>" +
             "<description>$change</description></mutation></mutations>"
-        return faultsIn(report, CompiledCode(classes.walk().asIterable()), setOf(FILE)).singleOrNull()?.change
+        return faultsIn(report, SampleCode, setOf(FILE)).singleOrNull()?.change
     }
 }

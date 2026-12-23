@@ -5,6 +5,9 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 private const val UNIT = "Lkotlin/Unit;"
 
+/** What PIT says of a code that is not in any line. */
+private const val NO_LINE = 0
+
 /** The first line of the comment that skips the faults of the line below it, with its reason. */
 private val SkippedFaults = Regex("""// (\d+) faults? nobody could notice: \S.*""")
 
@@ -18,6 +21,7 @@ internal data class Fault(val place: SourceLine, val change: String, val isNotic
  * The faults in a [report] of PIT that mean something. These do not, because nobody could write them:
  *
  * - That of a getter, or of the `Unit` that a lambda returns. Kotlin writes both by itself.
+ * - That of what stops a coroutine and goes on with it, which Kotlin writes too. Some of it is in no line.
  * - That of a file that is not [written] here: an object that a library puts in the place where it is called.
  * - That of an inline function, when nobody runs it. Its copies are run, and they have the same faults.
  *
@@ -33,14 +37,17 @@ internal fun faultsIn(report: String, code: CompiledCode, written: Set<String>):
         val method = "$className.$name$descriptor"
         val file = className.substringBeforeLast('.').replace('.', '/') + "/" + mutation.text("sourceFile")
         val change = mutation.text("description")
+        val line = mutation.text("lineNumber").toInt()
         val meansNothing = file !in written ||
+            line == NO_LINE ||
             code.isGetter(method) ||
+            code.isCoroutineStep(method, mutation.text("index").toInt()) ||
             code.isInComposable("$className.$name") ||
             (code.isInline(method) && mutation.getAttribute("status") == "NO_COVERAGE") ||
             (descriptor.endsWith(UNIT) && change.startsWith("replaced return value"))
         if (meansNothing) return@mapNotNull null
         Fault(
-            place = SourceLine(file, code.lineInFile(className, mutation.text("lineNumber").toInt())),
+            place = SourceLine(file, code.lineInFile(className, line)),
             // That of a return says again, at length, where it is.
             change = "${change.substringBefore(" for ")}, in $name",
             isNoticed = mutation.getAttribute("detected") == "true",

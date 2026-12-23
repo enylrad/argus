@@ -91,6 +91,7 @@ PIT looks at the compiled code, where Kotlin writes a lot by itself. These fault
 | In an inline function that nobody runs. Its copies are run, and count in the line that calls it | `placesOf`, copied twice into `clarityOf` |
 | In the checks of null that Kotlin adds | The one of `numbers.copyOf()`, in `Gestures` |
 | In the `Unit` that a lambda returns | None yet; it is in other modules |
+| In what Kotlin writes to stop a coroutine and to go on with it: looking whether what it calls has stopped, returning that, and throwing its failure | None: it has no coroutines |
 
 Composables are not counted either, because a screen has no figure to reach. Numbers are not changed: PIT can do it, but
 most of those faults are in zeros that Kotlin writes. So a wrong constant still needs a test with its value by hand, and
