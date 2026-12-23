@@ -104,8 +104,8 @@ private fun MutableList<Place>.dropJaw(mouth: Float) {
 /** A [corner] of the mouth takes with it what is around. */
 private fun MutableList<Place>.pullTo(corner: Place, smile: Float) {
     for ((index, point) in withIndex()) {
-        val (x, y, z) = Place(point.x - corner.x, point.y - corner.y, point.z - corner.z)
-        val pull = smile * exp(-(x * x + y * y + z * z) / SMILE_FADING)
+        val away = point - corner
+        val pull = smile * exp(-(away dot away) / SMILE_FADING)
         this[index] = point.copy(x = point.x + sign(corner.x) * SMILE_ASIDE * pull, y = point.y + SMILE_UP * pull)
     }
 }

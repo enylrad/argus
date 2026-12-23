@@ -15,6 +15,14 @@ internal data class Place(val x: Float, val y: Float, val z: Float) {
         val (turnedX, turnedZ) = turned(leanedX, tiltedZ, pose.turn)
         return Place(turnedX, tiltedY, turnedZ)
     }
+
+    operator fun minus(other: Place) = Place(x - other.x, y - other.y, z - other.z)
+
+    infix fun dot(other: Place): Float = x * other.x + y * other.y + z * other.z
+
+    /** What points away from the face of a triangle whose sides are these two. */
+    infix fun cross(other: Place) =
+        Place(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x)
 }
 
 /** Two coordinates after turning from the [second] one to the [first]. */

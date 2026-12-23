@@ -19,7 +19,8 @@ the letters from the Internet.
   sketch. The arrow is white, because amber is for a microsleep.
 - **The whole image of the camera is seen**, so whoever leaves it knows that they are not seen either.
 - **The face** has the real size it has at 42 cm. [Its code](drawn-face.js) starts from the average face of MediaPipe,
-  which [finds it](../research/live-checks.md#the-drawn-face), and is the model for the one of `core/testing`.
+  which [finds it](../research/live-checks.md#the-drawn-face), and is the model for the one of `core/testing`, which
+  [draws the same](drawn-face.png).
 
 ## The first sketches
 
