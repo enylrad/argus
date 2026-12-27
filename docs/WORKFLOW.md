@@ -59,7 +59,7 @@ wrong place; code that could be simpler. Each finding says its file, what would 
 | --- | --- |
 | Claude runs a command | It does not skip the hooks, rewrite pushed history, push to the main branches, approve or merge |
 | `git commit` | The message, and the style of the Kotlin code |
-| `git push` | Tests, coverage, [faults put on purpose](#faults-put-on-purpose), detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS |
+| `git push` | Tests, coverage, [faults put on purpose](#faults-put-on-purpose), detekt, lint, the architecture, the links and decisions of the documents, hidden debt, the two apps, and that the shared code compiles for iOS. If only documents change, just the rules of `quality/` |
 | Pull request | All of it again, on a clean machine, and that the app shrunk with R8, as it is published, builds. It cannot be merged without it |
 
 Once the core is closed, Claude cannot edit it outside a `core/*` branch. If a push takes more than 3 minutes, what is
